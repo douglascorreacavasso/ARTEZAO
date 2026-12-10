@@ -18,6 +18,24 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Calcular e exportar as seis trajetórias V65
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0 pillow==12.3.0 numba==0.65.1
+          python tools/exportar-v65.py --calcular
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verificar receitas e trajetórias antes de distribuir
+        run: |
+          node testes/verificar.mjs
+          node testes/geometria-v65.mjs
+          node testes/trajetoria-v65.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5

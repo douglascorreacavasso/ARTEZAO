@@ -8,3 +8,6 @@ A direção visual da V65 foi aceita pelo autor como base. As seis variantes (le
 - Corrigidos dois comportamentos transversais: preservar os raios e o enquadramento calculados pela receita na camada de mimetismo, e incluir espessura dos fios no envelope da bancada. Não aplicar compressão de camiseta a arame, argila, madeira, contas ou outros materiais.
 - Testes locais sobre a base V61: 17 ateliês, 153 combinações padrão, 5.553 guias sem descontinuidade, 63 módulos sem erros; 14 trajetórias/280 poses carregadas após exportação. Não foi realizada homologação visual de todos os ateliês, Unity, instaladores nem colisão física.
 - Próxima etapa: calibrar individualmente as 16 técnicas restantes (contato, tensão, proporções, regiões livres, sequências e acabamento), com referência visual própria e testes de regressão antes de alterar cada solver. Não considerar concluída a correção individual de todas as técnicas.
+
+## Distribuição automatizada
+Os workflows existentes de GitHub Pages e instaladores foram configurados para reconstruir as seis trajetórias antes de empacotar, e validar as receitas e os 280 estados. A execução remota e a publicação dos novos binários precisam ser confirmadas nos Actions. O download do código-fonte puro não contém os seis binários até executar o exportador. Os instaladores continuam acionados por tag ou manualmente.
