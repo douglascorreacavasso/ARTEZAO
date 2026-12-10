@@ -1,5 +1,5 @@
 import {aplicarV31} from './direto-v31.mjs';
-import {aplicarMimetismo} from './mimetismo-v40.mjs';
+import {aplicarMimetismo,referenciasAtelie} from './mimetismo-v40.mjs';
 import {rotaArtesanal} from './oficina-v15.mjs';
 import {tecidoV12,costuraV12} from './tecidos-v12.mjs';
 import {pontosV11,tecnicasPontos} from './pontos-v11.mjs';
@@ -17,6 +17,13 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  ({tipo,n,cores,escala}=config(tipo,n,escala,cores));
  const r={tipo,n,cores,escala,fios:[],formas:[],objetos:[],passos:[],camera:{pos:[0,0,36*escala],alvo:[0,0,0]},escalaAlca:.45,unidade:'cm',nivel:'aproximação geométrica'};
  if(custom&&['String art','Bordado'].includes(tipo))return rotaArtesanal(r,custom);
+ // O padrão de String art é uma sequência de cordas entre pinos reais.
+ // As receitas históricas com motor inferior a 12 mantêm seu modelo antigo.
+ if(tipo==='String art'&&motorVersao>=12){
+  const rota=[0],salto=Math.max(2,Math.floor(n/2));
+  for(let k=0;k<n;k++){const i=rota.at(-1);rota.push((i+salto)%n,(i+1)%n);}
+  return rotaArtesanal(r,{rota});
+ }
  if(motorVersao>=12&&tipo==='Tie-dye')return tecidoV12(r,opcoes);
  if(motorVersao>=12&&tipo==='Costura')return costuraV12(r,opcoes);
  if(motorVersao>=11&&tecnicasPontos.includes(tipo))return pontosV11(r,custom);
@@ -59,6 +66,6 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  }
  return r;
 }
-export function receita(tipo,n=8,cores,escala=1,perfilCustom=null,motorVersao=12,opcoes=null,custom=null){const ajustes=custom?.ajustesV31;const base=ajustes?Object.fromEntries(Object.entries(custom).filter(([k])=>k!=='ajustesV31')):custom;const r=receitaBase(tipo,n,cores,escala,perfilCustom,motorVersao,opcoes,base&&Object.keys(base).length?base:null);const v=ajustes?aplicarV31(r,ajustes):r;return aplicarMimetismo(v);}
+export function receita(tipo,n=8,cores,escala=1,perfilCustom=null,motorVersao=12,opcoes=null,custom=null){const ajustes=custom?.ajustesV31;const base=ajustes?Object.fromEntries(Object.entries(custom).filter(([k])=>k!=='ajustesV31')):custom;const paleta=cores===undefined?referenciasAtelie()[tipo]?.cores?.slice():cores;const r=receitaBase(tipo,n,paleta,escala,perfilCustom,motorVersao,opcoes,base&&Object.keys(base).length?base:null);const v=ajustes?aplicarV31(r,ajustes):r;return aplicarMimetismo(v);}
 export function manual(r){return {versao:1,tecnica:r.tipo,config:{n:r.n,cores:r.cores,escala:r.escala,perfil:r.perfil||null,motorVersao:r.motorVersao||8,opcoes:r.tecidoConfig||r.costuraConfig||r.contasConfig||null,custom:r.custom||null},nivel:r.nivel, ...(r.tecidoConfig?{pigmento_relativo:r.modelo.pigmento}:{}), ...(r.costuraConfig?{sobreposicao_cm:r.modelo.sobreposicao_cm,perfuracoes:r.modelo.perfuracoes}:{}),consumo_cm:r.passos.reduce((s,p)=>s+(p.consumo||0),0),passos:r.passos.map(({titulo,texto,consumo,material,topologia})=>({titulo,texto,consumo,material,topologia}))};}
 export function aprender(g,r,nota,medido){if(!Number.isFinite(nota)||nota<1||nota>5)throw Error('Nota 1–5');g ||= {nos:{},arestas:{},episodios:[],calibracao:{}};g.episodios ||= [];g.calibracao ||= {};let m=manual(r),id='tecnica:'+r.tipo;function no(k,t){g.nos[k] ||= {tipo:t,usos:0,nota:0};let a=g.nos[k];a.nota=(a.nota*a.usos+nota)/(++a.usos);return k;}no(id,'tecnica');for(let p of m.passos){let k=no('acao:'+p.titulo,'acao'),edge=id+'|'+k;g.arestas[edge]=(g.arestas[edge]||0)+1;}g.episodios.push({id:Date.now(),config:m.config,tecnica:r.tipo,nota,previsto:m.consumo_cm,medido});if(m.consumo_cm>0&&Number.isFinite(medido)&&medido>0){let a=g.calibracao[id]||{n:0,fator:1};a.fator=(a.fator*a.n+medido/m.consumo_cm)/(++a.n);g.calibracao[id]=a;}return g;}

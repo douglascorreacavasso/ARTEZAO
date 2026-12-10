@@ -26,7 +26,10 @@ const finite=p=>p&&p.length>=2&&p.slice(0,3).every(Number.isFinite);
 export function envelopeBancada(r,estadoFinal){const b=new T.Box3();const point=(p,r=0)=>{if(!finite(p))return;const q=v(p);b.expandByPoint(q);if(Number.isFinite(r)&&r>0){b.expandByPoint(q.clone().addScalar(r));b.expandByPoint(q.clone().addScalar(-r));}};
  const shape=(f,offset=[0,0,0],rot=[0,0,0])=>{const transform=p=>{if(finite(p))point(v(p).applyEuler(new T.Euler(...rot)).add(v(offset)).toArray());};let rad=f.r||f.raio||0;
  if(f.tipo==='caixa'){for(let x of [-1,1])for(let y of [-1,1])for(let z of [-1,1])transform(v(f.c).add(new T.Vector3(x*f.s[0]/2,y*f.s[1]/2,z*f.s[2]/2).applyEuler(new T.Euler(...(f.rot||[0,0,0])))).toArray());return;}
- if(f.tipo==='toro')rad=(f.R||0)+rad;if(f.escala)rad*=Math.max(...f.escala);for(const p of [f.c,f.a,f.b,...(f.pts||[])]){if(!finite(p))continue;transform(p);if(rad>0){for(let k=0;k<3;k++)for(let s of [-1,1]){let q=v(p);q.setComponent(k,q.getComponent(k)+s*rad);transform(q.toArray());}}}};
+ if(f.tipo==='toro')rad=(f.R||0)+rad;if(f.escala)rad*=Math.max(...f.escala.map(Math.abs));
+ // Um raio deve ampliar os eixos do mundo APÓS a rotação. Projetar
+ // somente seis pontos locais subestima a esfera em ângulos oblíquos.
+ for(const p of [f.c,f.a,f.b,...(f.pts||[])]){if(!finite(p))continue;const world=v(p).applyEuler(new T.Euler(...rot)).add(v(offset));point(world.toArray(),rad);}};
  const raios=new Map((r.fios||[]).map(f=>[f.id,f.raio]));for(const f of r.formas||[])shape(f);for(const f of r.fios||[])for(const p of f.pontos||[])point(p,f.raio);for(const p of r.passos||[])for(const a of p.acoes||[])for(const q of a.guia||[])point(q,a.tipo==='corda'?raios.get(a.alvo):0);
  for(const o of r.objetos||[])for(const f of o.formas||[])shape(f,o.pos,o.rot);if(estadoFinal){for(const f of estadoFinal.formas)shape(f);for(const o of estadoFinal.objetos.values())if(o.visivel)for(const f of o.formas)shape(f,o.pos,o.rot);for(const f of estadoFinal.fios.values())if(f.visivel)for(const p of estadoFinal.pontosFio(f))point(p,f.raio);}
  if(b.isEmpty())b.set(new T.Vector3(-3,-3,-1),new T.Vector3(3,3,1));return b;}

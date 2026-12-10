@@ -1,0 +1,7 @@
+# V66 — Receitas, cores e enquadramento
+Base V65 (compressão radial da camiseta aprovada como referência visual; sem homologação física). Não altera a trajetória de dobra nem substitui os motores anteriores.
+- Cores escolhidas passam diretamente à geração da receita; paletas de referência são usadas quando nenhuma cor foi fornecida. A camada de mimetismo deixa de recolorir bases, ferramentas, regiões não pintadas e fios após calcular os passos. Isso mantém a correspondência entre a receita, as instruções, componentes e a galeria.
+- String art padrão nos motores atuais passa a construir base com pinos e uma rota determinística de cordas. Receitas históricas do motor 8 preservadas. Trata-se de uma trajetória geométrica, não de prova de tensão, encaixe ou empilhamento físico.
+- O envelope de objetos rotacionados usa a extensão radial nos eixos do mundo, evitando subestimar volumes oblíquos e recortar a peça. A câmera preserva o enquadramento definido pela receita.
+- Teste V66: 17 técnicas × 3 tamanhos × 3 escalas, reconstrução da paleta, idempotência da camada de referência, rota padrão de String art e reconstrução do seu estado, envelope de esfera rotacionada e compatibilidade histórica. Execução remota registrada nos Actions.
+- Ainda pendentes: provas visuais individuais, entrelaçamento físico de nós/laçadas, contato, tensão e colisões calibradas, Unity e instaladores em dispositivos reais.

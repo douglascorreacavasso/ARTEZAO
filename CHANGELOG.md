@@ -1,3 +1,9 @@
+# V66 — Coerência das receitas e geometria
+
+- Paletas de usuário preservadas desde a construção, sem recoloração indevida de componentes.
+- String art padrão com base e pinos, preservando receita histórica.
+- Envelope corrigido para volumes rotacionados; testes adicionais de regressão.
+
 # V65 — Pesquisa de compressão radial e integração transversal
 
 - Fontes e métricas das bancadas V62–V65 preservadas.

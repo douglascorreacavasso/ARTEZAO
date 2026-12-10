@@ -60,3 +60,7 @@ Veja [docs/ATUALIZACAO_V61.md](docs/ATUALIZACAO_V61.md). Inclui motores experime
 ## Atualização V65
 
 Veja [docs/ATUALIZACAO_V65.md](docs/ATUALIZACAO_V65.md) para a pesquisa de dobragem e a primeira integração transversal. As variantes V65 aparecem quando os binários são preparados com `python tools/exportar-v65.py --calcular`.
+
+## Atualização V66
+
+Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de paletas, String art, enquadramento e testes.

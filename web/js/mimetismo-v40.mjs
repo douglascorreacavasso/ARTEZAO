@@ -30,18 +30,14 @@ const FASES=[['Base',0],['Estrutura',.15],['Detalhes',.7],['Acabamento',.9]];
 export function referenciasAtelie(){return ref;}
 export function aplicarMimetismo(r){
  const m=ref[r.tipo]; if(!m) return r;
- r.cores=m.cores.slice(0,8);
- // V65: preservar o raio calculado pela receita. Aumentar a espessura aqui altera folgas e pode criar interseções.
- // Recolore por índice determinístico preservando variedade da paleta real.
- const seq=r.cores; let i=0;
- r.fios.forEach(f=>{f.cor=seq[i++%seq.length];});
- r.formas.forEach(f=>{f.cor=seq[i++%seq.length];});
+ // V66: a receita já nasce com a paleta escolhida; não recolorir material,
+ // suportes, zonas sem tinta ou componentes depois de calcular os passos.
  if(r.camera&&r.camera.pos) r.camera={...r.camera,fase:'Peça real de referência: '+(m.nota||'')};
  const t=r.passos.length;
  r.passos.forEach((p,k)=>{
   const f=FASES.findLast(f=>k>=Math.floor(f[1]*t))||FASES[0]; // V40 original usava find(): todos os passos viravam 'Base'
   p.fase=f[0]; if(!p.titulo.startsWith(f[0]+' · ')) p.titulo=`${f[0]} · ${p.titulo}`;
  });
- r.mimetismo={versao:'V40',referencia:m.nota||'',fonte:'paletas e notas trazidas pela V40 (fotos não incluídas no pacote)'};
+ r.mimetismo={versao:'V66',referencia:m.nota||'',fonte:'paletas e notas trazidas pela V40 (fotos não incluídas no pacote)'};
  return r;
 }
