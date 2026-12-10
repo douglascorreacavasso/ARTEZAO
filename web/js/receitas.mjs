@@ -16,16 +16,21 @@ const len=p=>p.slice(1).reduce((s,b,i)=>s+Math.hypot(...b.map((v,j)=>v-p[i][j]))
 function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],escala=1,perfilCustom=null,motorVersao=12,opcoes=null,custom=null){
  ({tipo,n,cores,escala}=config(tipo,n,escala,cores));
  const r={tipo,n,cores,escala,fios:[],formas:[],objetos:[],passos:[],camera:{pos:[0,0,36*escala],alvo:[0,0,0]},escalaAlca:.45,unidade:'cm',nivel:'aproximação geométrica'};
- if(custom&&['String art','Bordado'].includes(tipo))return rotaArtesanal(r,custom);
+ if(custom&&['String art','Bordado'].includes(tipo))return rotaArtesanal(r,custom,motorVersao===12||motorVersao>=69);
  // O padrão de String art é uma sequência de cordas entre pinos reais.
  // As receitas históricas com motor inferior a 12 mantêm seu modelo antigo.
  if(tipo==='String art'&&motorVersao>=12){
   const rota=[0],salto=Math.max(2,Math.floor(n/2));
   for(let k=0;k<n;k++){const i=rota.at(-1);rota.push((i+salto)%n,(i+1)%n);}
-  return rotaArtesanal(r,{rota});
+  return rotaArtesanal(r,{rota},motorVersao===12||motorVersao>=69);
+ }
+ if(tipo==='Bordado'&&(motorVersao===12||motorVersao>=69)){
+  const pontos=[];
+  for(let i=0;i<n;i++){const a=TAU*i/n;for(const [rad,off] of [[.16,-.2],[.52,-.25],[.86,0],[.52,.25]])pontos.push([rad*Math.cos(a+off*TAU/n),rad*Math.sin(a+off*TAU/n)]);}
+  pontos.push(pontos[0].slice());return rotaArtesanal(r,{pontos},true);
  }
  if(motorVersao>=12&&tipo==='Tie-dye')return tecidoV12(r,opcoes);
- if(motorVersao>=12&&tipo==='Costura')return costuraV12(r,opcoes);
+ if(motorVersao>=12&&tipo==='Costura')return costuraV12(r,opcoes,motorVersao===12||motorVersao>=69);
  if(motorVersao>=11&&tecnicasPontos.includes(tipo))return pontosV11(r,custom,motorVersao>=12);
  if(motorVersao>=10&&tipo==='Arame')return cadeiaV10(r);
  if(motorVersao>=9&&tiposFios.includes(tipo))return fiosV9(r,custom,motorVersao>=12);
@@ -65,7 +70,15 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  }else if(tipo==='Cerâmica'||tipo==='Torno'){
   let p=perfil(tipo,n,1); for(let i=0;i<n;i++){let [ra,y]=p[i],[rb,yy]=p[i+1];let fs=[];for(let j=0;j<32;j++){let a=TAU*j/32,b=TAU*(j+1)/32;let pt=(R,Y,A)=>S([R*Math.cos(A),Y,R*Math.sin(A)]);fs.push({tipo:'poligono',pts:[pt(ra,y,a),pt(ra,y,b),pt(rb,yy,b),pt(rb,yy,a)],cor:c(i),mat:tipo==='Torno'?'madeira':'tecido'});}r.passos.push({titulo:`Modelar faixa ${i+1}`,texto:'Formar o perfil radial. Superfície sem cálculo físico de espessura.',acoes:[],depois:e=>fs.forEach(f=>e.addForma(f))});}
  }else if(tipo==='Bordado'||tipo==='Tecelagem'||tipo==='Mosaico'||tipo==='Wire wrapping'||tipo==='Amigurumi'){
-  if(tipo==='Mosaico'){for(let y=0;y<n;y++)for(let x=0;x<n;x++){let d=8/n;forma({tipo:'caixa',c:S([-4+x*d,-4+y*d,0]),s:S([d*.92,d*.92,.25]),cor:c((x+y)%cores.length)},`Assentar peça ${x+1},${y+1}`,'Manter junta uniforme.');}}
+  if(tipo==='Mosaico'&&(motorVersao===12||motorVersao>=69)){
+   r.revisaoGeometria=69;const d=8*escala/n,h=.25*escala;
+   r.formas.push({tipo:'caixa',id:'base-mosaico',c:[0,0,-.15*escala],s:[8.3*escala,8.3*escala,.3*escala],cor:'#9f7952',mat:'madeira'});
+   r.modelo={tipo:'mosaico-assentado-v69',passo:d,junta:d*.08,espessura:h};
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const id=`tessela:${x}:${y}`,center=[(x-(n-1)/2)*d,((n-1)/2-y)*d,h/2],start=[center[0],center[1],center[2]+2*escala],fo={tipo:'caixa',id,c:center,s:[d*.92,d*.92,h],cor:c((x+y)%cores.length)};
+    r.passos.push({titulo:`Assentar peça ${x+1},${y+1}`,texto:'Descer perpendicularmente à base, mantendo a junta uniforme.',material:'tessela '+fo.cor,quantidade:1,fileira:y,ferramenta:'pinca',acoes:[{tipo:'gesto',alvo:id,guia:[start,center],preview:(e,t)=>{e.remover(id);e.addForma({...fo,c:[center[0],center[1],start[2]+(center[2]-start[2])*t]});}}],depois:e=>{e.remover(id);e.addForma(fo);},topologia:{tipo:'tessela',id,linha:y,coluna:x}});
+   }
+  }else if(tipo==='Mosaico'){for(let y=0;y<n;y++)for(let x=0;x<n;x++){let d=8/n;forma({tipo:'caixa',c:S([-4+x*d,-4+y*d,0]),s:S([d*.92,d*.92,.25]),cor:c((x+y)%cores.length)},`Assentar peça ${x+1},${y+1}`,'Manter junta uniforme.');}}
   if(tipo==='Bordado'){r.formas.push({tipo:'caixa',c:S([0,0,-.15]),s:S([10,10,.15]),cor:'#e8d7bf'});for(let i=0;i<n;i++){let a=TAU*i/n;fio('B'+i,path(28,t=>{let q=Math.sin(Math.PI*t)*4;return [q*Math.cos(a+.35*Math.sin(TAU*t)),q*Math.sin(a+.35*Math.sin(TAU*t)),.2*Math.sin(Math.PI*t)];}),i,.07,`Bordar pétala ${i+1}`);}}
   if(tipo==='Tecelagem'){for(let j=0;j<n;j++){let x=-4+j*8/(n-1);fio('U'+j,[[x,-4,0],[x,4,0]],j,.07,'Esticar urdume');}for(let i=0;i<n;i++){let y=-4+i*8/(n-1);fio('T'+i,path(n-1,t=>[-4+t*8,y,.18*Math.cos(Math.PI*(t*(n-1)+i))]),i,.07,`Tramar fileira ${i+1}`);}}
   if(tipo==='Wire wrapping'&&motorVersao>=12){

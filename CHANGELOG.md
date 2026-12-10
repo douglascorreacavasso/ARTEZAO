@@ -1,3 +1,8 @@
+# V69 — Fixação e assentamento
+
+- Tangentes e contornos dos pinos, bordado frente/verso, ponto atrás e mosaico com assentamento vertical.
+- Testes de continuidade, folga e restauração.
+
 # V68 — Geometria e contato dos materiais
 
 - Guias de contas suavizadas, hélice de arame contínua, teia ancorada e resolução radial ampliada.

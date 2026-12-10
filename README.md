@@ -72,3 +72,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V68
 
 [Geometria e contato dos materiais](docs/ATUALIZACAO_V68.md).
+
+## Atualização V69
+
+[Costura, bordado, mosaico e String Art](docs/ATUALIZACAO_V69.md).
