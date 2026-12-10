@@ -1,3 +1,9 @@
+# V67 — Continuidade de fios e laçadas
+
+- Correntes de virada, finalização e arremate alinhados ao percurso.
+- Fechamento de amigurumi contínuo e retorno externo de tecelagem.
+- Versões antigas preservadas; testes específicos de seis ateliês.
+
 # V66 — Coerência das receitas e geometria
 
 - Paletas de usuário preservadas desde a construção, sem recoloração indevida de componentes.

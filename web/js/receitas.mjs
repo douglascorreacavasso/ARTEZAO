@@ -26,9 +26,9 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  }
  if(motorVersao>=12&&tipo==='Tie-dye')return tecidoV12(r,opcoes);
  if(motorVersao>=12&&tipo==='Costura')return costuraV12(r,opcoes);
- if(motorVersao>=11&&tecnicasPontos.includes(tipo))return pontosV11(r,custom);
+ if(motorVersao>=11&&tecnicasPontos.includes(tipo))return pontosV11(r,custom,motorVersao>=12);
  if(motorVersao>=10&&tipo==='Arame')return cadeiaV10(r);
- if(motorVersao>=9&&tiposFios.includes(tipo))return fiosV9(r,custom);
+ if(motorVersao>=9&&tiposFios.includes(tipo))return fiosV9(r,custom,motorVersao>=12);
  if(tipo==='Tie-dye')return tecido(r);
  if(tipo==='Contas')return contas(r,opcoes);
  if(tipo==='Torno'||tipo==='Cerâmica')return perfilEditavel(r,perfilCustom||perfil(tipo,n,escala).map(([x])=>Math.min(3*escala,x)),custom);
@@ -67,5 +67,5 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  return r;
 }
 export function receita(tipo,n=8,cores,escala=1,perfilCustom=null,motorVersao=12,opcoes=null,custom=null){const ajustes=custom?.ajustesV31;const base=ajustes?Object.fromEntries(Object.entries(custom).filter(([k])=>k!=='ajustesV31')):custom;const paleta=cores===undefined?referenciasAtelie()[tipo]?.cores?.slice():cores;const r=receitaBase(tipo,n,paleta,escala,perfilCustom,motorVersao,opcoes,base&&Object.keys(base).length?base:null);const v=ajustes?aplicarV31(r,ajustes):r;return aplicarMimetismo(v);}
-export function manual(r){return {versao:1,tecnica:r.tipo,config:{n:r.n,cores:r.cores,escala:r.escala,perfil:r.perfil||null,motorVersao:r.motorVersao||8,opcoes:r.tecidoConfig||r.costuraConfig||r.contasConfig||null,custom:r.custom||null},nivel:r.nivel, ...(r.tecidoConfig?{pigmento_relativo:r.modelo.pigmento}:{}), ...(r.costuraConfig?{sobreposicao_cm:r.modelo.sobreposicao_cm,perfuracoes:r.modelo.perfuracoes}:{}),consumo_cm:r.passos.reduce((s,p)=>s+(p.consumo||0),0),passos:r.passos.map(({titulo,texto,consumo,material,topologia})=>({titulo,texto,consumo,material,topologia}))};}
+export function manual(r){return {versao:1,tecnica:r.tipo,config:{n:r.n,cores:r.cores,escala:r.escala,perfil:r.perfil||null,motorVersao:r.revisaoGeometria||r.motorVersao||8,opcoes:r.tecidoConfig||r.costuraConfig||r.contasConfig||null,custom:r.custom||null},nivel:r.nivel, ...(r.tecidoConfig?{pigmento_relativo:r.modelo.pigmento}:{}), ...(r.costuraConfig?{sobreposicao_cm:r.modelo.sobreposicao_cm,perfuracoes:r.modelo.perfuracoes}:{}),consumo_cm:r.passos.reduce((s,p)=>s+(p.consumo||0),0),passos:r.passos.map(({titulo,texto,consumo,material,topologia})=>({titulo,texto,consumo,material,topologia}))};}
 export function aprender(g,r,nota,medido){if(!Number.isFinite(nota)||nota<1||nota>5)throw Error('Nota 1–5');g ||= {nos:{},arestas:{},episodios:[],calibracao:{}};g.episodios ||= [];g.calibracao ||= {};let m=manual(r),id='tecnica:'+r.tipo;function no(k,t){g.nos[k] ||= {tipo:t,usos:0,nota:0};let a=g.nos[k];a.nota=(a.nota*a.usos+nota)/(++a.usos);return k;}no(id,'tecnica');for(let p of m.passos){let k=no('acao:'+p.titulo,'acao'),edge=id+'|'+k;g.arestas[edge]=(g.arestas[edge]||0)+1;}g.episodios.push({id:Date.now(),config:m.config,tecnica:r.tipo,nota,previsto:m.consumo_cm,medido});if(m.consumo_cm>0&&Number.isFinite(medido)&&medido>0){let a=g.calibracao[id]||{n:0,fator:1};a.fator=(a.fator*a.n+medido/m.consumo_cm)/(++a.n);g.calibracao[id]=a;}return g;}

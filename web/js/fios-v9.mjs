@@ -2,7 +2,7 @@
 const TAU=2*Math.PI, dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i])), length=p=>p.slice(1).reduce((s,b,i)=>s+dist(p[i],b),0);
 const sample=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
 export const tiposFios=['Tranças','Macramê','Tricô','Crochê','Amigurumi','Tecelagem'];
-export function fiosV9(r,custom=null){
+export function fiosV9(r,custom=null,revisao=false){
  const {tipo,n,escala:s,cores}=r, P=p=>p.map(v=>v*s), tail=new Map(), topo=[];
  r.motorVersao=9;r.modelo={tipo:'fios-v9-'+tipo,topologia:topo};r.nivel='Trajetórias e topologia operacional V9; não valida nós, deformação ou fabricação física.';
  function add(id,p,c=0,rad=.1){p=P(p);r.fios.push({id,pontos:[p],cor:cores[c%cores.length],raio:rad*s,mat:'fio'});tail.set(id,p);}
@@ -23,8 +23,12 @@ export function fiosV9(r,custom=null){
    step(`Nó ${Math.floor(k/2)+1}: ${k%2?'meio-nó espelhado':'primeiro meio-nó'}`,`Passe ${a} à frente dos dois centrais; conduza ${b} atrás deles e pelo laço lateral. Aperte sem esmagar os fios. ${k%2?'Confira a simetria do nó quadrado.':'A próxima metade deve ser espelhada.'}`,[action('M1',[[ -.34,y,0],[-.34,y-.625,0]]),action('M2',[[.34,y,0],[.34,y-.625,0]]),action(a,g1),action(b,g2)],{tipo:'meio-no',ativos:[a,b],centrais:['M1','M2'],espelho:!!(k%2)},Math.floor(k/2));
   }r.camera={pos:[0,0,Math.max(36,n*2)*s],alvo:[0,0,0]};
  }else if(tipo==='Tecelagem'){
+  if(revisao)r.revisaoGeometria=67;
   let trama=custom?.trama;if(trama&&(!Array.isArray(trama)||trama.length!==n||trama.some(row=>!Array.isArray(row)||row.length!==n||row.some(v=>v!==0&&v!==1))))throw Error('Trama inválida');if(trama)r.custom={trama:structuredClone(trama)};let pitch=.72,w=(n-1)*pitch/2;for(let i=0;i<n;i++){let x=-w+i*pitch;add('U'+i,[x,-w-.6,0],i,.075);step(`Esticar urdume ${i+1}`,'Prenda as extremidades do fio de urdume no tear.',[action('U'+i,[[x,-w-.6,0],[x,w+.6,0]])],{tipo:'urdume',fio:'U'+i},0);}
-  add('Trama',[-w-.5,w,.24],1,.075);for(let j=0;j<n;j++){let y=w-j*pitch,dir=j%2?-1:1;let pts=[[-dir*(w+.5),y,.24]],cross=[];for(let k=0;k<n;k++){let i=dir===1?k:n-1-k,sign=trama?(trama[j][i]?1:-1):((i+j)%2?-1:1);pts.push([-w+i*pitch,y,sign*.26]);cross.push({urdume:'U'+i,sobre:sign===1});}pts.push([dir*(w+.5),y,.24]);step(`Tramar carreira ${j+1}`,'Passe a trama conforme a sequência '+cross.map(c=>c.sobre?'sobre':'sob').join(', ')+'; retorne pela borda na próxima carreira.',[action('Trama',pts)],{tipo:'trama',cruzamentos:cross},j+1);}
+  add('Trama',[-w-.5,w,.24],1,.075);for(let j=0;j<n;j++){let y=w-j*pitch,dir=j%2?-1:1;let pts=[[-dir*(w+.5),y,.24]],cross=[];
+   // V67: a mesma ponta material retorna pelo lado externo do tear.
+   // Sem recolher o urdume ou impor dobras às regiões não trabalhadas.
+   if(revisao&&j>0){const side=-dir,mid=y+pitch/2,rad=pitch/2;pts=sample(16,t=>[side*(w+.5+rad*Math.sin(Math.PI*t)),mid+rad*Math.cos(Math.PI*t),.24]);}for(let k=0;k<n;k++){let i=dir===1?k:n-1-k,sign=trama?(trama[j][i]?1:-1):((i+j)%2?-1:1);pts.push([-w+i*pitch,y,sign*.26]);cross.push({urdume:'U'+i,sobre:sign===1});}pts.push([dir*(w+.5),y,.24]);step(`Tramar carreira ${j+1}`,'Passe a trama conforme a sequência '+cross.map(c=>c.sobre?'sobre':'sob').join(', ')+'; retorne pela borda na próxima carreira.',[action('Trama',pts)],{tipo:'trama',cruzamentos:cross},j+1);}
   r.camera={pos:[0,0,Math.max(36,n*1.3)*s],alvo:[0,0,0]};
  }else{
   let radial=tipo==='Amigurumi', rows=radial?Math.max(4,Math.min(n,12)):Math.min(n,12), counts=Array.from({length:rows},(_,j)=>radial?Math.max(4,Math.round(n*Math.sin(Math.PI*(j+.5)/rows))):n);

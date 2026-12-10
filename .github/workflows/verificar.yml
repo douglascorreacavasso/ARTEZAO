@@ -13,3 +13,4 @@ jobs:
       - run: node testes/verificar.mjs
       - run: node testes/geometria-v65.mjs
       - run: node testes/geometria-v66.mjs
+      - run: node testes/geometria-v67.mjs

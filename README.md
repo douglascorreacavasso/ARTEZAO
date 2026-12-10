@@ -64,3 +64,7 @@ Veja [docs/ATUALIZACAO_V65.md](docs/ATUALIZACAO_V65.md) para a pesquisa de dobra
 ## Atualização V66
 
 Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de paletas, String art, enquadramento e testes.
+
+## Atualização V67
+
+[Continuidade de fios e laçadas](docs/ATUALIZACAO_V67.md): revisão de trajetória e regressão de seis ateliês de fios.
