@@ -76,3 +76,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V69
 
 [Costura, bordado, mosaico e String Art](docs/ATUALIZACAO_V69.md).
+
+## Atualização V70
+
+[Indução localizada e estado de fabricação](docs/ATUALIZACAO_V70.md).

@@ -24,15 +24,24 @@ export function certificarConjunto(fs,A,B,{limite=600000,detalhes=80}={}){
  for(let k=0;k<fs.length;k++)if(fs[k].fechado)raios[k][0]=raios[k][raios[k].length-1]=Math.min(raios[k][0],raios[k].at(-1));
  return {ok:!truncado&&!nucleos&&!incertos,truncado,segmentos:segs.length,comparacoes:Math.min(comparacoes,limite),pares,excluidos,autocontatos,intercontatos,nucleos,incertos,comprimidos,contatos,raios};
 }
-export function simularReceita(entrada,{fracao=.55,amplitude=.04,quadros=12,iteracoes=12,limite=600000}={}){
+// Máscara de indução por comprimento de arco material. Região nula = modo original.
+export function pesoInducao(u,regiao){
+ if(!regiao)return Math.sin(Math.PI*u);
+ const d=Math.abs(u-regiao.centro)/regiao.meiaLargura;
+ return d>=1?0:Math.cos(Math.PI*d/2)**2;
+}
+export function simularReceita(entrada,{fracao=.55,amplitude=.04,quadros=12,iteracoes=12,limite=600000,regiao=null}={}){
+ if(regiao!==null&&(!regiao||!Number.isFinite(regiao.centro)||regiao.centro<0||regiao.centro>1||!Number.isFinite(regiao.meiaLargura)||regiao.meiaLargura<.05||regiao.meiaLargura>.5))throw Error('Região de indução inválida');
  if(!Number.isFinite(amplitude)||amplitude<0||amplitude>.5||!Number.isInteger(quadros)||quadros<1||quadros>30||!Number.isInteger(iteracoes)||iteracoes<1||iteracoes>40)throw Error('Parâmetros inválidos');let fs=prepararFios(entrada,{fracao}),A=fs.map(f=>f.pontos),ini=certificarConjunto(fs,A,A,{limite}),frames=[],rejeitados=0,aceitos=0,comparacoes=ini.comparacoes,erroMax=0;let status='sem_fios';
  const store=(t,P,q,erro=0)=>{if(frames.length){let old=frames.at(-1);old.raios=old.raios.map((r,k)=>r.map((x,i)=>Math.min(x,q.raios[k][i])));}frames.push({t,eixos:structuredClone(P),raios:structuredClone(q.raios),comprimidos:q.comprimidos,erro});};
  if(fs.length){store(0,A,ini);status=ini.truncado?'limite_auditoria':!ini.ok?'geometria_inicial_insegura':'concluido';if(ini.ok&&A.reduce((s,p)=>s+p.length,0)>1600)status='limite_movimento';}
- const fixed=(k,i)=>i===0||i===A[k].length-1; // seam fixed at both copies; endpoints anchored
- const tentar=(a,b,depth)=>{let B=structuredClone(A),d=amplitude*(Math.sin(Math.PI*b)-Math.sin(Math.PI*a));for(let k=0;k<B.length;k++)for(let i=1;i<B[k].length-1;i++)B[k][i][1]-=d*Math.sin(Math.PI*fs[k].arc[i]/fs[k].arc.at(-1));
+ const pesos=fs.map(f=>f.arc.map((a,i)=>i===0||i===f.arc.length-1?0:pesoInducao(a/f.arc.at(-1),regiao)));
+ const fixed=(k,i)=>i===0||i===A[k].length-1||(regiao!==null&&pesos[k][i]===0); // não deslocar material fora da região selecionada
+ const fixos=pesos.map((p,k)=>p.flatMap((_,i)=>fixed(k,i)?[i]:[]));
+ const tentar=(a,b,depth)=>{let B=structuredClone(A),d=amplitude*(Math.sin(Math.PI*b)-Math.sin(Math.PI*a));for(let k=0;k<B.length;k++)for(let i=1;i<B[k].length-1;i++)if(!fixed(k,i))B[k][i][1]-=d*pesos[k][i];
  for(let j=0;j<iteracoes;j++)for(let k=0;k<B.length;k++)for(let i=0;i<B[k].length-1;i++){let p=B[k][i],q=B[k][i+1],L=dist(p,q),rest=fs[k].arc[i+1]-fs[k].arc[i],w=+!fixed(k,i),v=+!fixed(k,i+1);if(L<EPS||w+v===0)continue;let s=(L-rest)/L/(w+v),u=sub(q,p);for(let h=0;h<3;h++){p[h]+=w*s*u[h];q[h]-=v*s*u[h];}}
  let err=0;for(let k=0;k<B.length;k++)for(let i=1;i<B[k].length;i++){let rest=fs[k].arc[i]-fs[k].arc[i-1];err=Math.max(err,Math.abs(dist(B[k][i],B[k][i-1])-rest)/rest);}let q=certificarConjunto(fs,A,B,{limite});comparacoes+=q.comparacoes;
  if(q.ok&&err<=.05){A=B;aceitos++;erroMax=Math.max(erroMax,err);store(b,A,q,err);return true;}rejeitados++;if(q.truncado||depth>=3)return false;let m=(a+b)/2;return tentar(a,m,depth+1)&&tentar(m,b,depth+1);};
  if(status==='concluido')for(let j=1;j<=quadros;j++)if(!tentar((j-1)/quadros,j/quadros,0)){status='movimento_interrompido';break;}
- return {status,completo:status==='concluido',fios:fs.map(f=>({id:f.id,raio:f.raio,nucleo:f.nucleo,fechado:f.fechado,nos:f.pontos.length})),nos:fs.reduce((s,f)=>s+f.pontos.length,0),inicial:{...ini,raios:undefined},frames,aceitos,rejeitados,comparacoes,erroMax,escopo:'Cápsulas de eixos da receita, autocontato não local e contato entre fios. Exclui vizinhança por arco de repouso; não prova colisão de faces, contato com objetos/agulhas, atrito ou material calibrado. Não altera o projeto.'};
+ return {status,completo:status==='concluido',regiao:regiao?{...regiao}:null,fixos,pesos,fios:fs.map(f=>({id:f.id,raio:f.raio,nucleo:f.nucleo,fechado:f.fechado,nos:f.pontos.length})),nos:fs.reduce((s,f)=>s+f.pontos.length,0),inicial:{...ini,raios:undefined},frames,aceitos,rejeitados,comparacoes,erroMax,escopo:'Cápsulas de eixos da receita, autocontato não local e contato entre fios. Exclui vizinhança por arco de repouso; não prova colisão de faces, contato com objetos/agulhas, atrito ou material calibrado. Não altera o projeto.'};
 }

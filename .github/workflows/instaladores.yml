@@ -31,6 +31,7 @@ jobs:
           node testes/geometria-v67.mjs
           node testes/geometria-v68.mjs
           node testes/geometria-v69.mjs
+          node testes/geometria-v70.mjs
           node testes/trajetoria-v65.mjs
       - uses: actions/setup-go@v5
         with:

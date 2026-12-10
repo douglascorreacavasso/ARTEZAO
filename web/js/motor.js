@@ -77,7 +77,7 @@ export class Estado {
     for (const f of this.r.fios || []) this.fios.set(f.id, { def: f, pontos: f.pontos.map(p => p.slice()), cor: f.cor, raio: f.raio || .12, mat: f.mat || 'fio', cauda: f.cauda || null, visivel: f.visivel !== false, sujo: true });
     for (const fo of this.r.formas || []) this.formas.push(Object.assign({}, fo));
     for (const o of this.r.objetos || []) this.objetos.set(o.id, { def: o, formas: o.formas, pos: (o.pos || [0, 0, 0]).slice(), rot: (o.rot || [0, 0, 0]).slice(), visivel: o.visivel !== false });
-    this.passo = 0;
+    this.passo = 0; this._preparado = -1;
   }
   fio(id) { return this.fios.get(id); }
   objeto(id) { return this.objetos.get(id); }
@@ -102,9 +102,15 @@ export class Estado {
       this.versao++;
     }
   }
+  prepararPasso() {
+    const p=this.r.passos[this.passo];
+    if(!p||this._preparado===this.passo)return false;
+    if(p.antes)p.antes(this);
+    this._preparado=this.passo;return true;
+  }
   aplicarPasso(i) {
     const p = this.r.passos[i]; if (!p || i!==this.passo) throw Error("Operação fora da sequência");
-    if (p.antes) p.antes(this);
+    this.prepararPasso();
     for (const ac of p.acoes || []) this.acao(ac, 1, true);
     if (p.depois) p.depois(this);
     this.passo = i + 1;
@@ -307,7 +313,7 @@ export class Motor {
   camPadrao() {const c=this.receita.camera||{pos:[0,0,30],alvo:[0,0,0]},e=this.envelopeV36;const fit=e?enquadrarBancada(e,this.camera.aspect,this.camera.fov):null;let direction=v3(c.pos).sub(v3(c.alvo)).normalize();if(direction.lengthSq()<.1)direction.set(0,0,1);const center=fit?.center||v3(c.alvo),d=Math.max(v3(c.pos).distanceTo(v3(c.alvo)),fit?.dist||0);this.camera.position.copy(center).addScaledVector(direction,d);this.controls.target.copy(center);this.controls.minDistance=Math.max(.5,(fit?.radius||d/4)*1.15);this.controls.maxDistance=Math.max(this.controls.minDistance+1,d*3.4);this.camera.near=Math.max(.025,d/500);this.camera.far=Math.max(3000,d*12);this.camera.updateProjectionMatrix();this.controls.enablePan=false;this.controls.update();if(this.gif)this.gif.posicionar(c);}
 
   irPara(n) {
-    this.auto = null; this.arrastando = false; this.ponteiro=null; this.controls.enabled = true; this.est.irPara(n); this.a = 0; this.p = 0; this._sync(true); this._guia(); this.g.mudou && this.g.mudou(this);
+    this.auto = null; this.arrastando = false; this.ponteiro=null; this.controls.enabled = true; this.est.irPara(n); this.est.prepararPasso(); this.a = 0; this.p = 0; this._sync(true); this._guia(); this.g.mudou && this.g.mudou(this);
   }
   get passoAtual() { return this.receita.passos[this.est.passo]; }
   get total() { return this.receita.passos.length; }
@@ -397,7 +403,7 @@ export class Motor {
       // passo concluído: aplica depois() e vai ao próximo
       if (ps.depois) ps.depois(this.est);
       this.est.passo++; this.a = 0; this.arrastando = false; if(this.ponteiro!==null&&this.ponteiro!==undefined&&this.renderer.domElement.hasPointerCapture(this.ponteiro))this.renderer.domElement.releasePointerCapture(this.ponteiro); this.ponteiro=null; this.controls.enabled = true;
-      if (this.passoAtual && this.passoAtual.antes) this.passoAtual.antes(this.est);
+      this.est.prepararPasso();
       const fil = ps.fileira;
       if (this.auto && this.auto.ate === 'passo') this.auto = null;
       if (this.auto && this.auto.ate === 'fileira' && (!this.passoAtual || this.passoAtual.fileira !== fil)) this.auto = null;
@@ -406,7 +412,7 @@ export class Motor {
     this._sync(false); this._guia(); this.g.mudou && this.g.mudou(this);
   }
   // começar um passo novo (antes) quando se chega nele por irPara: Estado.irPara não roda o antes do passo atual
-  prepararAtual() { if (this.passoAtual && this.passoAtual.antes && !this.passoAtual._preparado) { } }
+  prepararAtual() { this.est.prepararPasso(); }
   fazerSozinho(ate = 'passo') { if (this.somenteVer||this.terminou) return; if (!this.acaoAtual()) { this.pular(); return; } this.auto = { ate }; }
   pular() { if (this.somenteVer||this.terminou) return; const ps=this.passoAtual; this.irPara(this.est.passo + 1); this.g.passoFeito && this.g.passoFeito(this,ps,'assistido'); }
   voltar() { if(this.somenteVer)return;this.g.movimento?.({tipo:"desfazer",acao:this.a,progresso:this.p}); if (this.est.passo > 0 || this.a > 0 || this.p > 0) this.irPara(Math.max(0, this.a > 0 || this.p > 0 ? this.est.passo : this.est.passo - 1)); }
@@ -435,7 +441,7 @@ export class Motor {
     // GIF: repete o passo atual (estado ANTES do passo) em ~3 s
     if (!this.somenteVer && this.gif && this.receita && this.gif.cv.getClientRects().length && t - (this._tGif || 0) > perf.gifMs) {
       this._tGif = t;
-      if (!this._estGif || this._estGifPasso !== this.est.passo) { this._estGif = new Estado(this.receita); this._estGif.irPara(this.est.passo); if (this.passoAtual && this.passoAtual.antes) this.passoAtual.antes(this._estGif); this._estGifPasso = this.est.passo; }
+      if (!this._estGif || this._estGifPasso !== this.est.passo) { this._estGif = new Estado(this.receita); this._estGif.irPara(this.est.passo); this._estGif.prepararPasso(); this._estGifPasso = this.est.passo; }
       const ps = this.passoAtual, dur = ps && ps.acoes ? 1800 + 900 * ps.acoes.length : 2000;
       const u = ((t % (dur + 700)) / dur);
       this._estGif.fios.forEach(f => f.parcial = null);

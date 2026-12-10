@@ -1,3 +1,8 @@
+# V70 — Indução localizada e restauração de etapas
+
+- Preparação idempotente de etapas no motor comum.
+- Laboratório de fios com regiões fixas, pesos de indução e auditoria de transições.
+
 # V69 — Fixação e assentamento
 
 - Tangentes e contornos dos pinos, bordado frente/verso, ponto atrás e mosaico com assentamento vertical.
