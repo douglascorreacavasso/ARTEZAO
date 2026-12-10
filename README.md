@@ -68,3 +68,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V67
 
 [Continuidade de fios e laçadas](docs/ATUALIZACAO_V67.md): revisão de trajetória e regressão de seis ateliês de fios.
+
+## Atualização V68
+
+[Geometria e contato dos materiais](docs/ATUALIZACAO_V68.md).

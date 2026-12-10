@@ -1,3 +1,8 @@
+# V68 — Geometria e contato dos materiais
+
+- Guias de contas suavizadas, hélice de arame contínua, teia ancorada e resolução radial ampliada.
+- Testes de folga, ligação, volume e restauração.
+
 # V67 — Continuidade de fios e laçadas
 
 - Correntes de virada, finalização e arremate alinhados ao percurso.

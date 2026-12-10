@@ -30,8 +30,8 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
  if(motorVersao>=10&&tipo==='Arame')return cadeiaV10(r);
  if(motorVersao>=9&&tiposFios.includes(tipo))return fiosV9(r,custom,motorVersao>=12);
  if(tipo==='Tie-dye')return tecido(r);
- if(tipo==='Contas')return contas(r,opcoes);
- if(tipo==='Torno'||tipo==='Cerâmica')return perfilEditavel(r,perfilCustom||perfil(tipo,n,escala).map(([x])=>Math.min(3*escala,x)),custom);
+ if(tipo==='Contas')return contas(r,opcoes,motorVersao>=12);
+ if(tipo==='Torno'||tipo==='Cerâmica')return perfilEditavel(r,perfilCustom||perfil(tipo,n,escala).map(([x])=>Math.min(3*escala,x)),custom,motorVersao>=12);
  const S=p=>p.map(v=>v*escala), c=i=>cores[i%cores.length];
  function fio(id,pts,i=0,raio=.12,titulo='Passar fio',mat='fio'){
   pts=pts.map(S); const existe=r.fios.find(f=>f.id===id); const anterior=r.passos.flatMap(p=>p.acoes||[]).findLast(a=>a.alvo===id); if(anterior&&len([anterior.guia.at(-1),pts[0]])>1e-6)pts.unshift(anterior.guia.at(-1)); if(!existe)r.fios.push({id,pontos:[pts[0]],cor:c(i),raio:raio*escala,mat});
@@ -47,6 +47,19 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
   let last=null; for(let y=0;y<Math.min(n,12);y++){for(let j=0;j<n;j++){let x=-5+(y%2?n-1-j:j)*10/n, yy=4-y*.65;let p=path(24,t=>[x+.4*Math.sin(TAU*t),yy+.35*Math.cos(TAU*t),.24*Math.sin(TAU*t)]);if(last)p.unshift(last);fio('Lã',p,0,.09,`Laçada carreira ${y+1}, ponto ${j+1}`);last=p.at(-1);}}
  }else if(tipo==='Contas'||tipo==='Arame'){
   for(let i=0;i<n;i++){let a=TAU*i/n,x=4*Math.cos(a),y=4*Math.sin(a);forma(toro(x,y,0,tipo==='Contas'?.32:.62,.12,i,[i%2&&tipo==='Arame'?Math.PI/2:0,0,a]),`Posicionar ${tipo==='Contas'?'conta':'elo'} ${i+1}`,'Confira orientação, folga e possibilidade de montagem física.');}if(tipo==='Contas')fio('Linha',circle(0,0,0,4),0,.05,'Passar linha pelo conjunto');
+ }else if(tipo==='Filtro dos sonhos'&&motorVersao>=12){
+  r.revisaoGeometria=68;
+  r.formas.push({...toro(0,0,0,5,.12,0),cor:'#6E472A'});
+  let anchors=Array.from({length:n},(_,i)=>[5*Math.cos(TAU*i/n),5*Math.sin(TAU*i/n),0]);
+  const rings=[];
+  for(let k=0;k<5;k++){
+   const mids=anchors.map(p=>{const a=Math.atan2(p[1],p[0])+Math.PI/n,rad=Math.hypot(p[0],p[1])*.72;return [rad*Math.cos(a),rad*Math.sin(a),0];});
+   const pts=anchors.flatMap((p,i)=>[p,mids[i]]).concat([anchors[0]]);
+   fio('Teia',pts,1,.045,`Volta ancorada ${k+1}`);
+   rings.push({ancoras:anchors.map(S),meios:mids.map(S)});anchors=mids;
+  }
+  r.modelo={tipo:'teia-ancorada-v68',voltas:rings};
+  r.nivel='Teia geométrica ancorada aos meios da volta anterior; transições e nós não certificados.';
  }else if(tipo==='Filtro dos sonhos'||tipo==='String art'){
   r.formas.push(toro(0,0,0,5,.12,0));let prev=null;for(let k=0;k<5;k++){let rad=5*Math.pow(Math.cos(Math.PI/n),k);let p=path(n,t=>[rad*Math.cos(TAU*t+k*Math.PI/n),rad*Math.sin(TAU*t+k*Math.PI/n),0]);if(prev)p.unshift(prev);fio('Teia',p,0,.045,`Volta ${k+1}`);prev=p.at(-1);}
  }else if(tipo==='Cerâmica'||tipo==='Torno'){
@@ -55,7 +68,13 @@ function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],es
   if(tipo==='Mosaico'){for(let y=0;y<n;y++)for(let x=0;x<n;x++){let d=8/n;forma({tipo:'caixa',c:S([-4+x*d,-4+y*d,0]),s:S([d*.92,d*.92,.25]),cor:c((x+y)%cores.length)},`Assentar peça ${x+1},${y+1}`,'Manter junta uniforme.');}}
   if(tipo==='Bordado'){r.formas.push({tipo:'caixa',c:S([0,0,-.15]),s:S([10,10,.15]),cor:'#e8d7bf'});for(let i=0;i<n;i++){let a=TAU*i/n;fio('B'+i,path(28,t=>{let q=Math.sin(Math.PI*t)*4;return [q*Math.cos(a+.35*Math.sin(TAU*t)),q*Math.sin(a+.35*Math.sin(TAU*t)),.2*Math.sin(Math.PI*t)];}),i,.07,`Bordar pétala ${i+1}`);}}
   if(tipo==='Tecelagem'){for(let j=0;j<n;j++){let x=-4+j*8/(n-1);fio('U'+j,[[x,-4,0],[x,4,0]],j,.07,'Esticar urdume');}for(let i=0;i<n;i++){let y=-4+i*8/(n-1);fio('T'+i,path(n-1,t=>[-4+t*8,y,.18*Math.cos(Math.PI*(t*(n-1)+i))]),i,.07,`Tramar fileira ${i+1}`);}}
-  if(tipo==='Wire wrapping'){r.formas.push({tipo:'esfera',c:[0,0,0],r:2*escala,cor:c(1),mat:'vidro'});for(let i=0;i<n;i++)fio('Arame',path(32,t=>{let a=TAU*t,b=TAU*(i+t)/n;return [2.15*Math.cos(a)*Math.cos(b),2.15*Math.sin(a),2.15*Math.cos(a)*Math.sin(b)];}),0,.06,`Enrolar volta ${i+1}`,'arame');}
+  if(tipo==='Wire wrapping'&&motorVersao>=12){
+   r.revisaoGeometria=68;r.formas.push({tipo:'esfera',c:[0,0,0],r:2*escala,cor:c(1),mat:'vidro'});
+   const helix=t=>{const p=.22+(Math.PI-.44)*t,a=TAU*n*t;return [2.15*Math.sin(p)*Math.cos(a),2.15*Math.cos(p),2.15*Math.sin(p)*Math.sin(a)];};
+   for(let i=0;i<n;i++)fio('Arame',path(64,t=>helix((i+t)/n)),0,.06,`Enrolar volta ${i+1}`,'arame');
+   r.modelo={tipo:'helice-esferica-v68',raio_pedra:2*escala,raio_eixo:2.15*escala,voltas:n};
+   r.nivel='Hélice contínua com folga radial; não certifica fixação da pedra ou contato entre voltas.';
+  }else if(tipo==='Wire wrapping'){r.formas.push({tipo:'esfera',c:[0,0,0],r:2*escala,cor:c(1),mat:'vidro'});for(let i=0;i<n;i++)fio('Arame',path(32,t=>{let a=TAU*t,b=TAU*(i+t)/n;return [2.15*Math.cos(a)*Math.cos(b),2.15*Math.sin(a),2.15*Math.cos(a)*Math.sin(b)];}),0,.06,`Enrolar volta ${i+1}`,'arame');}
   if(tipo==='Amigurumi'){for(let i=0;i<n;i++){let a=Math.PI*(i+.5)/n,R=3*Math.sin(a),y=3*Math.cos(a);fio('Lã',path(48,t=>[R*Math.cos(TAU*t),y+.12*Math.sin(TAU*t*8),R*Math.sin(TAU*t)]),i,.13,`Construir volta ${i+1}`,'lã');}}
  }else if(tipo==='Costura'){
   for(let i=0;i<n;i++){let x=-5+i*10/n;fio('Costura',[[x,0,0],[x+.2,.3,.2],[x+.4,0,0],[x+10/n,0,-.2]],0,.07,`Ponto ${i+1}`);}
