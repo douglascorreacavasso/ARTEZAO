@@ -1,3 +1,10 @@
+# V65 — Pesquisa de compressão radial e integração transversal
+
+- Fontes e métricas das bancadas V62–V65 preservadas.
+- Exportação das seis variantes e seletor compatível com o manifesto V61/V65.
+- Raios dos fios e câmera definidos na receita preservados; enquadramento considera espessura.
+- Testes de regressão de 17 ateliês e de trajetórias; sem homologação física ou visual completa.
+
 # Histórico
 
 ## V46 — pasta organizada para GitHub e celular (09/12/2026)

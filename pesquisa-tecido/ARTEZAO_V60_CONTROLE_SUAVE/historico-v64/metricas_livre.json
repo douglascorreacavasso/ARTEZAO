@@ -1,0 +1,134 @@
+[
+  {
+    "name": "P1_CONTROLE",
+    "stage12": {
+      "variant": "P1_CONTROLE",
+      "step": 12,
+      "video_frame": 88,
+      "iou": 0.8062923714868689,
+      "fold": 0.6298726035260929,
+      "edge_mean": 0.18200233492343001,
+      "edge_p95": 0.4944364366369242,
+      "area_mean": 0.33285580382065966,
+      "normal_jump_p95_deg": 14.44700708077478,
+      "normal_jump_over20": 0.03092980161325485,
+      "max_motion_m": 0.04697492791617103,
+      "guide_weight_free": 1.0,
+      "local_edge_mean": 0.14799124051760437
+    },
+    "final": {
+      "variant": "P1_CONTROLE",
+      "step": 20,
+      "video_frame": 155,
+      "iou": 0.8156671579186033,
+      "fold": 0.8865329066348258,
+      "edge_mean": 0.2105135615921216,
+      "edge_p95": 0.592309085472242,
+      "area_mean": 0.3943735334998524,
+      "normal_jump_p95_deg": 25.357105292074497,
+      "normal_jump_over20": 0.065838238500109,
+      "max_motion_m": 0.04523215520871137,
+      "guide_weight_free": 1.0,
+      "local_edge_mean": 0.15524540537197262
+    }
+  },
+  {
+    "name": "L1_LIBERACAO_SUAVE",
+    "stage12": {
+      "variant": "L1_LIBERACAO_SUAVE",
+      "step": 12,
+      "video_frame": 88,
+      "iou": 0.7912887980585005,
+      "fold": 0.6008426869600925,
+      "edge_mean": 0.17109364458717696,
+      "edge_p95": 0.45615568814953145,
+      "area_mean": 0.31904022832618467,
+      "normal_jump_p95_deg": 12.979145929176763,
+      "normal_jump_over20": 0.024798343143666884,
+      "max_motion_m": 0.0376893818010942,
+      "guide_weight_free": 0.26182375500942484,
+      "local_edge_mean": 0.05057318809765556
+    },
+    "final": {
+      "variant": "L1_LIBERACAO_SUAVE",
+      "step": 20,
+      "video_frame": 155,
+      "iou": 0.7945368171021377,
+      "fold": 0.8661737639016659,
+      "edge_mean": 0.20178737434509908,
+      "edge_p95": 0.543776766744881,
+      "area_mean": 0.3775511171202229,
+      "normal_jump_p95_deg": 19.923658687713818,
+      "normal_jump_over20": 0.04978744277305428,
+      "max_motion_m": 0.03319012009095127,
+      "guide_weight_free": 0.26182375500942484,
+      "local_edge_mean": 0.06408439025950252
+    }
+  },
+  {
+    "name": "L2_LIBERACAO_FORTE",
+    "stage12": {
+      "variant": "L2_LIBERACAO_FORTE",
+      "step": 12,
+      "video_frame": 88,
+      "iou": 0.7747877122877123,
+      "fold": 0.579571030473523,
+      "edge_mean": 0.1649195977665211,
+      "edge_p95": 0.4467473539527534,
+      "area_mean": 0.30563392328762495,
+      "normal_jump_p95_deg": 12.89019853955945,
+      "normal_jump_over20": 0.02381730978853281,
+      "max_motion_m": 0.037721708202215556,
+      "guide_weight_free": 0.08650689682416329,
+      "local_edge_mean": 0.028484805858984837
+    },
+    "final": {
+      "variant": "L2_LIBERACAO_FORTE",
+      "step": 20,
+      "video_frame": 155,
+      "iou": 0.715272373540856,
+      "fold": 0.8394204154933818,
+      "edge_mean": 0.18464677128158016,
+      "edge_p95": 0.5253278350084127,
+      "area_mean": 0.3470226496381397,
+      "normal_jump_p95_deg": 19.620746023083708,
+      "normal_jump_over20": 0.04875190756485721,
+      "max_motion_m": 0.026456014534322617,
+      "guide_weight_free": 0.08650689682416329,
+      "local_edge_mean": 0.031409318038518895
+    }
+  },
+  {
+    "name": "L3_TECIDO_LIVRE",
+    "stage12": {
+      "variant": "L3_TECIDO_LIVRE",
+      "step": 12,
+      "video_frame": 88,
+      "iou": 0.7739184562713974,
+      "fold": 0.5582482026654543,
+      "edge_mean": 0.16546514025193956,
+      "edge_p95": 0.44715462876388506,
+      "area_mean": 0.3104744633203691,
+      "normal_jump_p95_deg": 12.704309039280478,
+      "normal_jump_over20": 0.023899062568127315,
+      "max_motion_m": 0.03797687406254375,
+      "guide_weight_free": 0.08650689682416329,
+      "local_edge_mean": 0.020364788023351062
+    },
+    "final": {
+      "variant": "L3_TECIDO_LIVRE",
+      "step": 20,
+      "video_frame": 155,
+      "iou": 0.7156824782187803,
+      "fold": 0.8337157182557159,
+      "edge_mean": 0.18338910328001132,
+      "edge_p95": 0.5210751452354975,
+      "area_mean": 0.34526463934966756,
+      "normal_jump_p95_deg": 19.69939638648094,
+      "normal_jump_over20": 0.049024416830172224,
+      "max_motion_m": 0.029346164227855378,
+      "guide_weight_free": 0.08650689682416329,
+      "local_edge_mean": 0.023271971127315876
+    }
+  }
+]

@@ -56,3 +56,7 @@ Passo a passo completo, para leigos: [docs/PASSO_A_PASSO.md](docs/PASSO_A_PASSO.
 ## Atualização V61
 
 Veja [docs/ATUALIZACAO_V61.md](docs/ATUALIZACAO_V61.md). Inclui motores experimentais na tela Tie-dye e bancada de pesquisa.
+
+## Atualização V65
+
+Veja [docs/ATUALIZACAO_V65.md](docs/ATUALIZACAO_V65.md) para a pesquisa de dobragem e a primeira integração transversal. As variantes V65 aparecem quando os binários são preparados com `python tools/exportar-v65.py --calcular`.

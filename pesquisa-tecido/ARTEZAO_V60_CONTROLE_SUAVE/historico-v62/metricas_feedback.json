@@ -1,0 +1,46 @@
+[
+  {
+    "name": "BASE_V05",
+    "note": "Referencia V60-V05 sem alteracoes estruturais.",
+    "final_iou": 0.8486425801183916,
+    "final_fold": 0.89157745259014,
+    "final_edge_mean": 0.22224181622616856,
+    "final_rough": 23.640744628313733,
+    "mean_iou": 0.8800466160153209,
+    "mean_fold": 0.40737001886585456,
+    "mean_edge": 0.14542785770917277
+  },
+  {
+    "name": "F1_CENTRO",
+    "note": "Recentraliza o olho do furacao e reduz a deriva do nucleo.",
+    "final_iou": 0.834964188439423,
+    "final_fold": 0.8817820217252444,
+    "final_edge_mean": 0.22584690795711626,
+    "final_rough": 22.745487113106847,
+    "mean_iou": 0.8778498775061468,
+    "mean_fold": 0.40600417661422183,
+    "mean_edge": 0.14684425792691097
+  },
+  {
+    "name": "F2_FUNIL",
+    "note": "Mantem o centro no meio, afunila o olho e prolonga as linhas principais ate o centro.",
+    "final_iou": 0.8305835010060362,
+    "final_fold": 0.890408306254517,
+    "final_edge_mean": 0.23132406520100665,
+    "final_rough": 23.0760802734686,
+    "mean_iou": 0.8772799671211228,
+    "mean_fold": 0.4018590430379489,
+    "mean_edge": 0.14910336918356332
+  },
+  {
+    "name": "F3_ETAPA10",
+    "note": "Ajuste localizado no padrao do meio: abaixa a dobra alta da direita e alonga a dobra inferior para o centro.",
+    "final_iou": 0.8340416919651892,
+    "final_fold": 0.8875226938874409,
+    "final_edge_mean": 0.2321008216477173,
+    "final_rough": 23.41521285419799,
+    "mean_iou": 0.877685386707801,
+    "mean_fold": 0.4025171290316386,
+    "mean_edge": 0.14967988882708155
+  }
+]

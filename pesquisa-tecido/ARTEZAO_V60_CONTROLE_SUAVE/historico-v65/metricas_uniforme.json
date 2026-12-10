@@ -1,0 +1,74 @@
+[
+  {
+    "name": "V65_01_LEVE",
+    "note": "Aperto leve uniforme.",
+    "final_iou": 0.702678120262759,
+    "final_fold": 0.8155390914392968,
+    "final_edge_mean": 0.1926368244325062,
+    "final_rough": 19.64727422590582,
+    "final_mean_radius": 0.09629474535505034,
+    "mean_iou": 0.8041548729055096,
+    "mean_fold": 0.38740988331959825,
+    "mean_edge": 0.12528451550188696
+  },
+  {
+    "name": "V65_02_MEDIO",
+    "note": "Aperto medio uniforme.",
+    "final_iou": 0.6854012376990971,
+    "final_fold": 0.8030219635347317,
+    "final_edge_mean": 0.19402860239761516,
+    "final_rough": 20.157135456243736,
+    "final_mean_radius": 0.09454742329673958,
+    "mean_iou": 0.7979557920282969,
+    "mean_fold": 0.3841589825061615,
+    "mean_edge": 0.12547394482599486
+  },
+  {
+    "name": "V65_03_FORTE",
+    "note": "Aperto forte uniforme.",
+    "final_iou": 0.6666666666666666,
+    "final_fold": 0.7860304412784067,
+    "final_edge_mean": 0.1957332998838857,
+    "final_rough": 20.521730271200916,
+    "final_mean_radius": 0.09285552128929378,
+    "mean_iou": 0.791502097843739,
+    "mean_fold": 0.37970961979699625,
+    "mean_edge": 0.1258122288825179
+  },
+  {
+    "name": "V65_04_PROGRESSIVO",
+    "note": "Aperto progressivo, mais forte no fim.",
+    "final_iou": 0.6744233309623006,
+    "final_fold": 0.7952631054323684,
+    "final_edge_mean": 0.19539958995774828,
+    "final_rough": 20.433854579449005,
+    "final_mean_radius": 0.09336998065255361,
+    "mean_iou": 0.8007136725664212,
+    "mean_fold": 0.3838332327394297,
+    "mean_edge": 0.12564484743559418
+  },
+  {
+    "name": "V65_05_PONTAS_LIVRES",
+    "note": "Aperto medio com maior preservacao das pontas livres.",
+    "final_iou": 0.681500253421186,
+    "final_fold": 0.8031120682936659,
+    "final_edge_mean": 0.19414233106174214,
+    "final_rough": 20.207741317179714,
+    "final_mean_radius": 0.09445926287632693,
+    "mean_iou": 0.7974881431639521,
+    "mean_fold": 0.38369777989545717,
+    "mean_edge": 0.1254922067221791
+  },
+  {
+    "name": "V65_06_ALINHADO",
+    "note": "Aperto medio + alinhamento das pregas.",
+    "final_iou": 0.6782203303942435,
+    "final_fold": 0.7983567747820094,
+    "final_edge_mean": 0.19476603561770917,
+    "final_rough": 20.304704531507205,
+    "final_mean_radius": 0.09413347414615993,
+    "mean_iou": 0.7963865107733323,
+    "mean_fold": 0.38323135906021816,
+    "mean_edge": 0.12557203700115446
+  }
+]

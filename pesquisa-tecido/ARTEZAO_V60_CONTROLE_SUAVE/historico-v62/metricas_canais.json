@@ -1,0 +1,46 @@
+[
+  {
+    "name": "C1_CANAIS",
+    "note": "Canais continuos da borda ao centro, centro travado.",
+    "final_iou": 0.8779367791542076,
+    "final_fold": 0.8824636514932988,
+    "final_edge_mean": 0.21879392785771282,
+    "final_rough": 31.859179636670667,
+    "mean_iou": 0.8729392513917045,
+    "mean_fold": 0.39343630562530263,
+    "mean_edge": 0.13733189306921728
+  },
+  {
+    "name": "C2_FUNIL_FORTE",
+    "note": "Funil espiralado mais forte, centro menor e mais afundado.",
+    "final_iou": 0.8682833030659117,
+    "final_fold": 0.8410739913550955,
+    "final_edge_mean": 0.21206612466438143,
+    "final_rough": 24.30060123796818,
+    "mean_iou": 0.8710478289160319,
+    "mean_fold": 0.3943688231453867,
+    "mean_edge": 0.13642388737811367
+  },
+  {
+    "name": "C3_ETAPA10",
+    "note": "Canal estrutural + correcao localizada na etapa 10.",
+    "final_iou": 0.864908503767492,
+    "final_fold": 0.8376900017517012,
+    "final_edge_mean": 0.21198474172068027,
+    "final_rough": 24.007237076037363,
+    "mean_iou": 0.8676549251957966,
+    "mean_fold": 0.39627622537276536,
+    "mean_edge": 0.13624402492754467
+  },
+  {
+    "name": "C4_CANAIS_LONGOS",
+    "note": "Linhas mais longas vindo da periferia, com menos lobulos locais.",
+    "final_iou": 0.8653465346534653,
+    "final_fold": 0.8742459166122948,
+    "final_edge_mean": 0.21819517095569624,
+    "final_rough": 26.836264343591303,
+    "mean_iou": 0.859489916021453,
+    "mean_fold": 0.3975487201586348,
+    "mean_edge": 0.13807773614151125
+  }
+]

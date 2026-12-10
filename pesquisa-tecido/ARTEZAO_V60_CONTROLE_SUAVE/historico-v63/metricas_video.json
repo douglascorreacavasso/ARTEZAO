@@ -1,0 +1,46 @@
+[
+  {
+    "name": "P1_PINCA_BASE",
+    "note": "Captura central + 6 principais + 6 secundarias, compactacao moderada.",
+    "final_iou": 0.8156671579186033,
+    "final_fold": 0.8865329066348258,
+    "final_edge_mean": 0.2105135615921218,
+    "final_rough": 25.357105292073378,
+    "mean_iou": 0.837254353233309,
+    "mean_fold": 0.40912880228408594,
+    "mean_edge": 0.1350506027184491
+  },
+  {
+    "name": "P2_COMPACTA",
+    "note": "Compactacao final mais forte, centro menor.",
+    "final_iou": 0.764123006833713,
+    "final_fold": 0.8675745081082971,
+    "final_edge_mean": 0.21243419631232635,
+    "final_rough": 25.77460983256855,
+    "mean_iou": 0.8218460635265782,
+    "mean_fold": 0.4031104820773329,
+    "mean_edge": 0.1370009434758159
+  },
+  {
+    "name": "P3_6M6S_ET12",
+    "note": "Seis principais e seis secundarias com ajuste nas etapas 10-12.",
+    "final_iou": 0.7837960855712335,
+    "final_fold": 0.8774179286307078,
+    "final_edge_mean": 0.21066175519233635,
+    "final_rough": 24.853199919974642,
+    "mean_iou": 0.8262205837798471,
+    "mean_fold": 0.40596857668948105,
+    "mean_edge": 0.136234651930888
+  },
+  {
+    "name": "P4_SEMIGRANDE",
+    "note": "Canais principais um pouco mais largos e secundarios mais discretos.",
+    "final_iou": 0.8139297848244621,
+    "final_fold": 0.8830664701591879,
+    "final_edge_mean": 0.20835524614782708,
+    "final_rough": 25.488972541498217,
+    "mean_iou": 0.83701921552053,
+    "mean_fold": 0.407734370730768,
+    "mean_edge": 0.13371488749593274
+  }
+]

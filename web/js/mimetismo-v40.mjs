@@ -31,12 +31,12 @@ export function referenciasAtelie(){return ref;}
 export function aplicarMimetismo(r){
  const m=ref[r.tipo]; if(!m) return r;
  r.cores=m.cores.slice(0,8);
- if(m.raio) r.fios.forEach(f=>{f.raio=Math.min(f.raio*m.raio, f.raio+0.5*r.escala);});
+ // V65: preservar o raio calculado pela receita. Aumentar a espessura aqui altera folgas e pode criar interseções.
  // Recolore por índice determinístico preservando variedade da paleta real.
  const seq=r.cores; let i=0;
  r.fios.forEach(f=>{f.cor=seq[i++%seq.length];});
  r.formas.forEach(f=>{f.cor=seq[i++%seq.length];});
- if(r.camera&&r.camera.pos) r.camera={pos:[0,0,36*r.escala],alvo:[0,0,0],fase:'Peça real de referência: '+(m.nota||'')};
+ if(r.camera&&r.camera.pos) r.camera={...r.camera,fase:'Peça real de referência: '+(m.nota||'')};
  const t=r.passos.length;
  r.passos.forEach((p,k)=>{
   const f=FASES.findLast(f=>k>=Math.floor(f[1]*t))||FASES[0]; // V40 original usava find(): todos os passos viravam 'Base'
