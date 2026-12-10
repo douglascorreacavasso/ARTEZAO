@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {catalogo,criarModelo,exercicios,novaPratica,moverPratica,premiarPratica,registrarExercicio,assinaturaModelo} from '../web/js/academia-v24.mjs';
+import {receita,manual} from '../web/js/receitas.mjs';
+import {receitaPadrao} from '../web/js/evolucao.mjs';
+import {assinatura,orcamento} from '../web/js/jogo-v22.mjs';
+import {premiarConclusao,resumoCampanha} from '../web/js/final-v14.mjs';
+import {novo,ateliers} from '../web/js/jogo.mjs';
+import {validarReceita} from '../web/js/validacao-v17.mjs';
+import {iniciar} from '../web/js/conhecimento.mjs';
+let report={modelos:0,exercicios:0,etapas:0,pontos:0,errosInjetados:0,repeticoes:0,reconstrucoes:0,orcamentos:0,grafo:0};let g=novo(),k=iniciar({}).conhecimento;
+for(let t of ateliers){let modelos=catalogo.filter(c=>c.tipo===t);assert.equal(modelos.length,3);let sigs=new Set();for(let c of modelos){let {receita:r,config:cfg}=criarModelo(c.id),v=validarReceita(r);assert(v.ok,JSON.stringify(v.erros));report.etapas+=r.passos.length;let r2=cfg.padrao?receitaPadrao(cfg.padrao):receita(t,cfg.n,cfg.cores,cfg.escala,cfg.perfil,cfg.motorVersao,cfg.opcoes,cfg.custom);assert.equal(assinatura(r2),assinatura(r));sigs.add(assinatura(r));report.reconstrucoes++;assert(Number.isFinite(orcamento(r).preco));report.orcamentos++;let ex=exercicios(c.id);assert.equal(ex.length,3);for(let e of ex){let st=novaPratica();assert.equal(premiarPratica(g,e,st),0);assert.equal(moverPratica(e,st,[-10,-10]),false);report.errosInjetados++;assert.equal(moverPratica(e,st,[NaN,0]),false);assert.equal(st.tentativas,1);assert(e.caminho.every(p=>p.every(x=>x>=0&&x<=1)));for(let p of e.caminho){assert(moverPratica(e,st,p));report.pontos++;}assert.equal(premiarPratica(g,e,st),12);assert.equal(premiarPratica(g,e,st),0);report.repeticoes++;assert(registrarExercicio(k,e,st,assinaturaModelo(c.id)));assert(k.nos['aula-v24:'+e.id]);report.grafo++;report.exercicios++;}report.modelos++;}assert.equal(sigs.size,3);}
+assert.equal(g.xp,report.exercicios*12);let campanha=novo(),regs=[{passo:1,origem:'manual'}];assert.equal(premiarConclusao(campanha,'modelo:v24-0-0','Tie-dye',regs,1),50);assert.equal(resumoCampanha(campanha,'Tie-dye').concluidos,0);assert.equal(premiarConclusao(campanha,'0-1:v14','Tie-dye',regs,1),50);assert.equal(resumoCampanha(campanha,'Tie-dye').concluidos,1);assert.equal(Object.keys(JSON.parse(JSON.stringify(g)).v24.praticas).length,report.exercicios);assert(Object.values(k.arestas).every(e=>k.nos[e.a]&&k.nos[e.b]));fs.writeFileSync('testes/resultado_v24.json',JSON.stringify(report,null,2));console.log(report);

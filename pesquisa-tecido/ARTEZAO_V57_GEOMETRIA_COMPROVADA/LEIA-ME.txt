@@ -1,0 +1,9 @@
+ARTEZAO V57 - PROVA DE GEOMETRIA REAL
+Protótipos V2 e V3. Nenhuma imagem dos candidatos foi produzida por gerador de imagens.
+Executado em CPU; não é Unity nem Newton. O movimento é uma parametrização polar com relevo amplo, não uma simulação física ou um mecanismo de colisores real.
+O molde aberto foi reconstruído da silhueta da V56, com frente e costas independentes e costuras aproximadas. A envoltória final e o progresso vêm das máscaras do vídeo. O ajuste testou 80 candidatos por variante na resolução 288x278. A pontuação não constitui validação independente porque utiliza a mesma referência usada para orientar a forma.
+As arestas e áreas variam muito: estes protótipos NÃO satisfazem o requisito de inelasticidade. A separação das duas folhas é um deslocamento por normais, não espessura física de cada folha. Interseções não foram auditadas completamente. A sequência de 43 estados usa uma curva global de progresso; não foi aprovada quadro a quadro.
+
+Para verificar sem reotimizar: Python 3.11, instalar requirements.txt, rodar verificar.py. Abre os OBJ exportados e renderiza novamente. Para reproduzir: relevo.py, depois verificar.py (ou EXECUTAR_V57.bat).
+Importe resultados/V2_final.obj ou V3_final.obj no Blender/Unity; OBJ em coordenadas Y-up. Os NPZ têm coordenadas Z-up e armazenam as 43 posições de cada vértice, faces, UV e identificação de camada. As imagens aramadas são as mesmas geometrias do render sólido. A referência do vídeo vem em data/video/espiral.npz. O arquivo metricas.json apresenta erros, e os arquivos V*_busca.json registram todas as tentativas.
+O OTA original e Unity não foram executados.

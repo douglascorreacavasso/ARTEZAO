@@ -1,0 +1,9 @@
+{
+  "configs": 1404,
+  "coords": 6327720,
+  "uvChecks": 175770,
+  "rayHits": 7800,
+  "faces": 234048,
+  "invalidos": 4,
+  "scope": "geometria e raycast analíticos; não prova física nem renderização WebGL"
+}

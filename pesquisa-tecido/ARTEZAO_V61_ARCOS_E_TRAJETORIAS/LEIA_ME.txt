@@ -1,0 +1,5 @@
+ARTEZAO V61 - bancada experimental (CPU)
+6 variantes de 20 estados. V01-V04: guia de arcos angulares. V05-V06: mistura do guia angular com guia V60.
+O guia encontra uma amplitude de relevo que tenta conservar o perimetro de cada anel e redistribui pontos por comprimento de arco. O limite de altura pode impedir conservar o perimetro. Nao garante comprimento radial ou isometria 2D; o ajuste regional altera o guia. A auditoria usa a malha efetiva.
+As poses sao exploratorias, inclusive apos reprovacao. Nao representa simulacao Newton, Unity, OTA original nem autocolisao validada. Espessura geometrica hipotetica. O comparativo usa quadros reais do video e renderizacao por triangulos. Nao usa gerador de imagens.
+Execute EXECUTAR_V61.bat para recalcular. Os arquivos em resultados61 guardam a mesma topologia, estados e OBJ final de cada caso. Nao possui checkpoint por quadro; resultados de casos completos podem ser preservados e retomados manualmente: python v61.py INICIO FIM (indices a partir de zero); python v61.py finish.

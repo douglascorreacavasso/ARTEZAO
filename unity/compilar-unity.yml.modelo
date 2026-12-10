@@ -1,0 +1,140 @@
+name: Compilar Unity, instalador Windows e publicar Pages
+on:
+  workflow_dispatch:
+    inputs:
+      publicar:
+        description: 'Publicar PREVIEW (após autorização e testes de aceitação)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: artezao-publicacao
+  cancel-in-progress: false
+jobs:
+  unity:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: StandaloneWindows64
+            method: ArtezaoBuild.CIWindows
+          - target: WebGL
+            method: ArtezaoBuild.CIWeb
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar Unity (licença configurada pelo proprietário)
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          unityVersion: auto
+          targetPlatform: ${{ matrix.target }}
+          buildsPath: Builds
+          buildMethod: ${{ matrix.method }}
+          versioning: None
+      - name: Verificar saída efetiva
+        shell: bash
+        run: |
+          if [ '${{ matrix.target }}' = StandaloneWindows64 ]; then
+            test -s Builds/StandaloneWindows64/Artezao.exe
+            test -s Builds/StandaloneWindows64/UnityPlayer.dll
+            test -d Builds/StandaloneWindows64/Artezao_Data
+          else
+            test -s Builds/WebGL/index.html
+            test -d Builds/WebGL/Build
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unity-${{ matrix.target }}
+          path: Builds/${{ matrix.target }}/
+          if-no-files-found: error
+  instalador:
+    needs: unity
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-StandaloneWindows64
+          path: Builds/Windows
+      - name: Compilar instalador real
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 7\ISCC.exe") | Where-Object {Test-Path $_} | Select-Object -First 1
+          if (!$iscc) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) {throw 'Falha ao instalar Inno Setup'}
+            $iscc = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 7\ISCC.exe") | Where-Object {Test-Path $_} | Select-Object -First 1
+          }
+          if (!$iscc) {throw 'ISCC ausente'}
+          & $iscc 'Distribuicao\Artezao.iss'
+          if ($LASTEXITCODE -ne 0) {throw 'Instalador falhou'}
+          $f='Builds/Installer/Artezao-Instalador-Windows-x64.exe'
+          if (!(Test-Path $f)) {throw 'Instalador ausente'}
+          (Get-FileHash $f -Algorithm SHA256).Hash.ToLower() + '  Artezao-Instalador-Windows-x64.exe' | Set-Content 'Builds/Installer/SHA256SUMS.txt' -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instalador-windows
+          path: Builds/Installer/
+          if-no-files-found: error
+  release:
+    needs: [unity, instalador]
+    if: inputs.publicar && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: instalador-windows
+          path: Release
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-WebGL
+          path: Release/Web
+      - id: tag
+        run: echo "tag=v33.0.0-preview.${GITHUB_RUN_NUMBER}.${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Criar pré-release (não versão aprovada)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          (cd Release/Web && zip -qr ../Artezao-Web.zip .)
+          gh release create "$TAG" Release/Artezao-Instalador-Windows-x64.exe Release/SHA256SUMS.txt Release/Artezao-Web.zip --target "$GITHUB_SHA" --prerelease --title "Artezão Unity $TAG" --notes "Prévia da migração Unity. Tie-dye em desenvolvimento; outras bancadas preservadas no legado. Consulte README e critérios de aceitação. Instalador sem assinatura digital própria."
+  pages:
+    needs: [release]
+    if: inputs.publicar && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: unity-WebGL
+          path: Builds/Web
+      - name: Montar vitrine com URLs da release existente
+        env:
+          TAG: ${{ needs.release.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: python Distribuicao/montar_site.py --web Builds/Web --repo "$REPO" --tag "$TAG" --out .site-build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .site-build
+      - uses: actions/deploy-pages@v4
+        id: deployment

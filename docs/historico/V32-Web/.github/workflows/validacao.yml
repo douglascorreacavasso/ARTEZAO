@@ -1,0 +1,50 @@
+name: Validar Artezão
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regras:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar sintaxe e dependências HTTP
+        run: |
+          find web/js -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -n 1 node --check
+          python testes/http-v27.py
+      - name: Regressão de jogo, receita e mobile
+        run: |
+          for f in v31 v31-malhas v31-revestimento worker-v31 pontos-v11 v30 v30-acessorios v29-direto v28-entrega v27-publicacao mobile-ui-v27 gestos-v20 gestos-v21 receitas integracao-v8 final-v14 jogo-v22 v23 v24 bancada; do
+            node --no-warnings --experimental-loader ./testes/loader.mjs "testes/$f.mjs" || exit 1
+          done
+  navegadores:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps ${{ matrix.engine }}
+      - name: Testar interface responsiva e gerar prints
+        run: python testes/navegador-v27.py --engine ${{ matrix.engine }}
+      - name: Guardar relatório e capturas disponíveis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacao-${{ matrix.engine }}
+          path: |
+            testes/resultado_navegador_v27.json
+            testes/prints-v27/

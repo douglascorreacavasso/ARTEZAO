@@ -1,0 +1,9 @@
+{
+  "projetos_backup": 51,
+  "backups_incompativeis_rejeitados": 8,
+  "restauracao": 1,
+  "reversoes": 2,
+  "manuais_html": 51,
+  "arquivos_cache": 51,
+  "escopo": "testes de módulo e arquivos; não comprova PWA no celular"
+}

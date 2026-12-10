@@ -1,0 +1,7 @@
+{
+  cenarios: 8500,
+  etapas: 660656,
+  atualizacoes: 8500,
+  falhas: 0,
+  escopo: 'Campanha, XP, prefixo de execução, persistência de projeto, normalização de transcrição; não teste de física.'
+}

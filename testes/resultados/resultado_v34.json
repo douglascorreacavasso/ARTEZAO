@@ -1,0 +1,12 @@
+{
+  "arquivos_preservados_byte_a_byte": 156,
+  "links_http_em_subpasta": 13,
+  "testes_distribuicao": 5,
+  "cenarios_site_sinteticos": 5,
+  "web_recursos_http": 63,
+  "web_imports": 121,
+  "web_api_get": 3,
+  "unity_compilada": false,
+  "installer_compilado": false,
+  "github_publicado": false
+}

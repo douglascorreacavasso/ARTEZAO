@@ -1,0 +1,8 @@
+export const ateliers=['Tie-dye','Tranças','Macramê','Tricô','Contas','Arame','Filtro dos sonhos','Crochê','Cerâmica','Torno','Costura','String art','Bordado','Tecelagem','Mosaico','Wire wrapping','Amigurumi'];
+export const ferramentas=['Bisnaga e dobra','Cruzar fios','Amarrar cordões','Agulhas','Enfiar contas','Alicate','Tecer teia','Agulha de crochê','Torno de argila','Ferramenta de corte','Agulha de costura','Passar fio entre pinos','Agulha de bordar','Urdume e trama','Assentar tesselas','Enrolar arame','Laçadas em volume'];
+export function config(t,n,s,c){let pal=Array.isArray(c)?c.filter(x=>typeof x==='string'&&/^#[a-f\d]{6}$/i.test(x)).slice(0,8):[];return {tipo:ateliers.includes(t)?t:ateliers[0],n:Number.isFinite(n)?Math.max(3,Math.min(24,Math.round(n))):8,escala:Number.isFinite(s)?Math.max(.5,Math.min(2,s)):1,cores:pal.length?pal:['#df35aa']};}
+export function novo(){return {xp:0,feitos:{},premios:{}};}
+export function pontos(g,id,p,total,modo='manual'){if(!Number.isInteger(p)||!Number.isInteger(total)||total<1||p<1||p>total||typeof id!=='string'||!id||id.length>150||!['manual','assistido'].includes(modo))return 0;const k='p:'+id+':'+p;if(Object.hasOwn(g.feitos,k))return 0;g.feitos[k]=true;let x=modo==='manual'?10:3;g.xp+=x;return x;}
+export function nivel(g){return 1+Math.floor(Math.sqrt(g.xp/100));}
+export function desafio(t,l){let i=ateliers.indexOf(t);return {id:`${i}-${l}`,n:Math.min(24,4+l*2),escala:1,meta:Math.min(24,4+l*2),titulo:`${t} · desafio ${l}`};}
+export function perfil(tipo,n,escala){return Array.from({length:n+1},(_,i)=>{let t=i/n;return [escala*(tipo==='Torno'?2.4+.6*Math.cos(t*Math.PI):2+1.4*Math.sin(Math.PI*t)),escala*(-4+8*t)];});}

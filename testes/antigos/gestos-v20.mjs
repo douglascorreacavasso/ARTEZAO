@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import {amostrar,comprimentos} from '../web/js/motor.js';
+function antiga(pts,cum,t){if(pts.length===1)return pts[0].slice();const L=cum.at(-1)*Math.min(1,Math.max(0,t));let i=1;while(i<cum.length-1&&cum[i]<L)i++;const seg=cum[i]-cum[i-1]||1,u=(L-cum[i-1])/seg;return pts[i-1].map((x,j)=>x+(pts[i][j]-x)*u)}
+let count=0;for(let n of [1,2,3,8,24,120,500,1400])for(let k=0;k<10;k++){let p=Array.from({length:n},(_,i)=>i%5===0&&i>0?[Math.cos(i-1),Math.sin(i-1),i-1]:[Math.cos(i),Math.sin(i),i]);let c=comprimentos(p);for(let t of [-.1,0,...Array.from({length:100},(_,j)=>j/99),1,1.1]){assert.deepEqual(amostrar(p,c,t),antiga(p,c,t));count++;}}console.log(JSON.stringify({amostras:count,escopo:'Equivalência exata da busca binária do ponto na trajetória; não mede FPS ou gesto real.'}));

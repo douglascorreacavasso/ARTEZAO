@@ -1,0 +1,9 @@
+{
+  "pe_gui_x64": true,
+  "payload_bytes": 4531242,
+  "payload_entries": 117,
+  "web_entries": 111,
+  "sha256": "bb1c1d0328924a39ef47babc7f1d99071759351e54e7d84a147078d60c148e57",
+  "executado_windows": false,
+  "assinatura_digital": false
+}

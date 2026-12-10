@@ -1,0 +1,519 @@
+{
+  "escopo": "Testes geométricos e de contratos; não certificam fabricação, material nem autocontato.",
+  "seed": 310208,
+  "configuracoes": 90,
+  "etapas": 3558,
+  "gestos": 90,
+  "malhas": [
+    {
+      "aneis": 32,
+      "lados": 8,
+      "vertices": 1024,
+      "triangulos": 1984,
+      "bytes": 36096,
+      "verticesMovidos": 1024,
+      "ms": 9
+    },
+    {
+      "aneis": 128,
+      "lados": 16,
+      "vertices": 8192,
+      "triangulos": 16256,
+      "bytes": 293376,
+      "verticesMovidos": 8192,
+      "ms": 28
+    },
+    {
+      "aneis": 512,
+      "lados": 16,
+      "vertices": 32768,
+      "triangulos": 65408,
+      "bytes": 1178112,
+      "verticesMovidos": 32768,
+      "ms": 124
+    },
+    {
+      "aneis": 1024,
+      "lados": 32,
+      "vertices": 131072,
+      "triangulos": 261888,
+      "bytes": 4715520,
+      "verticesMovidos": 131072,
+      "ms": 167
+    },
+    {
+      "aneis": 4096,
+      "lados": 64,
+      "vertices": 1048576,
+      "triangulos": 2096640,
+      "bytes": 37742592,
+      "verticesMovidos": 1048576,
+      "ms": 983
+    },
+    {
+      "aneis": 8192,
+      "lados": 64,
+      "vertices": 2097152,
+      "triangulos": 4193792,
+      "bytes": 75491328,
+      "verticesMovidos": 2097152,
+      "ms": 1524
+    }
+  ],
+  "simulacoes": [
+    {
+      "nos": 16,
+      "amplitude": 0.05,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 1.9111935497260418e-8,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 16,
+      "amplitude": 0.05,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 1.9111935497260418e-8,
+      "maxCompressao": 0.4927537871252704
+    },
+    {
+      "nos": 16,
+      "amplitude": 0.05,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 1.9111935497260418e-8,
+      "maxCompressao": 0.6176143933713578
+    },
+    {
+      "nos": 16,
+      "amplitude": 0.4,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 11,
+      "rejeitados": 8,
+      "erro": 5.523858757628392e-10,
+      "maxCompressao": 0.9982326559473729
+    },
+    {
+      "nos": 16,
+      "amplitude": 0.4,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 11,
+      "rejeitados": 8,
+      "erro": 5.523858757628392e-10,
+      "maxCompressao": 0.9996753857862521
+    },
+    {
+      "nos": 16,
+      "amplitude": 0.4,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 11,
+      "rejeitados": 8,
+      "erro": 5.523858757628392e-10,
+      "maxCompressao": 0.9997552908234824
+    },
+    {
+      "nos": 16,
+      "amplitude": 1,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 7,
+      "rejeitados": 8,
+      "erro": 3.777849891697628e-9,
+      "maxCompressao": 0.9952052155678222
+    },
+    {
+      "nos": 16,
+      "amplitude": 1,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 7,
+      "rejeitados": 8,
+      "erro": 3.777849891697628e-9,
+      "maxCompressao": 0.9991193253083755
+    },
+    {
+      "nos": 16,
+      "amplitude": 1,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 7,
+      "rejeitados": 8,
+      "erro": 3.777849891697628e-9,
+      "maxCompressao": 0.9993361067709292
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.05,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.000011496173739775003,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.05,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.000011496173739775003,
+      "maxCompressao": 0.08818670822881314
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.05,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.000011496173739775003,
+      "maxCompressao": 0.3126330569724899
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.4,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.00008554887611486157,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.4,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.00008554887611486157,
+      "maxCompressao": 0.6875807865584325
+    },
+    {
+      "nos": 32,
+      "amplitude": 0.4,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.00008554887611486157,
+      "maxCompressao": 0.7644839775594338
+    },
+    {
+      "nos": 32,
+      "amplitude": 1,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 11,
+      "erro": 9.251732130543576e-7,
+      "maxCompressao": 0.9665710426219218
+    },
+    {
+      "nos": 32,
+      "amplitude": 1,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 11,
+      "erro": 9.251732130543576e-7,
+      "maxCompressao": 0.993859987420353
+    },
+    {
+      "nos": 32,
+      "amplitude": 1,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 11,
+      "erro": 9.251732130543576e-7,
+      "maxCompressao": 0.9953713751322661
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.05,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0002957015185158352,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.05,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0002957015185158352,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.05,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0002957015185158352,
+      "maxCompressao": 0.2436357360535525
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.4,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0020624169370303033,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.4,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0020624169370303033,
+      "maxCompressao": 0.6301963830332576
+    },
+    {
+      "nos": 64,
+      "amplitude": 0.4,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.0020624169370303033,
+      "maxCompressao": 0.7212249656712251
+    },
+    {
+      "nos": 64,
+      "amplitude": 1,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.00005364260494486803,
+      "maxCompressao": 0.963450724734486
+    },
+    {
+      "nos": 64,
+      "amplitude": 1,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.00005364260494486803,
+      "maxCompressao": 0.9932868678083749
+    },
+    {
+      "nos": 64,
+      "amplitude": 1,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.00005364260494486803,
+      "maxCompressao": 0.9949393311170827
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.05,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001329002920671077,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.05,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001329002920671077,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.05,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001329002920671077,
+      "maxCompressao": 0.22779408617163255
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.4,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.007817108408146938,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.4,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.007817108408146938,
+      "maxCompressao": 0.6119564075853934
+    },
+    {
+      "nos": 128,
+      "amplitude": 0.4,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.007817108408146938,
+      "maxCompressao": 0.7074748303336043
+    },
+    {
+      "nos": 128,
+      "amplitude": 1,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.0009351622754314734,
+      "maxCompressao": 0.9897736474095427
+    },
+    {
+      "nos": 128,
+      "amplitude": 1,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.0009351622754314734,
+      "maxCompressao": 0.9981216903405282
+    },
+    {
+      "nos": 128,
+      "amplitude": 1,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 9,
+      "rejeitados": 9,
+      "erro": 0.0009351622754314734,
+      "maxCompressao": 0.9985840434874751
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.05,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001600470522279267,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.05,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001600470522279267,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.05,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.001600470522279267,
+      "maxCompressao": 0.2245153161259189
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.4,
+      "revestimento": 0.12,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.013944146571403913,
+      "maxCompressao": 0
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.4,
+      "revestimento": 0.32,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.013944146571403913,
+      "maxCompressao": 0.612119203348876
+    },
+    {
+      "nos": 256,
+      "amplitude": 0.4,
+      "revestimento": 0.4,
+      "completo": true,
+      "aceitos": 16,
+      "rejeitados": 0,
+      "erro": 0.013944146571403913,
+      "maxCompressao": 0.7075975532937682
+    },
+    {
+      "nos": 256,
+      "amplitude": 1,
+      "revestimento": 0.12,
+      "completo": false,
+      "aceitos": 8,
+      "rejeitados": 8,
+      "erro": 0.012196683081234939,
+      "maxCompressao": 0.9964863476313162
+    },
+    {
+      "nos": 256,
+      "amplitude": 1,
+      "revestimento": 0.32,
+      "completo": false,
+      "aceitos": 8,
+      "rejeitados": 8,
+      "erro": 0.012196683081234939,
+      "maxCompressao": 0.9993546352792213
+    },
+    {
+      "nos": 256,
+      "amplitude": 1,
+      "revestimento": 0.4,
+      "completo": false,
+      "aceitos": 8,
+      "rejeitados": 8,
+      "erro": 0.012196683081234939,
+      "maxCompressao": 0.999513494287413
+    }
+  ],
+  "ciclos": 1000000,
+  "invalidos": 5,
+  "erroMaxOraculo": 4.440892098500626e-16,
+  "msOraculo": 1570
+}

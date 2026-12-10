@@ -1,0 +1,1 @@
+{"armazenamento_cenarios":6,"passos_guia":33,"acoes_premiaveis":17,"duplicacoes_testadas":33,"xp_guia":34,"escopo":"Regras e seletores; não testa toque ou renderização real."}

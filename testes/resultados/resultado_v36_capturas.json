@@ -1,0 +1,305 @@
+{
+  "escopo": "DOM isolado Chromium com toque emulado e armazenamento em memória. Projeção alternativa, sem validação de WebGL.",
+  "casos": [
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "print": "1440x900-6-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "print": "1440x900-7-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Torno",
+      "ok": true,
+      "modo": "projecao",
+      "print": "1440x900-8-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "print": "1440x900-9-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "String art",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Bordado",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Mosaico",
+      "ok": true,
+      "modo": "projecao",
+      "print": "1440x900-13-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "print": "390x844-6-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "print": "390x844-7-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Torno",
+      "ok": true,
+      "modo": "projecao",
+      "print": "390x844-8-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "print": "390x844-9-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "String art",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Bordado",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Mosaico",
+      "ok": true,
+      "modo": "projecao",
+      "print": "390x844-13-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao"
+    }
+  ],
+  "erros": [],
+  "aprovados": 32
+}

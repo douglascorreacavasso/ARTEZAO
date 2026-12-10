@@ -1,0 +1,229 @@
+{
+  "configuracoes": 75,
+  "etapas": 2682,
+  "alteracoes": 75,
+  "volumes": 36,
+  "volumesRecusados": 36,
+  "malhas": 600,
+  "unioes": [
+    {
+      "s": 0.5,
+      "over": 0.3,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 0.3,
+      "aperto": 0.5,
+      "erro": 0.03663247257176272,
+      "erroCostura": 0.020269883595070554,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 0.3,
+      "aperto": 1,
+      "erro": 0.06872555499772515,
+      "erroCostura": 0.1434610449348736,
+      "convergiu": false
+    },
+    {
+      "s": 0.5,
+      "over": 0.8,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 0.8,
+      "aperto": 0.5,
+      "erro": 0.029767997665956614,
+      "erroCostura": 0.02170221239012871,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 0.8,
+      "aperto": 1,
+      "erro": 0.09416455590060324,
+      "erroCostura": 0.24743758069208494,
+      "convergiu": false
+    },
+    {
+      "s": 0.5,
+      "over": 1.5,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 1.5,
+      "aperto": 0.5,
+      "erro": 0.002709565557160065,
+      "erroCostura": 1.3308552602431747e-7,
+      "convergiu": true
+    },
+    {
+      "s": 0.5,
+      "over": 1.5,
+      "aperto": 1,
+      "erro": 0.0066323613364993594,
+      "erroCostura": 0.00007151764499970653,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 0.3,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 0.3,
+      "aperto": 0.5,
+      "erro": 0.03663247257176272,
+      "erroCostura": 0.020269883595070554,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 0.3,
+      "aperto": 1,
+      "erro": 0.06872555499772515,
+      "erroCostura": 0.1434610449348736,
+      "convergiu": false
+    },
+    {
+      "s": 1,
+      "over": 0.8,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 0.8,
+      "aperto": 0.5,
+      "erro": 0.029767997665956614,
+      "erroCostura": 0.02170221239012871,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 0.8,
+      "aperto": 1,
+      "erro": 0.09416455590060324,
+      "erroCostura": 0.24743758069208494,
+      "convergiu": false
+    },
+    {
+      "s": 1,
+      "over": 1.5,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 1.5,
+      "aperto": 0.5,
+      "erro": 0.002709565557160065,
+      "erroCostura": 1.3308552602431747e-7,
+      "convergiu": true
+    },
+    {
+      "s": 1,
+      "over": 1.5,
+      "aperto": 1,
+      "erro": 0.0066323613364993594,
+      "erroCostura": 0.00007151764499970653,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 0.3,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 0.3,
+      "aperto": 0.5,
+      "erro": 0.03663247257176272,
+      "erroCostura": 0.020269883595070554,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 0.3,
+      "aperto": 1,
+      "erro": 0.06872555499772515,
+      "erroCostura": 0.1434610449348736,
+      "convergiu": false
+    },
+    {
+      "s": 2,
+      "over": 0.8,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 0.8,
+      "aperto": 0.5,
+      "erro": 0.029767997665956614,
+      "erroCostura": 0.02170221239012871,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 0.8,
+      "aperto": 1,
+      "erro": 0.09416455590060324,
+      "erroCostura": 0.24743758069208494,
+      "convergiu": false
+    },
+    {
+      "s": 2,
+      "over": 1.5,
+      "aperto": 0,
+      "erro": 0,
+      "erroCostura": 0,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 1.5,
+      "aperto": 0.5,
+      "erro": 0.002709565557160065,
+      "erroCostura": 1.3308552602431747e-7,
+      "convergiu": true
+    },
+    {
+      "s": 2,
+      "over": 1.5,
+      "aperto": 1,
+      "erro": 0.0066323613364993594,
+      "erroCostura": 0.00007151764499970653,
+      "convergiu": true
+    }
+  ],
+  "treino": 204,
+  "invalidos": 5,
+  "convergentes": 21
+}

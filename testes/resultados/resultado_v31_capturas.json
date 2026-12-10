@@ -1,0 +1,205 @@
+{
+  "escopo": "DOM isolado Chromium com toque emulado e armazenamento em memória. Projeção alternativa, sem validação de WebGL.",
+  "casos": [
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-macrame-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-arame-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-filtro-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-croche-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-wire-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-amigurumi-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-macrame-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-arame-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-filtro-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-croche-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-wire-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-amigurumi-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-macrame-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-arame-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-filtro-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-croche-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-wire-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-amigurumi-direto.png"
+    }
+  ],
+  "erros": [],
+  "aprovados": 18
+}

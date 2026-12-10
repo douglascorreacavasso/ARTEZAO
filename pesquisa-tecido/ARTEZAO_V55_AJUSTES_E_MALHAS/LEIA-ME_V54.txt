@@ -1,0 +1,24 @@
+ARTEZAO V54 — continuidade V53-B, referencia temporal e banho
+
+O motor Newton da V53-B permanece intacto; ainda nao foi executado em CUDA aqui.
+O novo observador_temporal.py compara silhuetas de quadros com referencia do video real,
+com alinhamento temporal monotono (DTW), sem normalizar escala quadro a quadro.
+Prepare as capturas de tecido claro em fundo colorido, camera fixa e enquadramento igual
+à referencia: 288x540 (tela vertical recortada) ou ROI 288x278. Ordem alfabetica dos arquivos.
+Nao compara tecido pintado nem garante vincos, colisao, ou conservacao fisica.
+AUDITAR_TRAJETORIA.bat: arraste a pasta de imagens sobre o BAT; gera ARTEZAO_V54_AUDITORIA_TEMPORAL.zip.
+Para faixa horizontal/vertical, execute apos PREPARAR_OBSERVADOR.bat:
+.venv_visual\Scripts\python.exe observador_temporal.py --technique faixa_horizontal --images "C:\caminho\quadros"
+Use faixa_vertical para o maio. Para teste: --self-test sem --images.
+
+banho.py: prototipo independente de pigmento no espaco material. Recebe fracoes de
+imersao por amostra, passos de tempo, adjacencias e contatos reais fornecidos pelo motor.
+Mantem pigmento superficial, absorvido, agua local e pigmento removido na agua.
+Nao gera estampa espiral: a estampa depende das amostras materiais pintadas e da geometria.
+Progressao depende de tempo/profundidade; mergulhos completos sao contados separadamente.
+Ainda nao conectado ao Unity ou ao Newton e nao calcula contatos geometricos por si mesmo.
+Teste: .venv_visual\Scripts\python.exe banho.py
+
+Os arquivos data/video/*.npz possuem as 123 mascaras e recortes RGB de referencia;
+fases.json tem os intervalos aproximados anotados a partir do video.
+O relatorio de video separado contem os 1680 quadros extraidos e folhas de contato.

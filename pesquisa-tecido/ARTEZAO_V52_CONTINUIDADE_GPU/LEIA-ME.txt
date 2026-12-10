@@ -1,0 +1,13 @@
+ARTEZAO V52 - continuidade dos 100 milhoes da V51
+
+A V51 concluiu 100000000 candidatos na RTX 3060, mas a geometria final ficou achatada. O checkpoint original (101 elites, 42 parametros) esta em data/sementes_v51.npz e serve exclusivamente como semente; as perdas antigas nao sao reutilizadas. A nova meta conta apenas candidatos V52 efetivamente avaliados. O checkpoint V51 anterior nao deve ser copiado para V52_progresso.
+
+1. Extraia todos os arquivos sobre a pasta anterior para reaproveitar .venv, ou em nova pasta. Nao apague V51_progresso.
+2. TESTE_GPU.bat verifica CUDA e gera um relatorio separado em TESTE. PREPARAR_AMBIENTE.bat reaproveita ambiente funcional e nao atualiza pip.
+3. PILOTO_100_MIL.bat executa 100000 candidatos. Veja o comparativo no ZIP final do piloto e envie para avaliacao. A meta esta explicita em relatorio.json. O piloto e a execucao completa compartilham V52_progresso.
+4. EXECUTAR_100_MILHOES.bat continua ate 100000000 candidatos V52. Se ja fez o piloto, retoma dele. Relatorios finais tem o mesmo nome; guarde o do piloto em outra pasta se desejar comparar.
+5. A cada 10 segundos ou 4096 candidatos, duas geracoes alternadas de checkpoints sao gravadas com validacao e flush. Depois de queda de energia, execute o mesmo BAT. Nao apague V52_progresso. Pode perder o lote e o trabalho posterior ao ultimo checkpoint valido.
+
+Mudancas: sem mistura com os oito moldes antigos; centro fixo reduzido; tres familias de pregas com topo largo, vales estreitos e retorno lateral; penalidade para tecido fora de quadro; criticos de vincos internos, centro e densidade de vincos; maior peso para deformacao de comprimento; selecao preserva elites de cada familia; 80x80 na busca. O relatorio exporta OBJ com UV, renderizacao de triangulos 256x256, comparativo V51, ranking por selecao e ranking_auditoria.json com avaliacao visual alternativa dos finalistas. A ordem de exibicao inclui representantes de cada familia, nao e uma ordenacao global estrita. Os scores V51 e V52 nao sao comparaveis.
+
+Limites: busca por pontos com z-buffer e sombras aproximadas; auditoria de triangulos em finalistas, nao em todos candidatos. Nao e simulacao fisica XPBD nem Unity executado. Nao ha certificacao de autocolisoes, espessura, gramatura ou atrito. O tecido ainda pode esticar e atravessar a si mesmo. Uma foto nao determina a geometria tridimensional unica. CUDA precisa ser validado na maquina Windows. Nao ha overclock nem desativacao do antivirus. A busca pode consumir mais tempo que V51 devido ao aumento de resolucao.

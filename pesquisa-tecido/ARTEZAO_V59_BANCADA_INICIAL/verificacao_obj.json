@@ -1,0 +1,26 @@
+{
+  "1": {
+    "vertices": 50640,
+    "triangles": 101312,
+    "max_abs_coordinate_error_m": 4.999942779249089e-09,
+    "topology_match": true
+  },
+  "4": {
+    "vertices": 50640,
+    "triangles": 101312,
+    "max_abs_coordinate_error_m": 4.999971388308655e-09,
+    "topology_match": true
+  },
+  "6": {
+    "vertices": 50640,
+    "triangles": 101312,
+    "max_abs_coordinate_error_m": 4.999961861207325e-09,
+    "topology_match": true
+  },
+  "9": {
+    "vertices": 50640,
+    "triangles": 101312,
+    "max_abs_coordinate_error_m": 4.999914170189523e-09,
+    "topology_match": true
+  }
+}

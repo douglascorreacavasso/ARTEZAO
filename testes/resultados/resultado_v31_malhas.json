@@ -1,0 +1,50 @@
+{
+  "escopo": "Vértices de superfície regenerados a cada quadro sobre o eixo físico. Sem solver volumétrico de cada vértice ou calibração experimental.",
+  "densidades": [
+    {
+      "vertices": 1048576,
+      "quadros": 25,
+      "vertexChecks": 26214400,
+      "moved": 25165824,
+      "maxDelta": 0.08120909742958833,
+      "ms": 4140
+    },
+    {
+      "vertices": 2097152,
+      "quadros": 25,
+      "vertexChecks": 52428800,
+      "moved": 50331648,
+      "maxDelta": 0.08170338103245774,
+      "ms": 8604
+    }
+  ],
+  "convergencia": [
+    {
+      "nosPorFio": 8,
+      "erroCordalCm": 0.13177856934944332,
+      "distanciaEixos": 0.4364428613011134
+    },
+    {
+      "nosPorFio": 16,
+      "erroCordalCm": 0.030259089825089763,
+      "distanciaEixos": 0.6394818203498204
+    },
+    {
+      "nosPorFio": 32,
+      "erroCordalCm": 0.007164520561627013,
+      "distanciaEixos": 0.6856709588767459
+    },
+    {
+      "nosPorFio": 64,
+      "erroCordalCm": 0.0017392286221095776,
+      "distanciaEixos": 0.6965215427557808
+    },
+    {
+      "nosPorFio": 128,
+      "erroCordalCm": 0.00042825432500862015,
+      "distanciaEixos": 0.6991434913499828
+    }
+  ],
+  "pontosCroche": 1785,
+  "configuracoesCroche": 12
+}

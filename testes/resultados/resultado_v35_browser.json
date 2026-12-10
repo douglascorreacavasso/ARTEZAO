@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "cards": 17,
+    "flow": "ok",
+    "save_reopen": true,
+    "pintura_tecido": 2,
+    "pintura_mesa": 1,
+    "renderer": "Modo alternativo de prévia Canvas (WebGL indisponível). Não equivale à iluminação PBR.",
+    "errors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "cards": 17,
+    "flow": "ok",
+    "save_reopen": true,
+    "pintura_tecido": 1,
+    "pintura_mesa": 1,
+    "renderer": "Modo alternativo de prévia Canvas (WebGL indisponível). Não equivale à iluminação PBR.",
+    "errors": []
+  }
+]

@@ -1,0 +1,19 @@
+name: Verificar fontes e distribuição Unity
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  fontes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy trimesh pillow scipy pyyaml
+      - run: python tests/validate_data.py
+      - run: python tests/test_distribution.py
+      - run: node tests/test_site.mjs

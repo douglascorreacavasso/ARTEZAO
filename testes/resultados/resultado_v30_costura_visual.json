@@ -1,0 +1,43 @@
+{
+  "escopo": "DOM isolado Chromium com toque emulado e armazenamento em memória. Projeção alternativa, sem validação de WebGL.",
+  "casos": [
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-costura-direto.png",
+      "print_lab": "1440x900-costura-tensao.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-costura-direto.png",
+      "print_lab": "390x844-costura-tensao.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-costura-direto.png",
+      "print_lab": "844x390-costura-tensao.png"
+    }
+  ],
+  "erros": [],
+  "aprovados": 3
+}

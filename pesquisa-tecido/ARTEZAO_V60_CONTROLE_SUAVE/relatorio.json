@@ -1,0 +1,231 @@
+{
+  "best": {
+    "variant": "V02",
+    "grid": 14,
+    "folds": 7,
+    "strain_weight": 2,
+    "bending_weight": 0.025,
+    "thickness": 0.012,
+    "phase": 0.2,
+    "height": 0.14,
+    "twist": 1.8,
+    "mean_iou": 0.8277182433522434,
+    "final_iou": 0.7516434038721297,
+    "final_edge": 0.12952902272632397,
+    "final_rough": 8.601098096187684,
+    "mean_rough": 4.74503208888856,
+    "first_rejected": 3
+  },
+  "rank": [
+    {
+      "variant": "V02",
+      "grid": 14,
+      "folds": 7,
+      "strain_weight": 2,
+      "bending_weight": 0.025,
+      "thickness": 0.012,
+      "phase": 0.2,
+      "height": 0.14,
+      "twist": 1.8,
+      "mean_iou": 0.8277182433522434,
+      "final_iou": 0.7516434038721297,
+      "final_edge": 0.12952902272632397,
+      "final_rough": 8.601098096187684,
+      "mean_rough": 4.74503208888856,
+      "first_rejected": 3
+    },
+    {
+      "variant": "V04",
+      "grid": 14,
+      "folds": 7,
+      "strain_weight": 1.5,
+      "bending_weight": 0.015,
+      "thickness": 0.014,
+      "phase": 0.1,
+      "height": 0.14,
+      "twist": 1.8,
+      "mean_iou": 0.8316603700300261,
+      "final_iou": 0.7634622334658475,
+      "final_edge": 0.13662863135589198,
+      "final_rough": 9.451620386283164,
+      "mean_rough": 5.527037422034299,
+      "first_rejected": 4
+    },
+    {
+      "variant": "V06",
+      "grid": 16,
+      "folds": 7,
+      "strain_weight": 1.2,
+      "bending_weight": 0.01,
+      "thickness": 0.012,
+      "phase": 0.25,
+      "height": 0.15,
+      "twist": 2.2,
+      "mean_iou": 0.8421730872738203,
+      "final_iou": 0.7871624778099598,
+      "final_edge": 0.15942288096623294,
+      "final_rough": 11.396557187499589,
+      "mean_rough": 6.700293285023484,
+      "first_rejected": 4
+    },
+    {
+      "variant": "V03",
+      "grid": 16,
+      "folds": 8,
+      "strain_weight": 0.6,
+      "bending_weight": 0.008,
+      "thickness": 0.014,
+      "phase": -0.1,
+      "height": 0.15,
+      "twist": 1.9,
+      "mean_iou": 0.8600013139511333,
+      "final_iou": 0.803921568627451,
+      "final_edge": 0.18357821209738376,
+      "final_rough": 17.595354444265077,
+      "mean_rough": 8.755484385574329,
+      "first_rejected": 3
+    },
+    {
+      "variant": "V05",
+      "grid": 18,
+      "folds": 8,
+      "strain_weight": 0.35,
+      "bending_weight": 0.004,
+      "thickness": 0.012,
+      "phase": 0.2,
+      "height": 0.17,
+      "twist": 2.1,
+      "mean_iou": 0.880759353879865,
+      "final_iou": 0.8470960498111667,
+      "final_edge": 0.22168371159177738,
+      "final_rough": 23.489003194127307,
+      "mean_rough": 11.989633452130064,
+      "first_rejected": 3
+    },
+    {
+      "variant": "V01",
+      "grid": 10,
+      "folds": 6,
+      "strain_weight": 8,
+      "bending_weight": 0.1,
+      "thickness": 0.012,
+      "phase": 0.1,
+      "height": 0.12,
+      "twist": 1.6,
+      "mean_iou": 0.7077998725551227,
+      "final_iou": 0.5426390539948696,
+      "final_edge": 0.08816868292304784,
+      "final_rough": 3.9054561615651138,
+      "mean_rough": 1.8134292255792186,
+      "first_rejected": 4
+    }
+  ],
+  "baseline": [
+    {
+      "step": 1,
+      "p95": 0.0,
+      "over20": 0.0
+    },
+    {
+      "step": 2,
+      "p95": 0.0,
+      "over20": 0.0
+    },
+    {
+      "step": 3,
+      "p95": 0.0005588606626880639,
+      "over20": 0.0
+    },
+    {
+      "step": 4,
+      "p95": 38.82197078208747,
+      "over20": 0.1422498364944408
+    },
+    {
+      "step": 5,
+      "p95": 52.09755549538282,
+      "over20": 0.21544582515805538
+    },
+    {
+      "step": 6,
+      "p95": 68.51000339561742,
+      "over20": 0.24356878133856552
+    },
+    {
+      "step": 7,
+      "p95": 80.08329317925629,
+      "over20": 0.25730324831044254
+    },
+    {
+      "step": 8,
+      "p95": 85.16442672135813,
+      "over20": 0.263734466971877
+    },
+    {
+      "step": 9,
+      "p95": 87.64376656065474,
+      "over20": 0.26547852626989316
+    },
+    {
+      "step": 10,
+      "p95": 85.4403868156008,
+      "over20": 0.2444408109875736
+    },
+    {
+      "step": 11,
+      "p95": 85.10336481881829,
+      "over20": 0.23348593852190974
+    },
+    {
+      "step": 12,
+      "p95": 86.63530908224402,
+      "over20": 0.22700021800741224
+    },
+    {
+      "step": 13,
+      "p95": 85.38042169546135,
+      "over20": 0.22596468279921517
+    },
+    {
+      "step": 14,
+      "p95": 85.54009015007932,
+      "over20": 0.22498364944408109
+    },
+    {
+      "step": 15,
+      "p95": 92.74853957029475,
+      "over20": 0.23408545890560278
+    },
+    {
+      "step": 16,
+      "p95": 97.66559198015938,
+      "over20": 0.24144320906910835
+    },
+    {
+      "step": 17,
+      "p95": 102.92728763682028,
+      "over20": 0.2472204054937868
+    },
+    {
+      "step": 18,
+      "p95": 104.2290579708878,
+      "over20": 0.25359712230215825
+    },
+    {
+      "step": 19,
+      "p95": 107.59746165136552,
+      "over20": 0.2554501853063004
+    },
+    {
+      "step": 20,
+      "p95": 109.75562121982522,
+      "over20": 0.2581207761063876
+    }
+  ],
+  "variants": 6,
+  "states": 120,
+  "vertices": 50640,
+  "faces": 101312,
+  "obj_max_error": 1.23710632293772e-08,
+  "limitations": "CPU; spline cinematico, sem colisao validada ou material calibrado. Espessura hipotetica. OTA/Unity nao executados. Poses exploratorias apos reprovacao."
+}

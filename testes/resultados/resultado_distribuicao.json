@@ -1,0 +1,13 @@
+{
+  "legacy_files_identical": 311,
+  "legacy_images": 110,
+  "unity_game_scripts_identical": [
+    "GarmentCloth.cs",
+    "ArtezaoGame.cs"
+  ],
+  "static_distribution_tests": 4,
+  "unity_compiled": false,
+  "windows_installer_compiled": false,
+  "github_actions_executed": false,
+  "synthetic_site_tests": 5
+}

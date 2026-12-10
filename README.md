@@ -1,0 +1,58 @@
+# Artezão — laboratório de artesanato 3D
+
+Idealizado por Douglas. Jogo e laboratório para aprender e simular artesanato passo a passo: tie-dye, filtro dos sonhos, arame, amigurumi, macramê, contas, tricô e mais (17 ateliês). Funciona no **computador** e no **celular**.
+
+## Abrir agora
+
+| Onde | Como |
+|---|---|
+| **Windows** | Dois cliques em `Abrir-Artezao-Windows.bat` (ou direto em `Artezao.exe`). |
+| **Celular pela rede de casa** | No PC: `Abrir-no-Celular-Windows.bat`. A janela mostra um endereço `http://192.168...`; abra no navegador do celular (mesmo Wi-Fi). |
+| **Celular pela internet** | Depois de publicar no GitHub Pages (abaixo), abra o endereço `https://SEU-USUARIO.github.io/artezao/` no celular. |
+| **Linux** | `./abrir-artezao.sh` (precisa de Python 3 ou Node). |
+| **Mac** | Dois cliques em `Abrir-Artezao-Mac.command` (na 1ª vez: botão direito → Abrir). |
+
+**Instalar no celular como aplicativo:** abra o endereço no Chrome (Android) → menu ⋮ → *Instalar app* / *Adicionar à tela inicial*. No iPhone: Safari → Compartilhar → *Adicionar à Tela de Início*. Depois da primeira abertura ele funciona sem internet.
+
+**Instalar no computador:**
+- Windows: `Instalar-Artezao-Windows-x64.exe` (nas Releases do GitHub ou em `instalador/saida/`).
+- Linux: `sh instalador/linux/instalar.sh` (cria o atalho no menu).
+- Mac: dois cliques em `instalador/mac/instalar.command`.
+
+Passo a passo completo, para leigos: [docs/PASSO_A_PASSO.md](docs/PASSO_A_PASSO.md).
+
+## Publicar no GitHub
+
+1. Crie um repositório (ex.: `artezao`) e envie esta pasta inteira (a raiz já tem o `index.html`).
+2. No GitHub: **Settings → Pages → Source: GitHub Actions**. O workflow `site.yml` publica sozinho a cada envio.
+3. Para gerar os instaladores de Windows, Linux e Mac: crie uma tag `v46` (ou rode o workflow *Gerar instaladores* em **Actions**). Os arquivos aparecem em **Releases**.
+
+## Pastas
+
+| Pasta | O que tem |
+|---|---|
+| `index.html` | Entrada do jogo (GitHub Pages abre por aqui). |
+| `web/` | O aplicativo: telas, motores 3D (`js/`), imagens, three.js local, modo offline (`sw.js`). |
+| `lab/` | Páginas de laboratório e comparação (camiseta quadro a quadro, simulação rígida, filtro interativo, mecânicas). |
+| `tools/` | Servidor Node, laço automático de ajuste da camiseta (`tools/laco`), gerador da lista offline. |
+| `instalador/` | Instalador Windows (Go), scripts de Linux e Mac. |
+| `unity/` | Projeto Unity (física sólida de tecido, corda e arame). Ainda não compilado. |
+| `testes/` | `node testes/verificar.mjs` confere todos os módulos. Testes antigos em `testes/antigos`. |
+| `docs/` | Manual, arquitetura, passo a passo; histórico das versões em `docs/historico`. |
+
+## Desenvolvimento
+
+- Servidor local: `python servidor.py` (ou `node tools/servidor.mjs`), porta 8876. `--lan` libera para o celular.
+- Depois de criar/remover arquivos em `web/`, rode `python tools/gerar-sw.py` para atualizar o modo offline.
+- Verificação: `node testes/verificar.mjs`.
+
+## Limites conhecidos
+
+- A camiseta do tie-dye ainda está sendo ajustada contra os quadros de referência (laço em `tools/laco`).
+- Unity: scripts conferidos só por sintaxe, não compilados.
+- Instalador Windows sem assinatura digital (o Windows pode avisar "editor desconhecido").
+- Licença do código: a definir pelo autor.
+
+## Atualização V61
+
+Veja [docs/ATUALIZACAO_V61.md](docs/ATUALIZACAO_V61.md). Inclui motores experimentais na tela Tie-dye e bancada de pesquisa.

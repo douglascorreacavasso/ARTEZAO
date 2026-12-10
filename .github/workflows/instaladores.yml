@@ -1,0 +1,35 @@
+name: Gerar instaladores (Windows, Linux, Mac)
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: Windows (instalador + Artezao.exe portátil)
+        run: |
+          python3 instalador/instalador-web/build_web_installer.py
+          cd instalador/instalador-web && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w -H windowsgui' -o ../saida/Artezao.exe ./launcher
+      - name: Linux e Mac (pacotes zip com instalador)
+        run: |
+          for so in linux mac; do
+            mkdir -p pacote/Artezao && cp -r index.html web tools servidor.py abrir-artezao.sh Abrir-Artezao-Mac.command README.md pacote/Artezao/
+            mkdir -p pacote/Artezao/instalador && cp -r instalador/$so pacote/Artezao/instalador/
+            (cd pacote && zip -qr ../instalador/saida/Artezao-$so.zip Artezao) && rm -rf pacote
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instaladores
+          path: instalador/saida/
+      - name: Anexar à release (só em tags v*)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" instalador/saida/* --title "Artezão $GITHUB_REF_NAME" --notes "Instaladores gerados automaticamente." || gh release upload "$GITHUB_REF_NAME" instalador/saida/* --clobber

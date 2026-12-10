@@ -1,0 +1,36 @@
+# Saídas geradas (os instaladores vão para as Releases do GitHub)
+instalador/saida/
+instalador/instalador-web/setup/payload.zip
+instalador/instalador-web/setup/termos.txt
+# Dados pessoais e locais
+dados/
+artezao-backup*.json
+.env
+.env.*
+*.pfx
+*.p12
+*.keystore
+# Laço de ajuste da camiseta (resultados locais)
+tools/laco/saida/
+tools/laco/ciclos.csv
+# Unity
+unity/[Ll]ibrary/
+unity/[Tt]emp/
+unity/[Oo]bj/
+unity/[Ll]ogs/
+unity/[Bb]uilds/
+unity/UserSettings/
+*.csproj
+*.sln
+# Sistema e ferramentas
+__pycache__/
+*.py[cod]
+node_modules/
+.venv/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.rar
+tools/laco/varredura/
+tools/laco/VARREDURA.html

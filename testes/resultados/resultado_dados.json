@@ -1,0 +1,158 @@
+{
+  "seed": 3209,
+  "scope": "Dados, topologia inicial e reprodução matemática independente das fórmulas. Unity não instalado.",
+  "meshes": [
+    {
+      "garment": "Camiseta",
+      "scale": 0.85,
+      "vertices": 3140,
+      "triangles": 6276,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00028151999999999843
+    },
+    {
+      "garment": "Camiseta",
+      "scale": 1,
+      "vertices": 3140,
+      "triangles": 6276,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0003311999999999988
+    },
+    {
+      "garment": "Camiseta",
+      "scale": 1.15,
+      "vertices": 3140,
+      "triangles": 6276,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00038087999999999913
+    },
+    {
+      "garment": "Blusa",
+      "scale": 0.85,
+      "vertices": 3506,
+      "triangles": 7008,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0002855999999999985
+    },
+    {
+      "garment": "Blusa",
+      "scale": 1,
+      "vertices": 3506,
+      "triangles": 7008,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00033599999999999825
+    },
+    {
+      "garment": "Blusa",
+      "scale": 1.15,
+      "vertices": 3506,
+      "triangles": 7008,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00038639999999999795
+    },
+    {
+      "garment": "Calça",
+      "scale": 0.85,
+      "vertices": 2988,
+      "triangles": 5972,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0002529599999999983
+    },
+    {
+      "garment": "Calça",
+      "scale": 1,
+      "vertices": 2988,
+      "triangles": 5972,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00029759999999999807
+    },
+    {
+      "garment": "Calça",
+      "scale": 1.15,
+      "vertices": 2988,
+      "triangles": 5972,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00034223999999999914
+    },
+    {
+      "garment": "Shorts",
+      "scale": 0.85,
+      "vertices": 3454,
+      "triangles": 6904,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00018767999999999837
+    },
+    {
+      "garment": "Shorts",
+      "scale": 1,
+      "vertices": 3454,
+      "triangles": 6904,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00022079999999999949
+    },
+    {
+      "garment": "Shorts",
+      "scale": 1.15,
+      "vertices": 3454,
+      "triangles": 6904,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.00025391999999999884
+    },
+    {
+      "garment": "Tecido",
+      "scale": 0.85,
+      "vertices": 5202,
+      "triangles": 10400,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0003263999999999984
+    },
+    {
+      "garment": "Tecido",
+      "scale": 1,
+      "vertices": 5202,
+      "triangles": 10400,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0003839999999999982
+    },
+    {
+      "garment": "Tecido",
+      "scale": 1.15,
+      "vertices": 5202,
+      "triangles": 10400,
+      "watertight": true,
+      "oriented": true,
+      "min_triangle_area": 0.0004415999999999972
+    }
+  ],
+  "samples": 1000000,
+  "max_unfold_error": 6.661338147750939e-16,
+  "min_y": 0.16600030394538154,
+  "images": 22,
+  "unity_executed": false,
+  "camera_parameter_cases": 1350,
+  "cs_structural_files": 4,
+  "legacy_report": {
+    "analiticos": 1000000,
+    "rechecks": 9091215,
+    "receitas": 156,
+    "statuses": {
+      "concluido": 57,
+      "geometria_inicial_insegura": 72,
+      "limite_auditoria": 27
+    }
+  }
+}

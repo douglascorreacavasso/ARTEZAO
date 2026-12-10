@@ -1,0 +1,61 @@
+{
+  "engine": "chromium",
+  "escopo": "Emulação de navegador, não aparelho físico. Hospedagem estática em subpasta /artezao/; API local não utilizada.",
+  "http": {
+    "index.html": {
+      "status": 200,
+      "mime": "text/html",
+      "bytes": 8787
+    },
+    "artezao.css": {
+      "status": 200,
+      "mime": "text/css",
+      "bytes": 29869
+    },
+    "js/app.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 72097
+    },
+    "js/publicacao-v27.mjs": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 2013
+    },
+    "js/aula-interface-v27.mjs": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 10682
+    },
+    "vendor/three/three.module.min.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 670681
+    },
+    "vendor/three/addons/controls/OrbitControls.js": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 29888
+    },
+    "js/reversa-worker-v21.mjs": {
+      "status": 200,
+      "mime": "text/javascript",
+      "bytes": 215
+    }
+  },
+  "casos": [
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "toque_emulado": true,
+      "ok": false
+    }
+  ],
+  "erros": [],
+  "prints": [],
+  "visual": false,
+  "bloqueio_ou_falha": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:37277/artezao/\nCall log:\n  - navigating to \"http://127.0.0.1:37277/artezao/\", waiting until \"domcontentloaded\"\n",
+  "traceback": "Error"
+}

@@ -1,0 +1,17 @@
+{
+  "cycles": 100000000,
+  "resolution": 48,
+  "batch": 0,
+  "max_batch": 512,
+  "checkpoint_seconds": 10,
+  "report_every": 1000000,
+  "seed": 51749,
+  "top_models": 12,
+  "crop": [
+    137,
+    259,
+    304,
+    426
+  ],
+  "checkpoint_candidates": 4096
+}

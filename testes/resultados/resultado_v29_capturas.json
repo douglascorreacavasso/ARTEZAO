@@ -1,0 +1,511 @@
+{
+  "escopo": "DOM isolado em Chromium, arquivos reais; armazenamento em memória; sem validação de navegação ou dispositivo físico.",
+  "casos": [
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 10,
+      "total": 10,
+      "print": "1440x900-tie-dye.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "1440x900-tie-dye-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "1440x900-trancas.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "1440x900-macrame.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 80,
+      "total": 80,
+      "print": "1440x900-trico.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "1440x900-contas.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "1440x900-contas-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "1440x900-arame.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 5,
+      "total": 5,
+      "print": "1440x900-filtro-dos-sonhos.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 81,
+      "total": 81,
+      "print": "1440x900-croche.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 9,
+      "total": 9,
+      "print": "1440x900-ceramica.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 6,
+      "print_direto": "1440x900-ceramica-direto.png",
+      "print_acabamento": "1440x900-ceramica-acabamento.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Torno",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 9,
+      "total": 9,
+      "print": "1440x900-torno.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 5,
+      "print_direto": "1440x900-torno-direto.png",
+      "print_acabamento": "1440x900-torno-acabamento.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 10,
+      "total": 10,
+      "print": "1440x900-costura.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "String art",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 5,
+      "total": 5,
+      "print": "1440x900-string-art.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "1440x900-string-art-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Bordado",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "1440x900-bordado.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 2,
+      "print_direto": "1440x900-bordado-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "1440x900-tecelagem.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Mosaico",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 64,
+      "total": 64,
+      "print": "1440x900-mosaico.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "1440x900-mosaico-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "1440x900-wire-wrapping.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 20,
+      "total": 20,
+      "print": "1440x900-amigurumi.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 10,
+      "total": 10,
+      "print": "390x844-tie-dye.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "390x844-tie-dye-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "390x844-trancas.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Macramê",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "390x844-macrame.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 80,
+      "total": 80,
+      "print": "390x844-trico.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "390x844-contas.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "390x844-contas-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Arame",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "390x844-arame.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Filtro dos sonhos",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 5,
+      "total": 5,
+      "print": "390x844-filtro-dos-sonhos.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Crochê",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 81,
+      "total": 81,
+      "print": "390x844-croche.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 9,
+      "total": 9,
+      "print": "390x844-ceramica.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 2,
+      "print_direto": "390x844-ceramica-direto.png",
+      "print_acabamento": "390x844-ceramica-acabamento.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Torno",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 9,
+      "total": 9,
+      "print": "390x844-torno.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 2,
+      "print_direto": "390x844-torno-direto.png",
+      "print_acabamento": "390x844-torno-acabamento.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 10,
+      "total": 10,
+      "print": "390x844-costura.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "String art",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 5,
+      "total": 5,
+      "print": "390x844-string-art.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "390x844-string-art-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Bordado",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "390x844-bordado.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 2,
+      "print_direto": "390x844-bordado-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 16,
+      "total": 16,
+      "print": "390x844-tecelagem.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Mosaico",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 64,
+      "total": 64,
+      "print": "390x844-mosaico.png",
+      "gesto_alterou_pixels": true,
+      "alteracoes": 1,
+      "print_direto": "390x844-mosaico-direto.png",
+      "receita_reiniciada": true
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Wire wrapping",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 8,
+      "total": 8,
+      "print": "390x844-wire-wrapping.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Amigurumi",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 20,
+      "total": 20,
+      "print": "390x844-amigurumi.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 10,
+      "total": 10,
+      "print": "844x390-tie-dye.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Torno",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 9,
+      "total": 9,
+      "print": "844x390-torno.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "passo": 80,
+      "total": 80,
+      "print": "844x390-trico.png"
+    }
+  ],
+  "erros": [],
+  "aprovados": 37
+}

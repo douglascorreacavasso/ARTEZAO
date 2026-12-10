@@ -1,0 +1,1 @@
+mergeInto(LibraryManager.library,{ArtezaoDownload:function(name,body){var n=UTF8ToString(name),b=UTF8ToString(body),u=URL.createObjectURL(new Blob([b],{type:'text/html;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}});

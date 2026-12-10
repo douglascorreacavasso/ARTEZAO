@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Artezão · jogo e laboratório artesanal</title>
+<link rel="icon" href="icone.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#25272c">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="artezao.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="fundo" aria-hidden="true"></canvas><div id="splash-v35" class="splash-v35" hidden><div class="splash-tools" aria-hidden="true"><span>✂️</span><span>🧵</span><span>🪡</span><span>🎨</span><span>🧶</span></div><img src="icons/icon-192.png" alt=""><h1>Bem-vindo ao Artezão</h1><p>Crie, aprenda e transforme suas ideias em arte.</p><button id="splash-pular">Começar</button></div>
+
+<header id="topo">
+  <button id="bt-casa" class="marca" data-dica="Início|Volta para a tela inicial (Novo, Recentes e Modos).">
+    <svg viewBox="0 0 64 64" class="ic-marca"><use href="#ic-carretel"/></svg><b>ARTESÃO</b>
+  </button>
+  <nav id="trilha" aria-label="onde estou"></nav>
+  <div class="esp"></div><span id="placar" class="pontos-jogo"></span>
+  <button class="bt-topo" id="bt-menu" aria-expanded="false">☰ Menu</button>
+  <button class="bt-topo" id="bt-atelies" data-dica="Ateliês|Todas as técnicas: escolha uma para simular passo a passo.">🧶 Ateliês</button>
+  <button class="bt-topo" id="bt-desenho" data-dica="Desenho → padrão|Desenhe ou envie uma imagem e o laboratório transforma em padrão de pulseira, contas, ponto-cruz, kumihimo ou tie-dye.">✏️ Desenho → padrão</button>
+  <button class="bt-topo" id="bt-livro" data-dica="Foto do livro|Traga a página de uma revista ou livro de receitas e o laboratório escreve o passo a passo completo.">📖 Foto do livro</button>
+  <button class="bt-topo" id="bt-lab" data-dica="Laboratório|Combine técnicas e materiais para inventar uma peça nova e salvar como receita.">🧪 Laboratório</button>
+  <button class="bt-topo" id="bt-grafo" data-dica="Grafo do gosto|O que o programa aprendeu com o que você fez e com as suas notas; sugere combinações novas.">🕸️ Grafo</button>
+  <button class="bt-topo" id="bt-projetos" data-dica="Meus projetos|Tudo que você salvou. Abre exatamente no passo em que parou e gera o manual em PDF.">🖼 Galeria</button>
+  <button class="bt-topo icone" id="bt-aula" data-dica="Modo aula|Aulas práticas separadas do modo jogo, com pontos e evolução.">🎓 Aulas</button>
+  <button class="bt-topo icone" id="bt-tutorial" data-dica="Guia de interface|Destaca os controles reais, na ordem de uso." aria-label="Guia de interface">❔ Guia</button>
+  <button class="bt-topo icone" id="bt-config" data-dica="Configurações|Velocidade das animações, fundo animado, tamanho do texto, onde os dados são gravados.">⚙️</button>
+</header>
+
+<main id="palco">
+<section id="v-tie-v35" class="vista" hidden></section>
+  <!-- ATELIÊS (galeria) -->
+  <section id="v-atelies" class="vista" hidden>
+    <div class="cab-vista"><h1>O que vamos construir hoje?</h1><p>Crie peças, pratique a criatividade, cumpra desafios e ganhe XP. A Academia é um modo separado, com aulas e guias dos controles.</p><div id="inicio-v27"><button id="inicio-aula" class="bt-forte">🎓 Modo aula</button><button id="inicio-guia">❔ Aprender a interface</button><button id="inicio-galeria">🖼 Minha galeria</button></div></div>
+    <p id="campanha" class="campanha"></p><a id="baixar-win-v35" class="instalar-v35" hidden download>↓ Instalador Windows (edição web)</a>
+    <div id="grade-atelies" class="grade-atelies"></div>
+  </section>
+
+  <!-- OFICINA (um ateliê aberto) -->
+  <section id="v-oficina" class="vista oficina" hidden>
+    <button id="of-fechar-gaveta" aria-label="Fechar painel lateral"></button><aside id="of-opcoes" class="of-opcoes" aria-label="opções do ateliê"></aside>
+    <div class="of-centro">
+      <div class="of-mobile-bar"><button id="of-toggle-op" aria-expanded="true">Materiais</button><button id="of-toggle-lado" aria-expanded="true">Instruções</button><span id="of-contagem"></span><small id="of-render-v29"></small></div><progress id="of-progresso" value="0" max="1"></progress>
+      <div id="of-aula-v23" hidden></div><div id="of-exposicao-v23"><button id="of-expo-voltar">← Galeria</button><span>Exposição 3D · somente visualização</span></div><div id="of-cena" class="of-cena" data-dica="Bancada 3D|Manipular peça: arraste a alça. Câmera ativa: arraste para girar e use dois dedos para aproximar ou deslocar."></div>
+      <div id="of-guia-jogo-v37" class="of-guia-jogo-v37" aria-live="polite" hidden></div><div id="of-cena2d" class="of-cena" hidden></div>
+      <div id="of-mao" class="of-mao" hidden></div>
+      <div class="of-tools-v15"><button id="of-direto-v29" hidden>Criação direta</button><button id="of-guia-v27" aria-label="Guia dos controles da oficina">❔ Guia</button><button id="of-fullscreen" aria-pressed="false">Tela cheia</button><label class="qualidade-v19">Gráfico <select id="of-qualidade" aria-label="Qualidade gráfica"><option value="auto">Automático</option><option value="economia">Leve</option><option value="equilibrado">Equilibrado</option><option value="qualidade">Alto</option></select></label><button id="of-orbita" aria-pressed="false">Manipular peça</button><button id="of-zoom-in" aria-label="Aproximar">＋</button><button id="of-zoom-out" aria-label="Afastar">−</button><button id="of-foco" aria-pressed="false">Foco 3D</button></div>
+      <div class="of-barra-cena">
+        <button id="of-voltar" data-dica="Voltar um passo|Desfaz o último passo (tecla ⌫).">⟲ Voltar</button>
+        <button id="of-sozinho" data-dica="Fazer este passo sozinho|O laboratório faz o passo atual devagar, para você ver como é.">▶ Fazer este passo</button>
+        <button id="of-fileira" data-dica="Fazer o resto da fileira|Faz sozinho todos os passos até o fim da fileira, carreira ou volta atual.">⏩ Resto da fileira</button>
+        <button id="of-proximo" data-dica="Próximo passo (Espaço)|Pula para o próximo passo (fica marcado como feito pelo laboratório).">Próximo ▸</button>
+        <span class="sep"></span>
+        <button id="of-camera" data-dica="Câmera de frente|Volta a câmera para a posição de trabalho.">🎥</button>
+        <button id="of-maos" data-dica="Modo mãos ocupadas|Tela cheia com letras grandes: Espaço faz/avança, ⌫ volta, Esc sai. Para usar enquanto faz a peça de verdade.">🙌 Mãos ocupadas</button>
+      </div>
+      <div class="of-atalhos-v19"><button id="of-save-fast">Salvar</button><button id="of-manual-fast">Manual</button><button id="of-gif-fast">Ver instruções</button></div><ol id="of-linha" class="of-linha" aria-label="passos" data-dica="Linha dos passos|Cada conta é um passo. Clique numa conta para ir direto a ela."></ol>
+    </div>
+    <aside id="of-lado" class="of-lado">
+      <div class="of-gif-caixa" data-dica="GIF do passo|Repete o passo atual sem parar: o caminho do fio, a mão e o lado (por cima/por baixo)."><canvas id="of-gif" width="360" height="270"></canvas><span id="of-gif-rot" class="gif-rot"></span></div>
+      <div id="of-passo" class="of-passo"></div>
+      <div class="of-acoes">
+        <button id="of-salvar" class="bt-forte" data-dica="Salvar projeto|Guarda este trabalho no passo em que está. Aparece em Recentes e em Projetos.">💾 Salvar</button>
+        <button id="of-pdf" data-dica="Manual em PDF|Gera o manual para leigos: capa, materiais, cada passo com a figura e uma coluna «o que você prefere» para anotar.">📄 Manual PDF</button>
+        <button id="of-gostei" data-dica="Gostei|Conta para o grafo que você gostou desta combinação (técnica, cores, padrão).">👍</button>
+        <button id="of-naogostei" data-dica="Não gostei|Conta para o grafo que esta combinação não agradou; ele sugere menos parecidas.">👎</button>
+      </div>
+      <div id="of-material" class="of-material"></div>
+    </aside>
+  </section>
+
+  <!-- DESENHO → PADRÃO -->
+  <section id="v-desenho" class="vista" hidden></section>
+  <!-- FOTO DO LIVRO -->
+  <section id="v-livro" class="vista" hidden></section>
+  <!-- LABORATÓRIO -->
+  <section id="v-lab" class="vista" hidden></section>
+  <!-- GRAFO -->
+  <section id="v-grafo" class="vista" hidden></section>
+  <!-- PROJETOS -->
+  <section id="v-projetos" class="vista" hidden></section>
+  <!-- CONFIGURAÇÕES -->
+  <section id="v-config" class="vista" hidden></section>
+</main>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ic-carretel" viewBox="0 0 64 64">
+    <rect x="12" y="6" width="40" height="8" rx="3" fill="#8d7a68"/><rect x="12" y="50" width="40" height="8" rx="3" fill="#8d7a68"/>
+    <rect x="18" y="14" width="28" height="36" fill="#e46a6a"/>
+    <g stroke="#f4a46b" stroke-width="2.2" fill="none" opacity=".95"><path d="M18 19h28M18 25h28M18 31h28M18 37h28M18 43h28"/></g>
+    <path d="M46 36c8 2 10 10 4 16" stroke="#e8658a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script src="tour.js"></script>
+<script src="padrao.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

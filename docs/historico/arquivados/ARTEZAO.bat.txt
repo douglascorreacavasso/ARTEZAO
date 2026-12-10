@@ -1,0 +1,12 @@
+@echo off
+chcp 65001 >nul
+title Artesao V28
+cd /d "%~dp0"
+where python >nul 2>nul
+if errorlevel 1 (
+  echo Python nao encontrado. Instale o Python 3.
+  pause
+  exit /b 1
+)
+echo Abrindo o Artesao... deixe esta janela aberta enquanto usa o programa.
+python -I servidor.py

@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#25272c;color:#eee;font:600 18px system-ui;width:1600px}h1{margin:0;padding:10px 16px;font-size:26px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 6px 8px}figure{margin:0}figcaption{padding:4px 6px}canvas{width:100%;display:block;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"../web/vendor/three/three.module.min.js"}}</script>
+<h1 id=t></h1><div class=g id=g></div>
+<script type="module">
+import {ATELIES,renderizar} from '../web/js/passos-v39.mjs';
+const i=+new URLSearchParams(location.search).get('a'),[nome,etapas]=ATELIES[i];
+document.getElementById('t').textContent=`${i+2}. ${nome} — passo a passo proposto (V39)`;
+etapas.forEach((e,k)=>{let f=document.createElement('figure'),c=document.createElement('canvas');c.width=780;c.height=600;let cap=document.createElement('figcaption');cap.textContent=`Passo ${k+1} · ${e}`;f.append(c,cap);document.getElementById('g').append(f);try{renderizar(c,i,k)}catch(err){cap.textContent+=' ERRO '+err.message}});
+document.title='PRONTO';
+</script>

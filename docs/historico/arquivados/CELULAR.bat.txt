@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+echo Use somente em rede Wi-Fi privada e confiavel.
+ipconfig
+python servidor.py --lan --sem-navegador
+pause

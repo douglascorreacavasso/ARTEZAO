@@ -1,0 +1,25 @@
+ARTEZAO V53-A — LABORATORIO NEWTON VBD (experimental)
+
+1. Extraia em pasta nova. Nao substitua V52.
+2. Execute TESTE_GPU.bat. Requer Python 3.10+ (3.11/3.12 recomendado), internet para instalar dependencias e NVIDIA CUDA. Usa Newton 1.8.0 e Warp 1.17.0, sem atualizar pip. Se falhar, envie mensagem completa. Nenhuma troca silenciosa para CPU.
+3. Se teste passar, execute EXECUTAR_BANCADA.bat. Sao 12 casos, 480 quadros cada, 10 subpassos por quadro e 8 iteracoes VBD por subpasso. Nao sao 100 milhoes de simulacoes nem uma busca evolutiva.
+4. Relatorio ARTEZAO_V53_RELATORIO.zip na pasta do BAT. O teste usa relatorio separado.
+5. Para retomar apos queda de energia, execute o mesmo BAT novamente. Cada quadro concluido e salvo em arquivo NPZ atomico com posicao/velocidade. O solver e reconstruido na retomada, portanto os caches de contato nao sao preservados e a trajetoria pode divergir ligeiramente. Nao apague V53_progresso. Pode consumir gigabytes de disco.
+6. Para gerar relatorio parcial, primeiro pare o executor, depois execute GERAR_RELATORIO_PARCIAL.bat. O ZIP inclui referencia, comparativo superior aproximado, metricas, estados recentes e OBJ dos casos completos.
+
+A captura do metal e representada por uma regiao cinematicamente fixada que gira sem escala. Nao ha ainda um objeto metalico com geometria e atrito fisicos. O resto da camiseta e resolvido pelo Newton VBD. A roupa e uma malha dupla com costuras estreitas e quatro aberturas; a classificacao de costuras foi inferida do molde anterior. O contato usa distancia efetiva, nao volume solido de cada fio. A gramatura, rigidez e atrito sao hipoteses de teste. Nao ha pintura, OTA integrado ou garantia de reproduzir a referencia. O comparativo usa renderizacao aproximada por ordenacao de triangulos, nao o Unity. Nenhuma pontuacao visual e usada para aprovar automaticamente.
+
+Validacao local: geometria, compilacao sintatica Python e geracao de relatorio com estado inicial de teste (nao simulacao). Newton/Warp nao instalados no ambiente de desenvolvimento por falta de rede; execucao CUDA e API real pendentes. O BAT foi escrito para Windows, nao executado no Windows aqui.
+
+Referencias: https://github.com/newton-physics/newton/tree/v1.8.0
+https://github.com/newton-physics/newton/blob/v1.8.0/newton/examples/cloth/example_cloth_twist.py
+https://newton-physics.github.io/newton/1.8.0/guide/installation.html
+
+V53-B - OBSERVADOR INDEPENDENTE
+Mantem o motor Newton e a pasta V53_progresso da V53-A sem mudar a assinatura dos checkpoints. Extraia sobre a pasta anterior (nao apague V53_progresso).
+TESTE_GPU.bat e EXECUTAR_BANCADA.bat agora geram ARTEZAO_V53B_AUDITORIA.zip alem do relatorio fisico anterior. Envie os dois relatorios.
+AUDITAR_CAPTURAS.bat: arraste uma ou mais imagens recortadas de tecido branco/cinza sobre fundo amarelo, ou execute sem argumentos para auditar os checkpoints de producao existentes. Nao captura sua tela automaticamente. O observador nao precisa de GPU nem Newton e usa .venv_visual separado.
+Via terminal: .venv_visual\Scripts\python.exe observador.py --legacy "caminho_do_relatorio_V51.zip" "caminho_do_relatorio_V52.zip"
+Mapas: vermelho = vincos de referencia ausentes; azul = vincos extras. A comparacao normaliza a escala e centraliza a silhueta, sem medir tamanho absoluto. Os limiares sao heuristicos. A referencia recortada original tem 167x167 pixels; analise em grade 192x192 nao recupera detalhes perdidos.
+Auditoria fisica: ate 13 quadros validos amostrados, erro de comprimento e area, degeneracao, penetracao no plano, distancia aproximada entre vertices das camadas. Isso nao prova ausencia de intersecoes triangulo-triangulo nem continuidade entre todos os quadros. As tres vistas sao renderizacao aproximada por profundidade media de triangulos; nao sao capturas Unity. Nenhuma aprovacao fisica definitiva e emitida.
+Teste local: python testar_observador.py. Inclui controle positivo, disco liso negativo, checkpoints sinteticos e corrupcao proposital. Nao simula fisica. Motor Newton e CUDA ainda nao executados neste ambiente.

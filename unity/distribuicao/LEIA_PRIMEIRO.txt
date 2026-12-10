@@ -1,0 +1,8 @@
+O jogador nao usa BAT, Python, Unity Hub ou PowerShell.
+O arquivo final e Builds\Installer\Artezao-Instalador-Windows-x64.exe.
+Este pacote contem fontes, nao o instalador compilado.
+O desenvolvedor instala Unity 6.3 LTS e Inno Setup, abre PowerShell e executa:
+  .\Distribuicao\GERAR_RELEASE.ps1
+Ou usa GitHub Actions (veja docs/PUBLICACAO.md).
+Nao desative a politica de seguranca do Windows. Se a execucao de scripts estiver
+bloqueada, utilize o menu Artezão no Unity e o compilador Inno Setup diretamente.

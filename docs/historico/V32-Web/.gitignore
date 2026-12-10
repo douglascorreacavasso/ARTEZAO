@@ -1,0 +1,24 @@
+# Dados locais e pessoais
+dados/
+*.sqlite
+*.sqlite3
+*.db
+*.tmp
+.env
+.env.*
+artezao-backup*.json
+# Saídas e ambientes de teste
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+playwright-report/
+test-results/
+testes/prints-v27/
+testes/resultado*.json
+# Sistema e distribuição
+.DS_Store
+Thumbs.db
+*.zip
+*.rar

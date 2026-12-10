@@ -1,0 +1,10 @@
+{
+  "configuracoes": 85,
+  "capitulos": 255,
+  "etapas": 3416,
+  "eventos": 17000,
+  "galeria": 34,
+  "trofeus": 3,
+  "grafo": 17,
+  "criatividade": 17
+}

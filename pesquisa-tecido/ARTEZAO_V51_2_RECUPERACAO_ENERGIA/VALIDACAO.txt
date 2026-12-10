@@ -1,0 +1,15 @@
+Validacao local no ambiente de desenvolvimento (Linux, CPU, sem CUDA/Unity):
+- Compilacao sintatica do script Python: OK.
+- Execucao real com 32 candidatos e lote 8: OK.
+- Retomada do checkpoint de 32 ate 40: OK.
+- Relatorio final: 40 candidatos e 400 avaliacoes dos criticos; 12 finalistas.
+- ZIP testzip(): OK; ranking JSON, CSV, OBJ/NPZ, PNG e mapas de erro presentes.
+- Nao representa teste de 100 milhoes, de Windows BAT, de CUDA ou de Unity.
+
+V51.1: revisao estatica do BAT e integridade do ZIP; reparo Windows/CUDA ainda nao testado no Windows.
+
+V51.2 (Linux CPU): compilacao; 24 candidatos; processo morto por SIGKILL apos salvar 8;
+retomada automatica 8 -> 24 sem apagar lock residual; arquivo mais recente corrompido
+propositalmente, recuperacao da copia de 8 -> 32; ZIP final integro; fingerprint original
+conferido contra V51.1. Testes nao equivalem a queda fisica de energia ou Windows/CUDA.
+Migracao real V51.1 (8) -> V51.2 (16): OK. Duas copias invalidas: parada sem apagar; bloqueio de segunda instancia: OK em Linux.

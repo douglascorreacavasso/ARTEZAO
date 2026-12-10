@@ -1,0 +1,1 @@
+﻿Serão instalados Artezao.exe, UnityPlayer.dll, Artezao_Data e os demais arquivos do build Unity, recursos gráficos, bibliotecas necessárias e atalhos. O progresso de extração é exibido pelo Inno Setup. Unity Editor não é necessário para jogar. A build só pode ser distribuída após compilação e testes reais.

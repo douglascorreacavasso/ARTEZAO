@@ -1,0 +1,7 @@
+Newton VBD twist: https://github.com/newton-physics/newton/blob/main/newton/examples/cloth/example_cloth_twist.py
+Warp gripper/contact: https://github.com/jml-1/warp_vbd_cloth_sphere_simulation
+C-IPC: https://ipc-sim.github.io/C-IPC/ ; https://github.com/ipc-sim/Codim-IPC
+XPBD material: https://github.com/Syntaxswine/cloth-simulator
+StiffGIPC: https://github.com/haoxiangNtu/stiff-physics
+Unity cloth: https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/class-cloth
+Consulta documental, nao baixados/executados nesta etapa: rede do executor bloqueada.

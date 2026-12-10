@@ -1,0 +1,13 @@
+{
+  "arquivo": "Instalar-Artezao-Web-x64.exe",
+  "sha256": "679b04d9137c092f628dcd9f27a4aca6172148cdf70c11deb45fb3a8e67a0c79",
+  "bytes": 5379584,
+  "PE": "Windows x64 GUI",
+  "icone_PE": "diretorio de recursos presente, objdump sem corrupção",
+  "payload_embutido": true,
+  "arquivos_payload": 94,
+  "web_arquivo_a_arquivo": "identico",
+  "execucao_Windows": "nao realizada",
+  "antivirus": "nao realizado",
+  "Unity": "fonte nao compilada"
+}

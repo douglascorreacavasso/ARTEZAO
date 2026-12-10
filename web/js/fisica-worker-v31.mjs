@@ -1,0 +1,2 @@
+import {simularFiosDuplos,malhaFiosDuplos,revestimentoLocal} from './fisica-v31.mjs';
+self.onmessage=({data:d})=>{try{let s=simularFiosDuplos(d.config);if(d.local)s=revestimentoLocal(s,{maciezPontas:d.maciezPontas??.5});let m=malhaFiosDuplos(s.frames.at(Math.floor(s.frames.length/2)),{...d.malha,nucleo:s.nucleo});self.postMessage({ok:true,s,malha:{vertices:m.vertices,triangulos:m.triangulos,bytes:m.bytes,camadas:m.camadas}});}catch(e){self.postMessage({ok:false,erro:String(e.message)});}};

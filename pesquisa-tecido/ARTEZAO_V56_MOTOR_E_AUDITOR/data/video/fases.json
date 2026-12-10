@@ -1,0 +1,164 @@
+{
+  "source": "Tie Dye Jogo de Moda Dia 1 (arquivo do usuario)",
+  "fps": 30,
+  "video_frames": 8443,
+  "crop_xywh": [
+    679,
+    0,
+    576,
+    1080
+  ],
+  "reference_resolution": [
+    288,
+    540
+  ],
+  "fold_roi_y": [
+    120,
+    398
+  ],
+  "notes": "intervalos aproximados; anotacao visual, nao eventos internos do jogo",
+  "cycles": [
+    {
+      "id": "espiral",
+      "garment": "camiseta",
+      "fold": [
+        5.2,
+        6.4
+      ],
+      "tie": [
+        6.8,
+        16
+      ],
+      "paint": [
+        16,
+        54
+      ],
+      "bath": [
+        54,
+        64
+      ],
+      "release": [
+        65.6,
+        66.2
+      ],
+      "open": [
+        66.2,
+        66.6
+      ],
+      "bath_observed": {
+        "above": [
+          54.4,
+          56.4
+        ],
+        "lowering": [
+          56.8,
+          58.8
+        ],
+        "submerged": [
+          58.8,
+          62.0
+        ],
+        "lift": [
+          62.0,
+          62.4
+        ],
+        "drip": [
+          62.4,
+          63.6
+        ]
+      }
+    },
+    {
+      "id": "faixa_horizontal",
+      "garment": "camiseta",
+      "fold": [
+        105.6,
+        107.0
+      ],
+      "tie": [
+        107.4,
+        113
+      ],
+      "paint": [
+        113,
+        142
+      ],
+      "bath": [
+        142,
+        151
+      ],
+      "release_open": [
+        152,
+        156
+      ],
+      "bath_observed": {
+        "above": [
+          142,
+          143.2
+        ],
+        "lowering": [
+          143.2,
+          146.0
+        ],
+        "submerged": [
+          146.0,
+          148.8
+        ],
+        "lift": [
+          148.8,
+          149.6
+        ],
+        "drip": [
+          149.6,
+          150.4
+        ]
+      }
+    },
+    {
+      "id": "faixa_vertical",
+      "garment": "maio",
+      "fold": [
+        195.2,
+        196.2
+      ],
+      "tie_or_tape": [
+        196.6,
+        199.6
+      ],
+      "paint": [
+        200,
+        230.4
+      ],
+      "bath": [
+        231.2,
+        240.8
+      ],
+      "release_open": [
+        242,
+        246
+      ],
+      "bath_observed": {
+        "above": [
+          231.2,
+          232.0
+        ],
+        "lowering": [
+          232.0,
+          235.6
+        ],
+        "submerged": [
+          235.6,
+          238.4
+        ],
+        "lift": [
+          238.4,
+          239.2
+        ],
+        "drip": [
+          239.2,
+          240.0
+        ]
+      }
+    }
+  ]
+}

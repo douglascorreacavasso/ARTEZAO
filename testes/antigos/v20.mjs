@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {analisarFoto,novosModos,modosFoto,projetarReceita,erroMascara} from '../web/js/reversa-v20.mjs';
+import {interpretarLivro} from '../web/js/livro-v20.mjs';
+import {ateliers} from '../web/js/jogo.mjs';
+import {construir,validarReceita} from '../web/js/validacao-v17.mjs';
+let report={modos:modosFoto.length,atelies:ateliers.length,porModo:{},configuracoes:0,candidatos:0,etapas:0,livros:0,ataques:0,escopo:'Imagens sintéticas do próprio modelo, mais entradas inválidas; comparação de silhueta, não reconhecimento de fotografia real.'};
+for(let tipo of novosModos){report.porModo[tipo]={configuracoes:0,candidatos:0,etapas:0,menorErro:1,maiorErro:0};for(let n of [4,7,10])for(let view of [0,1]){let im=projetarReceita(tipo,{n,cores:['#ba4581','#307ba8'],escala:1,motorVersao:12},view);let cs=analisarFoto(im,{tipo,max:12,k:2});assert(cs.length>0&&cs.length<=5);assert(cs.every((c,i)=>!i||cs[i-1].erro<=c.erro));let p=report.porModo[tipo];p.menorErro=Math.min(p.menorErro,cs[0].erro);p.maiorErro=Math.max(p.maiorErro,cs[0].erro);for(let c of cs){assert(c.erro>=0&&c.erro<=1);assert(c.previa.rgba.length===48*48*4);let v=validarReceita(construir(tipo,c.config));assert(v.ok);assert.equal(v.etapas,c.etapas);report.candidatos++;report.etapas+=v.etapas;p.candidatos++;p.etapas+=v.etapas;}p.configuracoes++;report.configuracoes++;}}
+for(let tipo of ateliers){for(let n of [3,8,12]){let c=interpretarLivro(`Técnica: ${tipo}\nQuantidade: ${n}\nEscala: 1,2\nCores: #bbaa99, #1188ee\nFaça acabamento conforme manual`);assert.equal(c.tipo,tipo);assert.equal(c.config.n,n);assert.equal(c.pendentes.length,1);assert(c.validacao.ok);report.livros++;}}
+for(let t of ['', 'Técnica: Tricô\nQuantidade: -1','Técnica: Tricô\nQuantidade: 3\nPonto: alinhavo','Técnica: Macramê\nQuantidade: 8\nQuantidade: 9','Técnica: Arame\nQuantidade: 24\nEscala: NaN','Técnica: Macramê\nQuantidade: 3\nCores: #000','Técnica: Inexistente\nQuantidade: 5']){assert.throws(()=>interpretarLivro(t));report.ataques++;}
+let im={w:8,h:8,p:new Uint8ClampedArray(256)};for(let o of [{tipo:'Arame'},{tipo:'Arame',max:25},{tipo:'xxx'}]){assert.throws(()=>analisarFoto(im,o));report.ataques++;}assert.equal(erroMascara({mask:[1,0],aspect:1},{mask:[1,0],aspect:1}),0);
+fs.writeFileSync('testes/resultado_v20.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

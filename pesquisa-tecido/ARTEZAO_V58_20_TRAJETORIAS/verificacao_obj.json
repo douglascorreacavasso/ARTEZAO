@@ -1,0 +1,162 @@
+[
+  {
+    "variant": "V01",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "c4a61277cb6f4783ab503988094643cdc8cfccd105a79504fdb24313b8cc6a76"
+  },
+  {
+    "variant": "V02",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "965878d8070a6cf3a112de337ad3e0e7196383a425e3e5e33180ce4c317b2659"
+  },
+  {
+    "variant": "V03",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "c67519a20f6500a61a9f1ded5d9f9ef61095eb654c1d2a0edb1aefe7768abeb0"
+  },
+  {
+    "variant": "V04",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "cd66e20a4e387a33b3ff9bb43c767296e7d8a1d28862f0278bb356dea9897808"
+  },
+  {
+    "variant": "V05",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "7c73f337596cd9cdf6d9b68036928e51a3d355a711df44435061e492d60b4579"
+  },
+  {
+    "variant": "V06",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "186c1ecbc6454fa1e6a702a27633e9336721d648050d9e573870500401a70163"
+  },
+  {
+    "variant": "V07",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "f43497d22b9a5901c524edc27a01004a443d15315023f62b8002ba86bc1aac6a"
+  },
+  {
+    "variant": "V08",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "3aa03f6816dd84edc72ad5ad5dcecf03b093954c33457c46c03d81a377b573a9"
+  },
+  {
+    "variant": "V09",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "52f1a56a67d05bb86d9efe12a17fa1793ac8cbe1bd9976d68d474cad181e94e4"
+  },
+  {
+    "variant": "V10",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "ddad46cb40d67324c2e5a4617a88499590edcdb83646c2a07aabe89915e2ba21"
+  },
+  {
+    "variant": "V11",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "c32c1c1557e59c25d0eb00f44f6978a285c591a2e7daf8c0ab72e82d7a2e51f3"
+  },
+  {
+    "variant": "V12",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "483990edafeb2380d897d24f493502df70286a18d8600678ecea5a681b5ac3c8"
+  },
+  {
+    "variant": "V13",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "b4a376ccd837a94a05d0aeeacde60dda5b2c43e45955b3298e14e8ccd07f4103"
+  },
+  {
+    "variant": "V14",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "e22ce46c63116c39dc83d76f217a82ccad84daae7eb927a03e4af04435a5e750"
+  },
+  {
+    "variant": "V15",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "4d0b97a5df2a2cfbd3988e7b81c144f88a01e8b7786351f3d9eab603de8b9087"
+  },
+  {
+    "variant": "V16",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "004413712cc9840ee25a4f8b6617eb7000c1e2f39f9b403eaae6070476e7dc3e"
+  },
+  {
+    "variant": "V17",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "372170460e1a257d1bfdeb8acc22682c98a2654eadacafb698d5c0299d955aef"
+  },
+  {
+    "variant": "V18",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "45edce07dfe7028f4df6a2b5c3e9245d7ea47d7873e752a4ac334a9097d1bd7d"
+  },
+  {
+    "variant": "V19",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "b038a13fef0394c15b755002964ea345ec2fdff35b02e111eae5bded05fea583"
+  },
+  {
+    "variant": "V20",
+    "states": 43,
+    "vertices": 50640,
+    "faces": 101312,
+    "fixed_connectivity": true,
+    "sha256": "34ec72537277bd83f93287f7203cce78c3f9e6ab3ca9ba296e310642a181c31f"
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "best": {
+    "variant": "V20",
+    "perspective": 0.48,
+    "bend": true,
+    "axis": 1.5707963267948966,
+    "first_rejected": 4,
+    "step4_iou": 0.9174575670460363,
+    "step4_edge": 0.008921782045809826,
+    "mean_iou": 0.8950638661233129,
+    "step9_iou": 0.7653966485235504
+  },
+  "rank": [
+    {
+      "variant": "V20",
+      "perspective": 0.48,
+      "bend": true,
+      "axis": 1.5707963267948966,
+      "first_rejected": 4,
+      "step4_iou": 0.9174575670460363,
+      "step4_edge": 0.008921782045809826,
+      "mean_iou": 0.8950638661233129,
+      "step9_iou": 0.7653966485235504
+    },
+    {
+      "variant": "V16",
+      "perspective": 0.36,
+      "bend": true,
+      "axis": 1.5707963267948966,
+      "first_rejected": 4,
+      "step4_iou": 0.9174409448818898,
+      "step4_edge": 0.008974092467557995,
+      "mean_iou": 0.8939285306667875,
+      "step9_iou": 0.7617890338535005
+    },
+    {
+      "variant": "V12",
+      "perspective": 0.24,
+      "bend": true,
+      "axis": 1.5707963267948966,
+      "first_rejected": 4,
+      "step4_iou": 0.9171357713655868,
+      "step4_edge": 0.009047815061171452,
+      "mean_iou": 0.8928303497485339,
+      "step9_iou": 0.7592191809887545
+    },
+    {
+      "variant": "V10",
+      "perspective": 0.24,
+      "bend": true,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.916998698173498,
+      "step4_edge": 0.0036398683755798204,
+      "mean_iou": 0.8824004439729555,
+      "step9_iou": 0.734512535980977
+    },
+    {
+      "variant": "V08",
+      "perspective": 0.12,
+      "bend": true,
+      "axis": 1.5707963267948966,
+      "first_rejected": 4,
+      "step4_iou": 0.9158279603711276,
+      "step4_edge": 0.00907186941068146,
+      "mean_iou": 0.8907449761911285,
+      "step9_iou": 0.7581198390853271
+    },
+    {
+      "variant": "V04",
+      "perspective": 0.0,
+      "bend": true,
+      "axis": 1.5707963267948966,
+      "first_rejected": 4,
+      "step4_iou": 0.9155400094324792,
+      "step4_edge": 0.009106491931085483,
+      "mean_iou": 0.889700915339135,
+      "step9_iou": 0.7579156789705385
+    },
+    {
+      "variant": "V03",
+      "perspective": 0.0,
+      "bend": true,
+      "axis": 0.7853981633974483,
+      "first_rejected": 4,
+      "step4_iou": 0.9142441860465116,
+      "step4_edge": 0.0016570113694328672,
+      "mean_iou": 0.8830495707599528,
+      "step9_iou": 0.7414096547100235
+    },
+    {
+      "variant": "V07",
+      "perspective": 0.12,
+      "bend": true,
+      "axis": 0.7853981633974483,
+      "first_rejected": 4,
+      "step4_iou": 0.9135264562725702,
+      "step4_edge": 0.0014787663251951014,
+      "mean_iou": 0.8810570918822782,
+      "step9_iou": 0.7379373618582926
+    },
+    {
+      "variant": "V11",
+      "perspective": 0.24,
+      "bend": true,
+      "axis": 0.7853981633974483,
+      "first_rejected": 4,
+      "step4_iou": 0.9119814945503019,
+      "step4_edge": 0.001305084271434873,
+      "mean_iou": 0.8788083254985476,
+      "step9_iou": 0.7339194625305852
+    },
+    {
+      "variant": "V15",
+      "perspective": 0.36,
+      "bend": true,
+      "axis": 0.7853981633974483,
+      "first_rejected": 4,
+      "step4_iou": 0.9098274040154984,
+      "step4_edge": 0.0011314652692766584,
+      "mean_iou": 0.881735664814379,
+      "step9_iou": 0.7751412429378531
+    },
+    {
+      "variant": "V19",
+      "perspective": 0.48,
+      "bend": true,
+      "axis": 0.7853981633974483,
+      "first_rejected": 4,
+      "step4_iou": 0.9081632653061225,
+      "step4_edge": 0.0009794807625229996,
+      "mean_iou": 0.8805977484472927,
+      "step9_iou": 0.7779135748581405
+    },
+    {
+      "variant": "V17",
+      "perspective": 0.48,
+      "bend": false,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.8708250552910747,
+      "step4_edge": 1.7555253069994826e-15,
+      "mean_iou": 0.8461166007397892,
+      "step9_iou": 0.6782083619964839
+    },
+    {
+      "variant": "V13",
+      "perspective": 0.36,
+      "bend": false,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.8675350851000299,
+      "step4_edge": 1.8007525371721335e-15,
+      "mean_iou": 0.8431823270526275,
+      "step9_iou": 0.672681874929066
+    },
+    {
+      "variant": "V09",
+      "perspective": 0.24,
+      "bend": false,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.8652028284331968,
+      "step4_edge": 1.7739010425286896e-15,
+      "mean_iou": 0.8409111067887554,
+      "step9_iou": 0.6681925631308394
+    },
+    {
+      "variant": "V01",
+      "perspective": 0.0,
+      "bend": false,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.8633109536703883,
+      "step4_edge": 1.5339312937128319e-15,
+      "mean_iou": 0.8387475985706303,
+      "step9_iou": 0.6636069716451745
+    },
+    {
+      "variant": "V05",
+      "perspective": 0.12,
+      "bend": false,
+      "axis": 0,
+      "first_rejected": 4,
+      "step4_iou": 0.8629364402063003,
+      "step4_edge": 1.7615525134807173e-15,
+      "mean_iou": 0.8393867743524485,
+      "step9_iou": 0.6654477611940298
+    },
+    {
+      "variant": "V18",
+      "perspective": 0.48,
+      "bend": true,
+      "axis": 0,
+      "first_rejected": 3,
+      "step4_iou": 0.9151882302033751,
+      "step4_edge": 0.0087530358100806,
+      "mean_iou": 0.8881590894517698,
+      "step9_iou": 0.7491824860916465
+    },
+    {
+      "variant": "V14",
+      "perspective": 0.36,
+      "bend": true,
+      "axis": 0,
+      "first_rejected": 3,
+      "step4_iou": 0.9142094310730692,
+      "step4_edge": 0.008744602888960024,
+      "mean_iou": 0.8867756558763193,
+      "step9_iou": 0.7479733457832859
+    },
+    {
+      "variant": "V06",
+      "perspective": 0.12,
+      "bend": true,
+      "axis": 0,
+      "first_rejected": 3,
+      "step4_iou": 0.9106284910745674,
+      "step4_edge": 0.008641694005185229,
+      "mean_iou": 0.8829298880265033,
+      "step9_iou": 0.7409328592344698
+    },
+    {
+      "variant": "V02",
+      "perspective": 0.0,
+      "bend": true,
+      "axis": 0,
+      "first_rejected": 3,
+      "step4_iou": 0.9083930798004988,
+      "step4_edge": 0.008484730449868342,
+      "mean_iou": 0.8810137934102902,
+      "step9_iou": 0.737649063032368
+    }
+  ],
+  "frames": [
+    0,
+    8,
+    10,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "limitations": "Fixed perspective calibration and kinematic broad cylindrical bend; no deep folds, no self-collision certification. Only first nine reference stages; later poses exploratory. CPU."
+}

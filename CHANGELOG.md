@@ -1,0 +1,88 @@
+# Histórico
+
+## V46 — pasta organizada para GitHub e celular (09/12/2026)
+- Raiz limpa: `index.html`, `web/`, `lab/`, `tools/`, `instalador/`, `unity/`, `testes/`, `docs/`.
+- Iniciadores: Windows (`.bat` e `Artezao.exe`), celular pela rede de casa, Linux e Mac; instaladores Windows/Linux/Mac; workflows de Pages e instaladores.
+- Celular: o menu ☰ não mostrava os botões (regra de CSS); corrigido. O guia da interface agora acha e acende os botões do menu no celular e tem o passo "Menu do celular".
+- Modo offline: `sw.js` passa a listar todos os arquivos (antes faltavam os motores novos), gerado por `tools/gerar-sw.py`.
+- Visual: tema roxo removido; cinza com rosa/vermelho/laranja.
+- Passo a passo para leigos em `docs/PASSO_A_PASSO.md`.
+
+## V39 — 08/12/2026
+
+- Tie-dye: motor de enrolar refeito (rolo em espiral com pregas), malha 16× mais densa, elástico abraçando o rolo pelo centro, tinta atravessando as camadas com raios brancos nos vales.
+- Etapas: gesto ∞, linhas-guia, toque para elástico, mergulho na bacia, cartão de 3 estrelas com confete. Detalhes e números em docs/CORRECOES_V39.md.
+- Instalador .exe NÃO recompilado nesta edição.
+
+## V38 — 08/12/2026
+
+- Triangulação restrita ao contorno, frente/verso e bordas fechadas em 26 roupas; sem alisar a silhueta por média de grade.
+- Câmera a 90° durante enrolamento, amarração, pintura, corte e abertura; perspectiva da apresentação preservada.
+- Restauração dos vértices originais quando a dobra retorna a zero; UV e índice permanecem constantes.
+- Laboratório separado para avaliação de 50 hipóteses de dobragem e 320 reproduções dos estados iniciais dos demais ateliês.
+- A física integral e o Unity nativo seguem pendentes.
+
+## V37 — 08/12/2026
+
+- Fluxo Tie-dye com uma peça, 26 modelos, demonstrações, confirmação, corte individual e espiral inversa.
+- Superfície de espessura fixa e limite conservador de enrolamento. Amarrações seguem interseções dos triângulos.
+- Triangulação comum e tratamento de pontos repetidos em tubos.
+- Instalador Win32 da edição atual e servidor com verificação de prontidão e presença.
+- Auditoria documentada: contatos inseguros remanescentes, WebGL e Unity não validados no ambiente.
+
+# V34 — estrutura raiz e publicação estática
+
+- Índice público, `.nojekyll`, `web/`, `testes/`, servidor e inicializadores novamente na raiz.
+- Página estática sem build e pipeline Unity separado; link para versão anterior claramente identificado.
+- Nenhum executável Unity compilado nesta edição.
+
+# Histórico de distribuição
+
+## V28
+- Restauração de backup versionado e legado, checagem estrutural e reconstrução de configurações, confirmação de substituição e reversão compensatória em caso de erro.
+- Manual HTML independente para baixar da oficina ou galeria, com materiais, orçamento, passos e status da execução.
+- Manifesto PWA, ícones e cache de recursos estáticos por escopo, sem cache de API.
+- Documentos de entrega, aceitação, contribuição, segurança e privacidade.
+- Correção da mensagem de calibração para mostrar o número de configurações, não campo inexistente.
+
+## V27
+- Guia de interface, publicação estática em GitHub Pages, persistência por origem, ajustes mobile e documentação inicial.
+
+## V26 e anteriores
+- 17 ateliês experimentais, academia, catálogo, treinamento, galeria, economia, engenharia reversa, grafo e motores aproximados. Ver documentação de arquitetura e validação histórica.
+
+## V29 — 08/12/2026
+- Criação direta em sete ateliês, acabamento radial, undo/redo e compilação de receita.
+- Fallback Canvas quando WebGL falha.
+- Identificação correta de prévia não fabricada.
+- Contato público autorizado e capturas reais em ambiente emulado.
+
+## V30 — 08/12/2026
+- Quatro editores diretos, treino simultâneo, acessórios de colares, banho de corante, cavidade de vaso e tensão da costura.
+- Corrigida alternância da costura livre frente/verso.
+- 27 capturas atuais; testes e limites registrados.
+
+## V31 — 08/12/2026
+- Seis editores diretos restantes, seletores explícitos de componentes e três pontos de crochê; controles fixos de conclusão, correção de paisagem.
+- Laboratório de dois fios, folga conservadora entre eixos, revestimento localizado e maciez geométrica das pontas, malhas densas geradas em worker.
+- Novas bancadas de um milhão de distâncias, movimento multirresolução, revestimento, crochê e regressões; 18 capturas atuais. Não certifica física nem paridade comercial.
+
+## V33 — restauração da distribuição Unity
+
+- Legado V32-Web descompactado e preservado, incluindo documentação, capturas e testes.
+- Workflows de validação, Unity Windows/Web, Inno Setup, release de prévia e Pages; publicação explicitamente manual.
+- Vitrine pública responsiva e script de build Windows local. Ícone e autoria mantidos.
+- Sem build Unity executada nesta entrega; não contém instalador compilado. Migração das demais bancadas pendente.
+
+## V35 — Correção da experiência de abertura e distribuição
+- Índice raiz executa o jogo, 17 imagens individuais e abertura animada pulável.
+- Nova bancada web Tie-dye: UV compartilhado, atlas dinâmico, bisnagas, manchas na mesa, controles por ponteiro e reabertura na galeria.
+- Materiais de fibra PBR e limites de câmera no motor comum, mantendo receitas anteriores.
+- Fonte Unity com atlas UV e shader de tecido; compilação não realizada.
+- Instalador web Windows x64 compilado em Go, com assistente WinForms, termos, progresso, ícone e conteúdo incorporado. Execução em Windows não testada; não confundir com player Unity.
+
+## V61 — Consolidação
+- Reprodução experimental de oito trajetórias V60/V61 no Tie-dye web.
+- Lavagem repetível, aramado, progresso reversível.
+- Pesquisa V51.2–V61 reunida.
+- Sem aprovação física/visual; motor original mantido como padrão.

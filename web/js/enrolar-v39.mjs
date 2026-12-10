@@ -1,0 +1,163 @@
+// V39 — enrolar em espiral por mimetismo do gesto real de tie-dye:
+// prende o centro, gira, o tecido é puxado para dentro e o excesso de circunferência
+// vira pregas que sobem e deitam no sentido do giro, formando um "rolo" redondo.
+// Modelo geométrico (não é solver físico): conserva o comprimento tangencial de cada anel
+// (circunferência 2πr comprimida em 2πρ vira altura de prega) e mantém frente/verso alinhados.
+import {malhaRoupa} from './tiedye-v35.mjs';
+import {ESPESSURA} from './tecido-seguro-v37.mjs';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+export const PREGAS=7;
+
+// Subdivide a face da frente (2 níveis = 16× triângulos) para as pregas terem resolução.
+export function malhaDensa(d,size=1,niveis=2){
+ let pts=d.points.slice(),tri=d.indices.slice(0,d.frontTriangles*3);
+ for(let l=0;l<niveis;l++){
+  let mid=new Map(),out=[];
+  const m=(a,b)=>{let k=a<b?a+':'+b:b+':'+a;let v=mid.get(k);if(v===undefined){v=pts.length/2;pts.push((pts[2*a]+pts[2*b])/2,(pts[2*a+1]+pts[2*b+1])/2);mid.set(k,v)}return v};
+  for(let i=0;i<tri.length;i+=3){let [a,b,c]=[tri[i],tri[i+1],tri[i+2]],ab=m(a,b),bc=m(b,c),ca=m(c,a);out.push(a,ab,ca, ab,b,bc, ca,bc,c, ab,bc,ca)}
+  tri=out;
+ }
+ const n=pts.length/2,cnt=new Map();
+ for(let i=0;i<tri.length;i+=3)for(let k=0;k<3;k++){let a=tri[i+k],b=tri[i+(k+1)%3],key=a<b?a+':'+b:b+':'+a;let o=cnt.get(key);cnt.set(key,o?{...o,c:o.c+1}:{a,b,c:1})}
+ let idx=tri.slice();
+ for(let i=0;i<tri.length;i+=3)idx.push(tri[i]+n,tri[i+2]+n,tri[i+1]+n);
+ for(let e of cnt.values())if(e.c===1)idx.push(e.a,e.b,e.b+n, e.a,e.b+n,e.a+n);
+ return malhaRoupa({...d,points:pts,indices:idx,frontTriangles:tri.length/3,contornoV38:true},size);
+}
+
+function raio(src,cx,cz){let R=0;for(let i=0;i<src.n;i++)R=Math.max(R,Math.hypot(src.p[3*i]-cx,src.p[3*i+2]-cz));return Math.max(R,.2)}
+
+// fold 0..1 = quanto já girou. sinal = sentido do gesto (+1/-1).
+// V39c: rosa de tecido (referência do jogo): pouca base, a altura vem dos braços roliços em espiral,
+// borda que desce arredondada (sem parede de "queijo"), rugas e contorno irregular.
+export const CFG_ESPIRAL={pregas:5,voltas:1.25,braco:1.4,base:.1,sulco:1,perfil:.65,borda:4,rugas:.02,freq:12,contorno:.35,lean:.3,disco:.22,sat:5,nucleo:.3,voltasPrega:.6,labio:.07};
+const ruido=(a,b)=>Math.sin(a*1.7+b*2.3)*.5+Math.sin(a*3.1-b*1.3+1.7)*.3+Math.sin(a*5.3+b*4.7+.5)*.2;
+function distBorda(src){const n=src.n,p=src.p,cnt=new Map();for(let i=0;i<src.idx.length;i+=3){const t=[src.idx[i],src.idx[i+1],src.idx[i+2]];if(t.some(j=>j>=n))continue;for(let k=0;k<3;k++){let a=t[k],b=t[(k+1)%3],key=a<b?a*1e6+b:b*1e6+a;cnt.set(key,(cnt.get(key)||0)+1)}}const B=new Set();for(const [k,c] of cnt)if(c===1){B.add(Math.floor(k/1e6));B.add(k%1e6)}const bx=[...B].map(j=>[p[3*j],p[3*j+2]]),d=new Float32Array(n);for(let i=0;i<n;i++){let m=Infinity,x=p[3*i],z=p[3*i+2];for(const [u,v] of bx){const q=(x-u)**2+(z-v)**2;if(q<m)m=q}d[i]=Math.sqrt(m)}return d}
+export function enrolarEspiral(src,center,fold,sinal=1,cfg=CFG_ESPIRAL){
+ const C={...CFG_ESPIRAL,...cfg},f=clamp(fold,0,1),e=f*f*(3-2*f),er=1-Math.pow(1-f,2.2),n=src.n,p=src.p,out=new Array(p.length);
+ if(!src._expo)src._expo=new Float32Array(src.n);
+ if(!src._dB)src._dB=distBorda(src);
+ const cx=center[0],cz=center[1];
+ if(!src._R||src._Rc!==cx+','+cz){src._R=raio(src,cx,cz);src._Rc=cx+','+cz}
+ const R=src._R,Rd=Math.max(.16,C.disco*R),k=(C.sat??4)/R,norm=1-Math.exp(-k*R),w=2*Math.PI/C.pregas,T=sinal*2*Math.PI*C.voltas;
+ for(let i=0;i<n;i++){
+  const x=p[3*i]-cx,z=p[3*i+2]-cz,r=Math.hypot(x,z),th=Math.atan2(z,x);
+  const rho0=Rd*(1-Math.exp(-k*r))/norm,q=Math.min(1,rho0/Rd);
+  const thp=th+sinal*2*Math.PI*(C.voltasPrega??0)*Math.pow(r/R,.75),s=((thp/w)%1+1)%1,sn=Math.sin(Math.PI*s),crista=Math.pow(Math.max(0,sn),C.perfil??.5);
+  src._expo[i]=sn;
+  const ombro=Math.sqrt(Math.max(0,1-q**C.borda)); // borda arredondada que desce até a mesa
+  const cresce=Math.min(1,r/((C.nucleo??.18)*R)); // braços nascem do centro (redemoinho apertado)
+  const rug=C.rugas*ruido(x*(C.freq??40),z*(C.freq??40));
+  const lab=Math.min(1,src._dB[i]/C.labio),labio=Math.sqrt(lab*(2-lab)); // a borda do tecido desce redonda até a mesa
+  const topo=labio*(C.base*Rd+C.braco*Rd*(1-C.sulco*(1-crista))*cresce)*(.25+.75*ombro)+rug;
+  const phi=th+T*e*Math.pow(r/R,.75)+sinal*C.lean*(crista-.5)*e;
+  const rl=(r+(rho0-r)*er)*(1+er*C.contorno*q*q*((C.lobo??1)*(crista-.5)+.4*ruido(th*3,1)));
+  const X=cx+rl*Math.cos(phi),Z=cz+rl*Math.sin(phi);
+  const t0=p[3*i+1],b0=p[3*(i+n)+1];
+  out[3*i]=out[3*(i+n)]=X;out[3*i+2]=out[3*(i+n)+2]=Z;
+  out[3*i+1]=t0+(Math.max(topo,ESPESSURA*.6)+ESPESSURA*.5+.006-t0)*er;
+  out[3*(i+n)+1]=b0+(.006-b0)*er;
+ }
+ return out;
+}
+
+// Elásticos apertam o rolo: afundam o topo ao longo da faixa (sulco visível como na referência).
+export function apertarFaixas(src,p,ties){if(!ties.length)return p;let q=p.slice(),n=src.n;for(let i=0;i<n;i++){let x=q[3*i],z=q[3*i+2],k=0;for(let t of ties){let dx=t.b[0]-t.a[0],dz=t.b[1]-t.a[1],L=dx*dx+dz*dz;if(L<1e-8)continue;let u=((x-t.a[0])*dx+(z-t.a[1])*dz)/L,d2=(x-t.a[0]-u*dx)**2+(z-t.a[1]-u*dz)**2;k=Math.max(k,Math.exp(-d2/.0012))}let h=q[3*i+1]-q[3*(i+n)+1];q[3*i+1]-=Math.min(.25*k*h,Math.max(0,h-ESPESSURA))}return q}
+
+// Auditoria do enrolado: valores finitos, espessura preservada, nada abaixo da mesa.
+// (Sobreposição de camadas é esperada num rolo, por isso não é tratada como erro.)
+export function auditarEnrolado(src,p){let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(p[3*(i+n)+1]<.004||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:0,faces:src.idx.length/3}}
+
+// Elástico que abraça o rolo inteiro passando pelo centro (como as faixas radiais do jogo).
+export function caminhoFaixa(src,p,a,b,level=0){
+ let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.035)return null;dx/=len;dz/=len;
+ const ox=(a[0]+b[0])/2,oz=(a[1]+b[1])/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1);
+ for(let i=0;i<src.idx.length;i+=3){let ids=[src.idx[i],src.idx[i+1],src.idx[i+2]]; // frente e verso: no rolo o topo pode ser o verso
+  let t=ids.map(j=>{let x=p[3*j]-ox,z=p[3*j+2]-oz;return {u:x*dx+z*dz,v:-x*dz+z*dx,y:p[3*j+1]}}),hits=[];
+  for(let j=0;j<3;j++){let q=t[j],r=t[(j+1)%3];if(q.v===0)hits.push(q);if(q.v*r.v<0){let k=q.v/(q.v-r.v);hits.push({u:q.u+(r.u-q.u)*k,y:q.y+(r.y-q.y)*k})}}
+  if(hits.length<2)continue;hits.sort((x,y)=>x.u-y.u);let l=hits[0],r=hits.at(-1);
+  for(let s=Math.ceil(l.u/step);s<=Math.floor(r.u/step);s++){if(s<-M||s>M)continue;let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y}}
+ let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
+ if(first<0||last-first<5)return null;
+ const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];
+ let up=[],prev=top[first];
+ for(let s=first;s<=last;s++){let y=top[s]>=0?top[s]:prev;prev=y;if((s-first)%2&&s!==last)continue;let q=P(s);q[1]=y+margin;up.push(q)}
+ // suaviza picos isolados (o elástico estica por cima das cristas)
+ for(let it=0;it<2;it++)for(let j=1;j<up.length-1;j++)up[j][1]=Math.max(up[j][1],(up[j-1][1]+up[j+1][1])/2);
+ const L=P(first-2),Rr=P(last+2),base=.006;L[1]=Rr[1]=base;
+ let path=[[L[0],up[0][1],L[2]],...up,[Rr[0],up.at(-1)[1],Rr[2]],Rr,L,[L[0],up[0][1],L[2]]];
+ return {path,a,b,level,topCount:up.length+2,span:(last-first)*step};
+}
+
+// Linha da amarração passa a cruzar o centro do rolo quando o risco passa perto dele.
+export function encaixarNoCentro(a,b,center,tol=.2){let dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);if(L<1e-6)return [a,b];dx/=L;dz/=L;let vx=center[0]-a[0],vz=center[1]-a[1],t=vx*dx+vz*dz,px=a[0]+t*dx-center[0],pz=a[1]+t*dz-center[1];if(Math.hypot(px,pz)>tol)return [a,b];let h=Math.max(L/2,.5);return [[center[0]-dx*h,center[1]-dz*h],[center[0]+dx*h,center[1]+dz*h]]}
+
+// Tinta atravessa as camadas empilhadas sob a gota (como o corante encharca o rolo).
+export function tingirCamadas(src,p,x,z,raioMundo=.085){let res=[],r2=raioMundo*raioMundo,N=2*src.n,ymax=0;for(let j=0;j<N;j++){let d=(p[3*j]-x)**2+(p[3*j+2]-z)**2;if(d<r2){res.push({j,d,y:p[3*j+1]});ymax=Math.max(ymax,p[3*j+1])}}// vales das pregas ficam escondidos: recebem pouca tinta e viram os raios brancos do resultado
+ const ex=j=>src._expo?Math.pow(src._expo[j%src.n],.9):1;
+ return res.map(o=>({u:src.uv[2*o.j],v:src.uv[2*o.j+1],forca:(1-o.d/r2)*(.55+.45*o.y/Math.max(ymax,1e-6))*(.12+.88*ex(o.j))}))}
+
+// Pinta uma camada sem escurecer por repetição (multiplicar várias vezes a mesma cor vira preto).
+export function pingoCamada(ctx,u,v,color,r,alpha){let x=u*ctx.canvas.width,y=(1-v)*ctx.canvas.height,rad=r*ctx.canvas.width,g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,color);g.addColorStop(.5,color);g.addColorStop(1,color+'00');ctx.save();ctx.beginPath();ctx.rect(u<.5?0:ctx.canvas.width/2,0,ctx.canvas.width/2,ctx.canvas.height);ctx.clip();ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-rad,y-rad,2*rad,2*rad);ctx.restore()}
+
+// "Enroladinho" (como massa de rocambole): a peça é franzida para o meio no sentido da largura e
+// enrolada da barra para a gola em espiral de Arquimedes com camada de malha GROSSA (cada volta soma CAMADA).
+export const CAMADA=.05;
+export function enrolarRolo(src,fold,sinal=1){
+ const f=clamp(fold,0,1),e=f*f*(3-2*f),n=src.n,p=src.p,out=new Array(p.length);
+ if(!src._ext){let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;for(let i=0;i<n;i++){a=Math.min(a,p[3*i+2]);b=Math.max(b,p[3*i+2]);c=Math.min(c,p[3*i]);d=Math.max(d,p[3*i])}src._ext=[a,b,c,d]}
+ if(!src._expo)src._expo=new Float32Array(n);
+ const [z0,z1]=sinal>0?[src._ext[1],src._ext[0]]:[src._ext[0],src._ext[1]],dir=Math.sign(z1-z0)||1,L=Math.abs(z1-z0),D=e*L,r0=.035,a=CAMADA/(2*Math.PI);
+ const th=s=>(-r0+Math.sqrt(r0*r0+2*a*Math.max(0,s)))/a,thD=th(D),Rc=r0+a*thD,zc=z0+dir*D;
+ for(let i=0;i<n;i++){
+  const x=p[3*i],s=Math.abs(p[3*i+2]-z0),t0=p[3*i+1],b0=p[3*(i+n)+1],h=t0-b0;
+  // franzido para o meio: rugas ao longo da largura
+  const fr=1-.28*e,X=x*fr,ruga=.022*e*Math.sin(x*38+s*9);
+  src._expo[i]=.5+.5*Math.sin(x*38+s*9);
+  let Y,Z,ny,nz;
+  if(s>=D){Y=(t0+b0)/2+ruga*.3;Z=p[3*i+2];ny=1;nz=0}
+  else{const t=th(s),r=r0+a*t,al=-Math.PI/2-dir*(thD-t);Y=Rc+r*Math.sin(al)+ruga*.4;Z=zc+r*Math.cos(al)*dir;ny=-Math.sin(al);nz=-Math.cos(al)*dir;Y=Math.max(Y,.004+h)}
+  const hh=Math.max(h,ESPESSURA)*(1+.5*e)/2; // malha mais grossa ao enrolar
+  Z-=dir*D/2; // o rolo termina no centro da mesa
+  out[3*i]=out[3*(i+n)]=X;out[3*i+1]=Y+ny*hh;out[3*i+2]=Z+nz*hh;out[3*(i+n)+1]=Math.max(.004,Y-ny*hh);out[3*(i+n)+2]=Z-nz*hh;
+ }
+ return out;
+}
+
+// Sombra de dobra (oclusão aproximada): vales das pregas escurecem, como na referência. Devolve RGB por vértice.
+export function sombraDobras(src,fold,out){const n=src.n,e=Math.min(1,Math.max(0,fold));out=out||new Float32Array(2*n*3);for(let i=0;i<2*n;i++){let ex=src._expo?src._expo[i%n]:1,v=1-e*(.42*(1-Math.pow(Math.max(0,ex),.45)));out[3*i]=out[3*i+1]=out[3*i+2]=v}return out}
+
+// ---------- V43: dobra copiada quadro a quadro do jogo de referência (7 quadros do douglas, 09/12) ----------
+// Observado nos quadros: (1) o garfo gira o CENTRO mais que a borda → vincos em catavento que curvam;
+// (2) a peça inteira encolhe para o centro mas MANTÉM o contorno da roupa (mangas/barra viram abas),
+// por isso o rolo final é irregular/quadrado e não um disco; (3) o tecido que sobra quando o raio
+// encolhe vira gomos roliços largos separados por sulcos estreitos; (4) a malha é grossa (laje espessa).
+export const CFG_V43={vinco:.12,pregas:7,voltas:1.5,centro:.65,encolhe:.25,satura:1,gomo:.9,altMax:.22,perfil:.6,curva:.2,laje:3.5,rugas:.02,freq:16,labio:.06};
+export function enrolarEspiralV43(src,center,fold,sinal=1,cfg={}){
+ const C={...CFG_V43,...cfg},f=clamp(fold,0,1),e=f*f*(3-2*f),er=1-Math.pow(1-f,1.8),n=src.n,p=src.p,out=new Array(p.length);
+ if(!src._expo)src._expo=new Float32Array(n);if(!src._dB)src._dB=distBorda(src);
+ const cx=center[0],cz=center[1];if(!src._R||src._Rc!==cx+','+cz){src._R=raio(src,cx,cz);src._Rc=cx+','+cz}
+ const R=src._R,T=sinal*2*Math.PI*C.voltas,P=C.pregas;
+ for(let i=0;i<n;i++){
+  const x=p[3*i]-cx,z=p[3*i+2]-cz,r=Math.hypot(x,z),th=Math.atan2(z,x),u=r/R;
+  const giro=T*er*(1-C.centro*Math.pow(u,.6));                        // centro gira mais
+  const rl=r*(1-C.encolhe*er)/(1+C.satura*Math.pow(e,1.5)*u*u); // pontas longe (mangas/barra) entram mais → contorno arredonda no fim                    // encolhe mantendo o contorno
+  const sobra=Math.max(0,r-rl);                                      // tecido que sobra → gomos
+  const fase=(th+giro+sinal*C.curva*2*Math.PI*u*e)*P/(2*Math.PI),s=((fase%1)+1)%1,sn=Math.sin(Math.PI*s);
+  const crista=Math.pow(sn,C.perfil);src._expo[i]=sn;               // gomo largo, sulco estreito
+  const lab=Math.min(1,src._dB[i]/C.labio),labio=Math.sqrt(lab*(2-lab));
+  const alt=Math.min(C.altMax,C.gomo*Math.PI*sobra/P+C.vinco*Math.sin(Math.PI*Math.min(1,f*1.6))*Math.sqrt(u)*R)*crista*labio; // vincos do giro aparecem cedo
+  const rug=C.rugas*e*(1-u)*Math.sin(x*C.freq+z*C.freq*.47)*Math.sin(z*C.freq*.9-x*C.freq*.41);
+  const ang=th+giro,X=cx+rl*Math.cos(ang),Z=cz+rl*Math.sin(ang);
+  const laje=ESPESSURA*(1.15+(C.laje-1.15)*er*labio);                      // malha grossa; na borda do pano desce arredondada (sem parede de bolo)                            // malha grossa: laje espessa
+  const t0=p[3*i+1],b0=p[3*(i+n)+1];
+  out[3*i]=out[3*(i+n)]=X;out[3*i+2]=out[3*(i+n)+2]=Z;
+  const yb=.006+Math.max(0,alt*.55+rug);                              // verso acompanha o gomo (é dobra, não bloco)
+  out[3*i+1]=t0+(yb+laje+alt*.45-t0)*er;
+  out[3*(i+n)+1]=b0+(yb-b0)*er;                            // o verso acompanha o gomo (é uma dobra, não um bloco)
+ }
+ return out;
+}
+
+// Sombra V43: só o fundo do sulco escurece (linha fina), como nos quadros do jogo.
+export function sombraV43(src,fold,out){const n=src.n,e=Math.min(1,Math.max(0,fold));out=out||new Float32Array(2*n*3);for(let i=0;i<2*n;i++){const ex=src._expo?src._expo[i%n]:1,v=1-.6*Math.min(1,e*2.5)*Math.pow(1-Math.max(0,ex),5);out[3*i]=out[3*i+1]=out[3*i+2]=v}return out}

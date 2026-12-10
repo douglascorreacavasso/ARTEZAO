@@ -1,0 +1,71 @@
+ARTEZAO V51 - BUSCA EVOLUTIVA GPU / ROSEFOLD
+============================================
+
+1. Extraia o ZIP inteiro em uma pasta local com espaco livre (por exemplo, C:\ArtezaoV51).
+2. Execute EXECUTAR_100_MILHOES.bat. O setup usa Python 3.12 x64, ambiente virtual privado,
+   PyTorch CUDA 12.8 (GPU NVIDIA e driver compativel), NumPy e Pillow. Internet e necessaria
+   na primeira instalacao. Se Python estiver ausente, o BAT tenta instalar via winget.
+   Nao instala driver de video nem altera clock, tensao ou limite termico.
+3. Opcionalmente execute TESTE_GPU.bat primeiro (256 candidatos, pasta TESTE separada).
+4. A meta padrao e 100.000.000 candidatos avaliados, cada um com dez criticos numericos.
+   Os candidatos sao processados em lotes na GPU, nao sao 100 milhoes de lotes nem
+   100 milhoes de chamadas a uma IA de linguagem. O autotune mede candidatos/s e escolhe
+   o lote mais rapido dentre os tamanhos testados. Nao garante 100% de uso o tempo todo.
+5. Ctrl+C solicita parada limpa. Aguarde o relatorio parcial. Para continuar apos
+   queda de energia ou encerramento forcado, execute o mesmo BAT, sem --fresh.
+   O bloqueio e mantido pelo sistema operacional e liberado automaticamente ao morrer
+   o processo. Nao apague execucao.lock: sua mera existencia nao impede a retomada.
+   Feche a versao antiga antes de substituir os arquivos; ela nao usa o novo bloqueio.
+6. No diretorio do BAT: ARTEZAO_V51_RELATORIO_FINAL.zip ao concluir exatamente a meta.
+   ARTEZAO_V51_RELATORIO_PARCIAL.zip e atualizado a cada 1.000.000 candidatos e ao interromper.
+   V51_progresso possui checkpoint.npz e checkpoint_anterior.npz, dois slots alternados.
+   status.json informa qual slot e o mais recente. O motor examina ambos, verifica CRC,
+   dados, dimensoes, compatibilidade e RNG, e restaura o mais avancado valido.
+   Grava ao primeiro lote, a cada 10 segundos OU 4096 candidatos (o que ocorrer primeiro,
+   ao fim de um lote), na parada limpa e no final. A gravacao usa arquivo temporario,
+   fsync, validacao e substituicao atomica (Windows: MoveFileExW WRITE_THROUGH).
+   A interrupcao brusca pode perder o trabalho posterior ao ultimo checkpoint duravel;
+   se o mais recente estiver danificado, pode voltar ao anterior. Falha de disco ou
+   cache de hardware pode causar perda maior. Se ambos falharem, o programa para sem
+   apagar dados. Nao apague V51_progresso. Copie essa pasta para outro disco como backup
+   quando o programa estiver parado. --fresh apaga ambos os slots: nao use para retomar.
+   V51.1 e V51 usam o mesmo fingerprint do motor original; checkpoints compativeis
+   sao migrados automaticamente. Preserve config de resolucao/crop/seed e modo CPU/GPU.
+7. Envie o ZIP final (ou parcial) ao ChatGPT para avaliacao dos melhores modelos.
+
+O que realmente e executado:
+- Camiseta da bancada V49 (4574 vertices, 8848 triangulos), UVs preservados, 8 estados-base
+  de deformacao com restricoes. A V50 circular nao e usada como molde da roupa.
+- Gerador 3D com 42 parametros normalizados, 8 regioes de captura, montes amplos, vales
+  estreitos, centro material preservado, torcao, assimetria, retorno da dobra, camera.
+- Cada candidato e projetado em imagem 48x48 com Z-buffer aproximado de pontos amostrados
+  da malha, comparado a mascara, tons e vincos da imagem original. Os 10 criticos atribuem
+  perdas; criticos de geometria penalizam deformacoes de arestas, areas, flexao e volume.
+- Selecao por critico e por perda ponderada, mutacao focada nos parametros associados ao critico, em diversas escalas, cruzamento e
+  exploracao aleatoria. Erros reorientam a proxima populacao. Nao sao agentes LLM autonomos.
+- Todos os finalistas sao renderizados por triangulos com Z-buffer em 256x256 e exportados
+  em OBJ com UV, NPZ com geometria inicial/final e parametros, ranking CSV/JSON,
+  comparativo, mapas de erro de silhueta e auditoria de IoU/arestas em 256x256. Copie os OBJ para Assets no Unity 6 para inspecionar.
+- A perda numerica e menor-melhor, nao uma porcentagem de semelhanca nem prova de fidelidade.
+
+Limites tecnicos IMPORTANTES:
+- A busca GPU nao executa Unity; produz malhas 3D importaveis pelo Unity. Um unico print
+  nao determina a forma oculta. A camera e iluminacao aproximadas sao parte da busca.
+- A captura ampla e geometria procedural; nao existe aqui um solver dinamico de tecido,
+  gramatura fisica, espessura de casca, atrito ou deteccao exata de autocolisao. Penalidades
+  de comprimento e area nao garantem inelasticidade. A malha pode se autointersectar.
+- A comparacao em baixa resolucao usa amostras de pontos e pode favorecer artefatos;
+  examine os renders finais por triangulos e os OBJ. Nem todo ciclo produz uma forma valida.
+- Uma busca de 100 milhoes pode durar muitas horas ou dias; a taxa medida no console e
+  a melhor base para estimar. Nao ha garantia de convergencia nem de identidade visual.
+- GPU NVIDIA/CUDA e necessaria para o BAT principal. AMD/Intel nao suportadas nesta versao.
+- O teste CPU foi feito no ambiente de desenvolvimento; Windows/CUDA/Unity precisam de
+  validacao local. Configure a resolucao e meta antes de iniciar; mudar resolucao/crop/seed
+  invalida checkpoint. Aumentar meta e permitido sem apagar checkpoint.
+
+Dependencias oficiais: https://pytorch.org/get-started/previous-versions/
+Driver: https://www.nvidia.com/Download/index.aspx
+
+V51.1: reparo do instalador. Nao atualiza pip; preserva .venv corrompido em .venv_backup_* e cria outro. Nao altera o motor, dados ou checkpoints. Feche outros processos antes de executar.
+
+V51.2: recuperacao apos interrupcao brusca; motor de busca e imagem preservados.

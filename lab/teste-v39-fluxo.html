@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0}#h{width:900px;height:700px}.tie-cena{width:900px;height:560px;position:relative}</style>
+<link rel="stylesheet" href="../web/artezao.css">
+<script type="importmap">{"imports":{"three":"../web/vendor/three/three.module.min.js","three/addons/":"../web/vendor/three/addons/"}}</script>
+<div id=h></div><pre id=log style="position:fixed;bottom:0;left:0;background:#000;color:#0f0;margin:0;z-index:99"></pre>
+<script type="module">
+const L=[];const log=x=>{L.push(x);document.getElementById('log').textContent=L.join('\n');document.title=L.join(' | ')};
+window.onerror=(m)=>log('ERRO '+m);window.addEventListener('unhandledrejection',e=>log('ERRO '+e.reason));
+const btn0=t=>[...document.querySelectorAll('button')].find(b=>b.textContent.includes(t));const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {abrirTieDye}=await import('../web/js/tiedye-v35.mjs');
+const host=document.getElementById('h');const avisos=[];
+await abrirTieDye(host,{aviso:m=>avisos.push(m),voltar:()=>{},onSave:()=>{}});
+host.querySelector('.tie-roupas button').click();await sleep(300);
+const cv=host.querySelector('canvas');cv.setPointerCapture=()=>{};const st=host.querySelector('.tie-cena');
+const ev=(t,x,y)=>{let q=cv.getBoundingClientRect();cv.dispatchEvent(new PointerEvent(t,{pointerId:1,button:0,clientX:q.left+x,clientY:q.top+y,bubbles:true}))};
+const W=cv.getBoundingClientRect(),cx=W.width/2,cy=W.height/2;const ROLO=new URLSearchParams(location.search).has('rolo');if(ROLO){btn0('Enroladinho').click();await sleep(200)}
+const Q=+(new URLSearchParams(location.search).get('q')||99);const pare=async k=>{if(k>=Q){log('PARADA '+k);await sleep(4000);throw 'fim'}};
+ev('pointerdown',cx+5,cy+5);for(let i=0;i<=900;i++){let t=i*.05,r=130;if(ROLO)ev('pointermove',cx,cy+r*Math.sin(t));else ev('pointermove',cx+r*Math.sin(t),cy+r*Math.sin(t)*Math.cos(t));}ev('pointerup',cx,cy);
+await sleep(50);await pare(1);log('fold='+st.dataset.fold+' safe='+st.dataset.safe);
+const btn=t=>[...host.querySelectorAll('button')].find(b=>b.textContent.includes(t));
+btn('Enrolado').click();await sleep(900);log('modo='+st.dataset.mode);
+for(let k=0;k<(ROLO?5:3);k++){let x=ROLO?cx-160+k*80:cx+200,y=ROLO?cy:cy+150;ev('pointerdown',x,y);ev('pointerup',x,y);await sleep(50)}await pare(2);
+log('ties='+st.dataset.ties);btn('Fios prontos').click();await sleep(900);log('modo='+st.dataset.mode);
+const cores=[...host.querySelectorAll('.tie-bisnaga')];
+if(ROLO){for(let w=0;w<6;w++){cores[w*3].click();for(let j=0;j<8;j++){let x=cx-200+w*80+(j%2)*30,y=cy-20+Math.floor(j/2)*12;ev('pointerdown',x,y);ev('pointerup',x,y);await sleep(30)}}}else for(let w=0;w<6;w++){cores[w*3].click();let a=(w+.5)*Math.PI/3;for(let r of [30,60,95])for(let da of [-.3,0,.3]){ev('pointerdown',cx+r*Math.cos(a+da),cy+r*Math.sin(a+da));ev('pointerup',cx+r*Math.cos(a+da),cy+r*Math.sin(a+da));await sleep(30)}}
+await sleep(600);await sleep(500);log('cam='+JSON.stringify(window.__cam||null));await pare(3);log('pintado modo='+st.dataset.mode+' bts='+[...host.querySelectorAll('button')].map(b=>b.textContent).join(','));await sleep(1500);
+btn('Tintas prontas').click();await sleep(900);for(let d=0;d<3;d++){btn('Mergulhar').click();await sleep(1200);if(d===0)await pare(4);for(let i=0;i<40&&btn('Mergulhar')&&btn('Mergulhar').textContent.includes(d+'/3');i++)await sleep(100);await sleep(300)}for(let i=0;i<60&&st.dataset.mode!=='cut';i++)await sleep(100);log('modo='+st.dataset.mode);
+// cortar: toca nos fios via botão do caminho projetado — usa o meio de cada linha
+if(ROLO){for(let k=0;k<5;k++){for(let dy of [0,-15,15,-30,30]){if(+st.dataset.ties===0)break;let x=cx-160+k*80;ev('pointerdown',x,cy+dy);ev('pointerup',x,cy+dy);await sleep(30)}}}for(let k=0;k<3;k++){let a=-(k*Math.PI/3+Math.PI/2);for(let r of [60,-60,90,-90,120]){if(+st.dataset.ties===0)break;ev('pointerdown',cx+r*Math.cos(a),cy+r*Math.sin(a));ev('pointerup',cx+r*Math.cos(a),cy+r*Math.sin(a));await sleep(20)}}
+await sleep(2500);log('ties_restantes='+st.dataset.ties);for(let i=0;i<60&&host.querySelector('.tie-cena').dataset.ties!=='0';i++)await sleep(100);await sleep(1500);btn('Fios cortados').click();for(let i=0;i<50&&st.dataset.mode!=='unfold';i++)await sleep(100);log('modo='+st.dataset.mode);
+ev('pointerdown',cx+5,cy+5);for(let i=0;i<=900;i++){let t=i*.05,r=130;ev('pointermove',cx+(ROLO?0:r*Math.sin(t)),cy+r*Math.sin(t)*(ROLO?1:Math.cos(t)));}for(let i=0;i<0;i++){let a=0,r=0;ev('pointermove',cx+r*Math.cos(a),cy+r*Math.sin(a));}ev('pointerup',cx,cy);await sleep(50);log('fold_aberto='+st.dataset.fold);
+btn('Peça aberta').click();for(let i=0;i<50&&st.dataset.mode!=='reveal';i++)await sleep(100);await sleep(1500);log('estrelas='+st.dataset.estrelas);log('modo='+st.dataset.mode+' avisos='+avisos.join('/'));
+</script>

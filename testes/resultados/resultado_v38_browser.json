@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "mode": "Modo alternativo de prévia Canvas (WebGL indisponível). Não equivale à iluminação PBR.",
+    "flow": "ok",
+    "ops": 30,
+    "ties": 2,
+    "touch": false,
+    "errors": [],
+    "next": true
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "mode": "Modo alternativo de prévia Canvas (WebGL indisponível). Não equivale à iluminação PBR.",
+    "flow": "ok",
+    "ops": 22,
+    "ties": 2,
+    "touch": true,
+    "errors": [],
+    "next": true
+  }
+]

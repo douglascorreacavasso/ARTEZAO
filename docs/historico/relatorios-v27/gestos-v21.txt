@@ -1,0 +1,1 @@
+{"testes":100,"consultasLayoutPorGesto":1,"isolamentoSegundoDedo":true,"liberacao":true,"escopo":"Motor com câmera Three.js e retângulo simulado, não teste em dispositivo real."}

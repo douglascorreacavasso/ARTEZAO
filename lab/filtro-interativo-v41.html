@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Filtro dos sonhos — clique</title><style>body{margin:0;background:#2a2c31;color:#eee;font:600 16px system-ui;overflow:hidden}#hud{position:fixed;left:12px;top:10px;right:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}button{font:inherit;padding:6px 12px;border-radius:8px;border:0;background:#4a4f58;color:#fff;cursor:pointer}#msg{opacity:.85}</style>
+<script type="importmap">{"imports":{"three":"../web/vendor/three/three.module.min.js"}}</script>
+<div id=hud><button id=desf>↶ Desfazer</button><button id=lim>Recomeçar</button><select id=forma><option value=circulo>Círculo</option><option value=3>Triângulo</option><option value=4>Quadrado</option><option value=retangulo>Retângulo</option><option value=5>Pentágono</option><option value=6>Hexágono</option></select><button id=auto>Mostrar padrão clássico</button><span id=msg>Clique no topo do aro para dar o nó inicial.</span></div>
+<script type="module">
+import * as T from 'three';
+import {criarFiltro,addNoAro,addNoFio,filtro3D,medirFiltro,resolver,pertoAro,angulosAro} from '../web/js/mecanica-v41.mjs';
+const W=innerWidth,H=innerHeight,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(Math.min(2,devicePixelRatio));r.toneMapping=T.ACESFilmicToneMapping;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color('#3a3d44');s.add(new T.HemisphereLight('#fff','#556',1.1));const L=new T.DirectionalLight('#fff',1.6);L.position.set(2,3,4);s.add(L);
+const cam=new T.PerspectiveCamera(32,W/H,.01,50);cam.position.set(0,-.15,4.3);cam.lookAt(0,0,0);
+const formaSel=document.getElementById('forma'),FORMA=()=>{const v=formaSel.value;return isNaN(+v)?v:+v};if(new URLSearchParams(location.search).get('forma'))formaSel.value=new URLSearchParams(location.search).get('forma');
+let f=criarFiltro(1,FORMA()),grupo=null,ponta=null,cur=null;const msg=document.getElementById('msg');
+function redesenhar(){if(grupo)s.remove(grupo);grupo=filtro3D(f);s.add(grupo);const m=medirFiltro(f);msg.textContent=f.nos.length?`Laçadas: ${m.laçadasNoAro} no aro + ${m.laçadasNoFio} no fio · fio usado ${(m.comprimento*15/2).toFixed(1)} cm (aro de 15 cm). Clique no aro ou no MEIO de um fio.`:'Clique no topo do aro para dar o nó inicial.'}
+function pontaPendurada(){if(ponta){s.remove(ponta);ponta=null}if(!f.nos.length||!cur)return;const a=f.pos[f.nos.length-1],b=cur,L=Math.hypot(b[0]-a[0],b[1]-a[1]),sag=.12+.25*L,pts=[];
+ for(let i=0;i<=30;i++){const t=i/30;pts.push(new T.Vector3(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-sag*4*t*(1-t),.02))} // fio pendurado: cai entre o nó e a agulha
+ ponta=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),60,.011,6),new T.MeshStandardMaterial({color:'#F5EDE0',roughness:.8}));const ag=new T.Mesh(new T.CylinderGeometry(.006,.002,.16,8),new T.MeshStandardMaterial({color:'#ccc',metalness:.9,roughness:.2}));ag.position.set(b[0],b[1]+.08,.02);ponta.add(ag);s.add(ponta)}
+function plano(e){const v=new T.Vector3((e.clientX/W)*2-1,-(e.clientY/H)*2+1,.5).unproject(cam).sub(cam.position).normalize(),t=-cam.position.z/v.z;const p=cam.position.clone().addScaledVector(v,t);return [p.x,p.y]}
+function clicar(c){const pa=pertoAro(f,c[0],c[1]),dAro=pa.d;
+ if(!f.nos.length){addNoAro(f,angulosAro(f,1)[0]);return true}
+ let best=.09,host=-1,tb=.5;for(let k=0;k<f.nos.length-1;k++){const a=f.pos[k],b=f.pos[k+1],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((c[0]-a[0])*dx+(c[1]-a[1])*dy)/Math.max(1e-9,dx*dx+dy*dy))),d=Math.hypot(c[0]-a[0]-dx*t,c[1]-a[1]-dy*t);if(d<best){best=d;host=k;tb=t}}
+ if(host>=0&&(best<dAro||(best<=dAro+.01&&tb>.25&&tb<.75)))return addNoFio(f,host,Math.max(.15,Math.min(.85,tb))); // perto de um fio ganha: a agulha passa no meio dele
+ if(dAro<.1){addNoAro(f,pa.ang);return true}msg.textContent='Esse ponto não está no aro nem em cima de um fio. A agulha precisa passar pelo aro ou pelo meio de um fio.';return false}
+addEventListener('pointermove',e=>{cur=plano(e);pontaPendurada();render()});
+r.domElement.addEventListener('pointerdown',e=>{if(e.button===2)return desfazer();if(clicar(plano(e))){redesenhar();pontaPendurada();render()}});
+addEventListener('contextmenu',e=>e.preventDefault());
+function desfazer(){if(!f.nos.length)return;f.nos.pop();f.pos.pop();resolver(f,80);redesenhar();pontaPendurada();render()}
+document.getElementById('desf').onclick=desfazer;formaSel.onchange=()=>document.getElementById('lim').click();document.getElementById('lim').onclick=()=>{f=criarFiltro(1,FORMA());redesenhar();render()};
+document.getElementById('auto').onclick=async()=>{f=criarFiltro(1,FORMA());const N=FORMA()==='circulo'?8:FORMA()===3?9:FORMA()===6?12:10;for(const a of angulosAro(f,N)){const q=[Math.cos(a)*3,Math.sin(a)*3],pa=pertoAro(f,q[0],q[1]);addNoAro(f,a);redesenhar();render();await new Promise(r=>setTimeout(r,60))}
+ for(let j=N;j<N*7;j++){const a=f.pos[j-N],b=f.pos[j-N+1];if(j>=2*N&&Math.hypot(a[0]-b[0],a[1]-b[1])<.06)break;clicar([(a[0]+b[0])/2,(a[1]+b[1])/2]);redesenhar();render();await new Promise(r=>setTimeout(r,40))}document.title='PRONTO '+f.nos.length};
+function render(){r.render(s,cam)}redesenhar();render();
+if(location.search.includes('auto'))document.getElementById('auto').click();
+</script>

@@ -1,0 +1,1 @@
+{"amostras":8320,"escopo":"Equivalência exata da busca binária do ponto na trajetória; não mede FPS ou gesto real."}

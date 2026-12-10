@@ -1,0 +1,9 @@
+{
+  "casos": 255,
+  "etapas": 10248,
+  "orcamentos": 510,
+  "gestos": 17000,
+  "aulasTestadas": 17,
+  "livros": 29,
+  "rejeitados": 6
+}

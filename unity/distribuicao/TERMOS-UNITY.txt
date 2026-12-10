@@ -1,0 +1,4 @@
+﻿ARTEZÃO — TERMOS DE USO (Unity, prévia)
+Desenvolvido por Douglas | douglas.cavasso@opet.edu.br
+
+Aplicação educativa e recreativa experimental. Simulações não certificam fabricação física. A instalação por usuário inclui o jogo, bibliotecas Unity necessárias, dados gráficos e atalhos. A desinstalação remove os binários; preserve os dados e backups antes de atualizar. Não se garante ausência absoluta de falhas ou malware; verifique o hash e use seu antivírus. Não desative proteções do Windows. Respeite direitos de terceiros. Nada limita direitos legais obrigatórios.

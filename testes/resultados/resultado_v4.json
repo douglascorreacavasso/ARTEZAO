@@ -1,0 +1,138 @@
+{
+  "seed": 19467,
+  "escopo": "Invariantes puras de configuração, perfil radial e XP; não são testes 3D, de segurança, físicos ou agentes IA independentes.",
+  "agentes": [
+    "Quantidade negativa",
+    "Quantidade excessiva",
+    "Quantidade fracionária",
+    "NaN",
+    "Escala inválida",
+    "Escala extrema",
+    "Paleta vazia",
+    "Cor malformada",
+    "Paleta extensa",
+    "Tipo desconhecido",
+    "Configuração idempotente",
+    "XP manual",
+    "XP assistido",
+    "Repetição de XP",
+    "Etapa fora do limite",
+    "Identificador inválido",
+    "Modo inválido",
+    "Progressão",
+    "Desafio",
+    "Perfil radial"
+  ],
+  "grupos": [
+    {
+      "t": "Tie-dye",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Tranças",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Macramê",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Tricô",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Contas",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Arame",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Filtro dos sonhos",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Crochê",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Cerâmica",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Torno",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Costura",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "String art",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Bordado",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Tecelagem",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Mosaico",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Wire wrapping",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Amigurumi",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    },
+    {
+      "t": "Integração",
+      "ciclos": 500000,
+      "falhas": 0,
+      "first": null
+    }
+  ],
+  "amostrasReceitas": 1122,
+  "total": 9000000
+}

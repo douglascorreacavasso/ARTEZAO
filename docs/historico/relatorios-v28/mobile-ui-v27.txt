@@ -1,0 +1,1 @@
+{"casos_controlador":4,"perfis":16,"escopo":"DOM simulado, não layout ou toque em navegador real"}

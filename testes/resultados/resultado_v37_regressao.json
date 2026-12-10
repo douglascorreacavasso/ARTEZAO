@@ -1,0 +1,18 @@
+{
+  "bancada": {
+    "total": 9000000,
+    "falhas": 0,
+    "receitas": 1122
+  },
+  "integracao": {
+    "cenarios": 204,
+    "etapas": 9777,
+    "malhas_verificadas": 549,
+    "erros": 0
+  },
+  "radiais": {
+    "cenarios": 24,
+    "faces": 21888,
+    "erros": 0
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "escopo": "DOM isolado Chromium com toque emulado e armazenamento em memória. Projeção alternativa, sem validação de WebGL.",
+  "casos": [
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-costura-direto.png",
+      "print_lab": "1440x900-costura-tensao.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-trico-direto.png",
+      "print_lab": "1440x900-trico-dois-polegares.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-trancas-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-tecelagem-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-ceramica-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-contas-direto.png"
+    },
+    {
+      "tela": [
+        1440,
+        900
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "1440x900-tie-dye-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-costura-direto.png",
+      "print_lab": "390x844-costura-tensao.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-trico-direto.png",
+      "dois_dedos": 1,
+      "print_lab": "390x844-trico-dois-polegares.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-trancas-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-tecelagem-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-ceramica-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-contas-direto.png"
+    },
+    {
+      "tela": [
+        390,
+        844
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "390x844-tie-dye-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Costura",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-costura-direto.png",
+      "print_lab": "844x390-costura-tensao.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tricô",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-trico-direto.png",
+      "dois_dedos": 1,
+      "print_lab": "844x390-trico-dois-polegares.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tranças",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-trancas-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tecelagem",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-tecelagem-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Cerâmica",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-ceramica-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Contas",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-contas-direto.png"
+    },
+    {
+      "tela": [
+        844,
+        390
+      ],
+      "atelie": "Tie-dye",
+      "ok": true,
+      "modo": "projecao",
+      "alteracoes": 1,
+      "print": "844x390-tie-dye-direto.png"
+    }
+  ],
+  "erros": [],
+  "aprovados": 21
+}

@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#2a2c31;color:#eee;font:600 18px system-ui;width:1600px}h1{margin:0;padding:10px 16px;font-size:24px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 6px 8px}figure{margin:0}figcaption{padding:4px 6px;font-size:16px}canvas{width:100%;display:block;border-radius:8px}</style>
+<script type="importmap">{"imports":{"three":"../web/vendor/three/three.module.min.js"}}</script>
+<h1 id=t></h1><div class=g id=g></div><pre id=m></pre>
+<script type="module">
+import * as T from 'three';
+import {padraoClassico,pertoAro,criarFiltro,filtro3D,medirFiltro,gaiola,resolver,addNoAro,addNoFio} from '../web/js/mecanica-v41.mjs';
+const q=new URLSearchParams(location.search),modo=q.get('m')||'filtro';
+function cena(c,obj,cam){const r=new T.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.setSize(c.width,c.height,false);r.toneMapping=T.ACESFilmicToneMapping;const s=new T.Scene();s.background=new T.Color('#3a3d44');s.add(new T.HemisphereLight('#fff','#556',1.1));const l=new T.DirectionalLight('#fff',1.6);l.position.set(2,3,4);s.add(l);s.add(obj);const k=new T.PerspectiveCamera(32,c.width/c.height,.01,50);k.position.set(...cam);k.lookAt(0,0,0);r.render(s,k)}
+function fig(txt){const f=document.createElement('figure'),c=document.createElement('canvas');c.width=600;c.height=520;const cap=document.createElement('figcaption');cap.textContent=txt;f.append(c,cap);document.getElementById('g').append(f);return c}
+const out=[];
+if(modo==='formas'){document.getElementById('t').textContent='Filtro dos sonhos — outras formas de aro (mesma técnica de meia-volta)';
+ for(const [fo,nome,N] of [['circulo','Círculo',8],[3,'Triângulo',9],[4,'Quadrado',8],['retangulo','Retângulo',10],[5,'Pentágono',10],[6,'Hexágono',12]]){const f=padraoClassico(N,7,1,fo);const c=fig(nome+' · '+N+' laçadas no aro');cena(c,filtro3D(f),[0,-.2,4.1]);out.push({forma:nome,...medirFiltro(f)})}
+}else if(modo==='filtro'){document.getElementById('t').textContent='Filtro dos sonhos — meia-volta real (V41)';
+ const N=8,V=6,full=padraoClassico(N,V),tot=full.nos.length;
+ const parcial=k=>{const f=criarFiltro(1);for(const o of full.nos.slice(0,k)){if(o.tipo==='aro')addNoAro(f,o.ang);else addNoFio(f,o.host,o.t)}return f};
+ const st=[[1,'1 · Nó inicial no topo do aro'],[3,'2 · Meias-voltas no aro: por fora → por dentro, ~2 cm'],[N,'3 · Primeira volta completa (8 laçadas no aro)'],[N+4,'4 · 2ª volta: agulha entra no MEIO do fio anterior e puxa'],[N*3,'5 · Voltas seguintes: a tensão forma a teia'],[tot,'6 · Teia pronta, centro fechado']];
+ for(const [k,txt] of st){const f=parcial(k);const c=fig(txt);const g=filtro3D(f);cena(c,g,[0,-.2,4.1]);const m=medirFiltro(f);out.push({passo:txt,...m,comprimento:+m.comprimento.toFixed(3)})}
+}else{document.getElementById('t').textContent='Wire wrapping — arame apertado na pedra (V41)';
+ const txt=['0 · Arame solto + pedra','1 · 4 fios cruzados por baixo, apertados na pedra','2 · Volta no equador: uma laçada em cada fio','3 · Mais 2 voltas: o cesto prende a pedra','4 · Topo torcido + argola'];
+ txt.forEach((t,e)=>{const g=gaiola(e);g.rotation.x=.25;const c=fig(t);cena(c,g,[0,.2,2.6]);out.push({passo:t,folgaMeridianos:g.userData.folga,folgaVoltas:g.userData.folgaVoltas})});
+ const g=gaiola(4);g.rotation.x=1.3;cena(fig('Vista de baixo: o cesto'),g,[0,.2,2.6]);
+}
+document.getElementById('m').textContent=JSON.stringify(out);window.MED=out;document.title='PRONTO';
+</script>

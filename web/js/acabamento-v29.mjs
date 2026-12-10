@@ -1,0 +1,4 @@
+// Acabamentos autorais de perfil radial; não é solver de abrasão ou queima.
+export function acabamentoValido(a,n,k){if(!a)return null;if(!Array.isArray(a.faixas)||a.faixas.length!==n||a.faixas.some(x=>!Number.isInteger(x)||x< -1||x>=k)||!['nenhuma','ondas','diamantes'].includes(a.estampa))throw Error('Acabamento inválido');return {faixas:a.faixas.slice(),estampa:a.estampa,polido:a.polido===true};}
+export function lixarPerfil(p,s,i,alcance=1,torno=true){return p.map((v,j)=>{if(Math.abs(i-j)>alcance||j===0||j===p.length-1)return v;let avg=(p[j-1]+p[j+1])/2;let q=Math.max(.2*s,Math.min(3*s,(v+avg)/2));return torno?Math.min(v,q):q;});}
+export function corAcabamento(a,cores,i,j,bruto="#c89272"){const base=a.faixas[i];if(base<0)return bruto;if(a.estampa==='ondas'&&((i+Math.round(2*Math.sin(j*Math.PI/8)))%4+4)%4===0)return cores[(base+1)%cores.length];if(a.estampa==='diamantes'&&((i+j)%8===0||(i-j)%8===0))return cores[(base+1)%cores.length];return cores[base];}

@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#222;color:#fff;font:600 15px sans-serif;width:2100px}.g{display:grid;grid-template-columns:repeat(7,300px)}figure{margin:0}figcaption{padding:3px}canvas,img{width:300px;height:300px;object-fit:cover;display:block}</style>
+<script type="importmap">{"imports":{"three":"../web/vendor/three/three.module.min.js"}}</script><div class=g id=g></div><pre id=m></pre>
+<script type="module">
+import * as T from 'three';
+import {malhaRadial} from '../web/js/malha-radial-v48.mjs';
+import {enrolarEspiral,CFG_ESPIRAL} from '../web/js/enrolar-v39.mjs';
+const q=new URLSearchParams(location.search),O=JSON.parse(q.get('o')||'{}');
+const defs=await fetch('../web/imagens/roupas/garments.json').then(r=>r.json());
+const src=malhaRadial(defs.items[+(q.get('g')||0)],1,{setores:8,aneis:O.aneis??26,porSetor:O.ps??8,modo:O.modo??'raio'});
+const CFG={...CFG_ESPIRAL,pregas:O.pregas??6,voltas:O.voltas??1.8,disco:O.disco??.5,braco:O.braco??.3,sat:O.sat??2,rugas:0,contorno:O.contorno??.06,freq:O.freq??6};
+const PASSOS=[.12,.25,.38,.5,.62,.75,.9],pos=['50% 30%','40% 20%','40% 20%','40% 20%','40% 20%','40% 20%','50% 30%'],g=document.getElementById('g');
+PASSOS.forEach((f,i)=>{const d=document.createElement('figure');d.innerHTML=`<img src="ref_jogo/q${i}.png" style="object-position:${pos[i]}"><figcaption>jogo quadro ${i+1}</figcaption>`;g.append(d)});
+const med=[];
+for(const fold of PASSOS){
+ const s={...src};const p=enrolarEspiral(s,[0,0],fold,1,CFG);
+ const fig=document.createElement('figure'),c=document.createElement('canvas');c.width=c.height=300;
+ const cap=document.createElement('figcaption');let maxY=0,R=0;for(let i=0;i<s.n;i++){maxY=Math.max(maxY,p[3*i+1]);R=Math.max(R,Math.hypot(p[3*i],p[3*i+2]))}med.push({fold,alt:+maxY.toFixed(3),R:+R.toFixed(3)});
+ cap.textContent=`8 linhas: ${(fold*100).toFixed(0)}% · dobras ${(fold*CFG.voltas).toFixed(1)} voltas`;fig.append(c,cap);g.append(fig);
+ const r=new T.WebGLRenderer({canvas:c,antialias:true});r.setSize(300,300,false);r.toneMapping=T.ACESFilmicToneMapping;r.shadowMap.enabled=true;const sc=new T.Scene();sc.background=new T.Color('#16c8ee');
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(p,3));geo.setIndex(src.idx);geo.computeVertexNormals();
+ const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:'#fff',roughness:.85,side:T.DoubleSide}));mesh.castShadow=mesh.receiveShadow=true;sc.add(mesh);
+ const t=new T.Mesh(new T.BoxGeometry(2.2,.1,2.8),new T.MeshStandardMaterial({color:'#ffc21a',roughness:.6}));t.position.y=-.05;t.receiveShadow=true;sc.add(t);
+ sc.add(new T.HemisphereLight(0xffffff,0x8a7a60,.7));const L=new T.DirectionalLight(0xffffff,2.6);L.position.set(-.8,2.4,1.2);L.castShadow=true;L.shadow.mapSize.set(2048,2048);sc.add(L);
+ const cam=new T.PerspectiveCamera(36,1,.01,20);cam.position.set(0,1.9,.8);cam.lookAt(0,0,0);r.render(sc,cam);
+}
+document.getElementById('m').textContent=JSON.stringify(med);document.title='PRONTO';
+</script>

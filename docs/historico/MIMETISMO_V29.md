@@ -1,0 +1,16 @@
+# Matriz de mimetismo funcional — V29
+Data: 08/12/2026. Referência: documento de domingo (seção Artezão, oito jogos). Consulta às fichas públicas; não houve instalação nem execução dos jogos comerciais, nem acesso a código proprietário. Implementações originais. Uma mecânica parcialmente implementada não equivale ao jogo completo.
+
+| Referência | Mecânica observável na ficha | Artezão V29 | Falta para equivalência |
+|---|---|---|---|
+| [Tie Dye](https://apps.apple.com/us/app/tie-dye/id1514604864) | Personalizar tecido por tingimento | Dobra e aplicação por setor, escolha de cor, prévia aberta/dobrada, receita imprimível | Aplicação volumétrica contínua, variantes de roupa, imersão, mistura calibrada, animação tátil |
+| [Bracelet DIY](https://apps.apple.com/br/app/bracelet-diy/id1571712601) | Fios, contas, pingentes, estilos, loja e clientes | Tranças guiadas, contas em sequência com edição direta, orçamento e galeria | Pingentes e fechos livres, seis estilos completos, loja virtual, pedidos e áudio/háptica |
+| [DIY Knitting](https://apps.apple.com/us/app/diy-knitting/id6444880267) | Tricotar roupas | Pontos e carreiras compilados, catálogo de amostras e treino | Moldes completos de roupas, seleção livre de pontos, simulação de agulhas |
+| [Knitso](https://apps.apple.com/br/app/knitso-cozy-knitting-game/id6834462579) | Movimento em oito simultâneo dos dois polegares, ritmo e projetos | Guias e exercícios de trajetórias, persistência, XP | Gestos simultâneos específicos, ritmo validado, catálogo de peças vestíveis |
+| [Woodturning](https://play.google.com/store/apps/details?id=com.BallGames.Woodturning) | Esculpir, lixar, pintar e estampar bloco | Modelagem radial direta, lixa geométrica, cor por faixa, duas estampas paramétricas, reconstrução de receita | Torno animado com ferramenta física, pressão, abrasão, partículas, áudio e acabamento de alta fidelidade |
+| [Let's Create! Pottery](https://play.google.com/store/apps/details?id=pl.idreams.pottery) e [suporte Pottery 2](https://support.idreams.pl/lets-create-pottery-2/) | Modelagem, decoração, queima, venda/exposição | Perfil radial livre, alisamento, decoração, galeria e orçamento | Espessura real, conservação de volume, forno/queima, ornamentos e pedidos completos |
+| [Sew 3D](https://play.google.com/store/apps/details?id=com.mmoargames.sewit) | Costura e união de peças | Painéis, linha e perfurações guiadas, editor livre de bordado | Costura direta em bordas escolhidas, deformação/contração da malha, variedade de objetos reparáveis |
+| [HandMadeDIY](https://play.google.com/store/apps/details?id=com.eyestorm.lifegame.handmadediy) | Minijogos de artesanato e experiência relaxante | 17 ateliês, 51 modelos e 153 exercícios, sete editores diretos | Variedade total dos minijogos, ferramentas específicas restantes, áudio, feedback tátil, polimento visual |
+
+## Critério de encerramento
+Cada ação da referência deverá ter equivalente independente que modifique estado, não apenas uma animação; teste com mouse e toque, cancelamento, reversão, persistência, manual, medição em aparelhos reais. A comparação integral com os jogos não está concluída. As capturas V29 são do Artezão, não capturas dos jogos comerciais. Links oficiais permitem consultar as imagens dos jogos.

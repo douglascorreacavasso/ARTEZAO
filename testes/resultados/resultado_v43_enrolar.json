@@ -1,0 +1,15 @@
+{
+ "configuracoes": 264,
+ "v39": {
+  "auditoria_ok": 264,
+  "compactacao_media": "0.394",
+  "redondez_media": "0.730",
+  "faixas_ok": "787/792",
+  "ms_por_quadro": "120.4"
+ },
+ "v38": {
+  "fold_alcancado_medio": "0.976",
+  "compactacao_media": "0.577",
+  "redondez_media": "0.193"
+ }
+}
