@@ -1,8 +1,21 @@
+import {pontoV85,limparEixoV85} from './eixos-v85.mjs';
 // V10: cápsulas sobre segmentos lineares em cm. Não certifica topologia nem material real.
 const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t), clamp=x=>Math.max(0,Math.min(1,x)), norm=a=>Math.hypot(...a);
-const valid=p=>Array.isArray(p)&&p.length===3&&p.every(x=>Number.isFinite(x)&&Math.abs(x)<=1e4);
-export function distanciaSegmentos(p,q,r,s){const u=sub(q,p),v=sub(s,r),w=sub(p,r),a=dot(u,u),b=dot(u,v),c=dot(v,v),d=dot(u,w),e=dot(v,w),D=a*c-b*b;let t=0,h=0;if(a<1e-18&&c<1e-18){}else if(a<1e-18)h=clamp(e/c);else if(c<1e-18)t=clamp(-d/a);else{t=D>1e-12*a*c?clamp((b*e-c*d)/D):0;h=(b*t+e)/c;if(h<0){h=0;t=clamp(-d/a);}else if(h>1){h=1;t=clamp((b-d)/a);}}let A=mix(p,q,t),B=mix(r,s,h);return {t,h,A,B,d: norm(sub(A,B))};}
-function preparar(fios){if(!Array.isArray(fios)||fios.length>200)throw Error('Limite de 200 fios');let ids=new Set(),count=0;return fios.map(f=>{if(typeof f.id!=='string'||ids.has(f.id)||!Number.isFinite(f.raio)||f.raio<=0||f.raio>20||!Array.isArray(f.pontos)||f.pontos.some(p=>!valid(p)))throw Error('Fio inválido');ids.add(f.id);let pontos=f.pontos.filter((p,i)=>!i||norm(sub(p,f.pontos[i-1]))>1e-7).map(p=>p.slice());count+=pontos.length;if(count>16000)throw Error('Limite de 16 mil pontos; selecione uma região');return {id:f.id,raio:f.raio,pontos,fechado:pontos.length>3&&norm(sub(pontos[0],pontos.at(-1)))<1e-6};});}
+const valid=pontoV85;
+export function distanciaSegmentos(p,q,r,s){
+ if(![p,q,r,s].every(valid))throw Error('Segmento inválido');
+ const u=sub(q,p),v=sub(s,r),w=sub(p,r),a=dot(u,u),b=dot(u,v),c=dot(v,v),d=dot(u,w),e=dot(v,w);
+ let best=null;
+ const candidate=(t,h)=>{if(!Number.isFinite(t)||!Number.isFinite(h))return;t=clamp(t);h=clamp(h);const A=mix(p,q,t),B=mix(r,s,h),dist=norm(sub(A,B));if(!best||dist<best.d)best={t,h,A,B,d:dist};};
+ // Mínimo nas quatro bordas do quadrado paramétrico, inclusive segmentos pontuais.
+ candidate(0,c?e/c:0);candidate(1,c?(b+e)/c:0);candidate(a?-d/a:0,0);candidate(a?(b-d)/a:0,1);
+ // Cálculo por produtos vetoriais evita cancelamento em a*c-b*b.
+ const cross=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+ const uv=cross(u,v),D=dot(uv,uv);
+ if(D>0){const t=dot(cross(v,w),uv)/D,h=dot(cross(u,w),uv)/D;if(t>=0&&t<=1&&h>=0&&h<=1)candidate(t,h);}
+ return best;
+}
+function preparar(fios){if(!Array.isArray(fios)||fios.length>200)throw Error('Limite de 200 fios');let ids=new Set(),count=0;return fios.map(f=>{if(!f||typeof f.id!=='string'||ids.has(f.id)||!Number.isFinite(f.raio)||f.raio<=0||f.raio>20||!Array.isArray(f.pontos))throw Error('Fio inválido');ids.add(f.id);let pontos=limparEixoV85(f.pontos,1e-7);count+=pontos.length;if(count>16000)throw Error('Limite de 16 mil pontos; selecione uma região');return {id:f.id,raio:f.raio,pontos,fechado:pontos.length>3&&norm(sub(pontos[0],pontos.at(-1)))<1e-6};});}
 function scan(fios,limite=500000){let segs=[];for(let [fi,f] of fios.entries()){let arc=0;for(let i=0;i<f.pontos.length-1;i++){let a=f.pontos[i],b=f.pontos[i+1],L=norm(sub(b,a));segs.push({fi,i,a,b,rad:f.raio,arc,end:arc+L,min:a.map((x,k)=>Math.min(x,b[k])-f.raio),max:a.map((x,k)=>Math.max(x,b[k])+f.raio)});arc+=L;}f.total=arc;}
  segs.sort((a,b)=>a.min[0]-b.min[0]);let contatos=[],total=0,pares=0,comparacoes=0,pior=0;let truncado=false;outer:for(let i=0;i<segs.length;i++){let A=segs[i];for(let j=i+1;j<segs.length&&segs[j].min[0]<=A.max[0];j++){if(++comparacoes>limite){truncado=true;break outer;}let B=segs[j],sum=A.rad+B.rad;if(A.fi===B.fi){let f=fios[A.fi],gap=Math.max(0,Math.max(A.arc,B.arc)-Math.min(A.end,B.end));if(f.fechado)gap=Math.min(gap,Math.max(0,f.total-Math.max(A.end,B.end)+Math.min(A.arc,B.arc)));if(gap<=sum*1.5)continue;}if([1,2].some(k=>A.max[k]<B.min[k]||B.max[k]<A.min[k]))continue;pares++;let x=distanciaSegmentos(A.a,A.b,B.a,B.b),pen=sum-x.d;if(pen>1e-6){total++;pior=Math.max(pior,pen);if(contatos.length<1000)contatos.push({a:fios[A.fi].id,b:fios[B.fi].id,i:A.i,j:B.i,fi:A.fi,fj:B.fi,penetracao:pen,...x});}}}return {contatos,total,pares,comparacoes:Math.min(comparacoes,limite),pior,truncado,detalhes_limitados:total>contatos.length,segmentos:segs.length};}
 export function auditarFios(fios){return scan(preparar(fios));}

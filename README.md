@@ -136,3 +136,7 @@ XP de uma aba desatualizada não é gravado sobre XP diferente já persistido. E
 ## V84 — Auditoria geométrica
 
 Validação de coordenadas, medidas e históricos de arame; campanha de propriedades determinística com 100 mil ciclos. Limite operacional de 1 milhão para coordenadas/dimensões e 100 mil pontos por primitiva, não certificação física. Consulte `docs/AUDITORIA-V84.md` e logs Actions.
+
+## V85 — Auditoria de contato e continuidade
+
+Distâncias entre segmentos quase paralelos, continuidade de eixos, validação de transições e obstáculos. Campanha determinística de 100 mil ciclos; consulte `docs/AUDITORIA-V85.md`. Não é CCD exato nem certificação física de tecidos ou ferramentas.

@@ -1,15 +1,29 @@
+import {pontoV85,eixoV85,limparEixoV85} from './eixos-v85.mjs';
 // Auditoria e movimento conservador de eixos de receitas reais; cm, tempo adimensional.
 import {distanciaSegmentos} from './fisica-v10.mjs';
 const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i])), sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const EPS=1e-6,MAX=16000;
 export function prepararFios(entrada,{fracao=.55}={}){
  if(!Array.isArray(entrada)||entrada.length>200||!Number.isFinite(fracao)||fracao<.2||fracao>1)throw Error('Conjunto ou fração de núcleo inválido');
- let ids=new Set(),total=0;return entrada.map(f=>{if(typeof f.id!=='string'||ids.has(f.id)||!Number.isFinite(f.raio)||f.raio<=0||f.raio>20||!Array.isArray(f.pontos)||f.pontos.some(p=>!Array.isArray(p)||p.length!==3||p.some(x=>!Number.isFinite(x)||Math.abs(x)>1e4)))throw Error('Fio inválido');ids.add(f.id);let p=f.pontos.filter((p,i)=>!i||dist(p,f.pontos[i-1])>EPS).map(p=>p.slice());if(p.length<2)throw Error('Eixo degenerado');total+=p.length;if(total>MAX)throw Error('Mais de 16 mil pontos: selecione uma região');let arc=[0];for(let i=1;i<p.length;i++)arc.push(arc[i-1]+dist(p[i],p[i-1]));return {id:f.id,pontos:p,raio:f.raio,nucleo:f.raio*fracao,arc,fechado:p.length>3&&dist(p[0],p.at(-1))<EPS};});
+ let ids=new Set(),total=0;return entrada.map(f=>{if(!f||typeof f.id!=='string'||ids.has(f.id)||!Number.isFinite(f.raio)||f.raio<=0||f.raio>20||!Array.isArray(f.pontos))throw Error('Fio inválido');ids.add(f.id);let p=limparEixoV85(f.pontos,EPS);if(p.length<2)throw Error('Eixo degenerado');total+=p.length;if(total>MAX)throw Error('Mais de 16 mil pontos: selecione uma região');let arc=[0];for(let i=1;i<p.length;i++)arc.push(arc[i-1]+dist(p[i],p[i-1]));return {id:f.id,pontos:p,raio:f.raio,nucleo:f.raio*fracao,arc,fechado:p.length>3&&dist(p[0],p.at(-1))<EPS};});
 }
 // Pairs with arc separation <= 1.5 * sum of outer radii are adjacent by convention.
 // Rest arc, not moving geometry, defines exclusions. Closed seam handled circularly.
 function local(f,a,b){let gap=Math.max(0,Math.max(f.arc[a],f.arc[b])-Math.min(f.arc[a+1],f.arc[b+1]));if(f.fechado)gap=Math.min(gap,Math.max(0,f.arc.at(-1)-Math.max(f.arc[a+1],f.arc[b+1])+Math.min(f.arc[a],f.arc[b])));return gap<=3*f.raio;}
+// Não aceitar uma certificação vazia quando a topologia ou o eixo foi adulterado.
+function validarTransicaoV85(fs,A,B){
+ if(!Array.isArray(fs)||fs.length>200||!Array.isArray(A)||!Array.isArray(B)||A.length!==fs.length||B.length!==fs.length)throw Error('Transição inválida');
+ let total=0;const ids=new Set();
+ for(let k=0;k<fs.length;k++){
+  const f=fs[k];if(!f||typeof f.id!=='string'||ids.has(f.id)||!Number.isFinite(f.raio)||f.raio<=0||f.raio>20||!Number.isFinite(f.nucleo)||f.nucleo<=0||f.nucleo>f.raio)throw Error('Metadados de fio inválidos');ids.add(f.id);
+  eixoV85(f.pontos);eixoV85(A[k]);eixoV85(B[k]);const n=f.pontos.length;total+=n;if(total>MAX||A[k].length!==n||B[k].length!==n||!Array.isArray(f.arc)||f.arc.length!==n||f.arc[0]!==0||typeof f.fechado!=='boolean')throw Error('Topologia mudou');
+  for(let i=1;i<n;i++){const d=dist(f.pontos[i],f.pontos[i-1]),rest=f.arc[i]-f.arc[i-1];if(!Number.isFinite(rest)||rest<=0||Math.abs(rest-d)>1e-7*Math.max(1,d))throw Error('Arco material inconsistente');}
+  if(f.fechado&&(dist(A[k][0],A[k].at(-1))>EPS||dist(B[k][0],B[k].at(-1))>EPS))throw Error('Costura de elo aberta');
+ }
+}
+
 export function certificarConjunto(fs,A,B,{limite=600000,detalhes=80}={}){
+ validarTransicaoV85(fs,A,B);
  if(!Number.isInteger(limite)||limite<1||limite>2000000||!Number.isInteger(detalhes)||detalhes<0||detalhes>1000||!Array.isArray(A)||!Array.isArray(B)||A.length!==fs.length||B.length!==fs.length)throw Error('Transição inválida');
  let segs=[],raios=A.map((p,k)=>p.map(()=>fs[k].raio));for(let k=0;k<fs.length;k++){let f=fs[k];if(A[k].length!==f.pontos.length||B[k].length!==f.pontos.length)throw Error('Topologia mudou');for(let i=0;i<A[k].length;i++)for(let p of [A[k][i],B[k][i]])if(!Array.isArray(p)||p.length!==3||p.some(x=>!Number.isFinite(x)||Math.abs(x)>1e4))throw Error('Coordenada inválida');if(f.fechado&&(dist(A[k][0],A[k].at(-1))>EPS||dist(B[k][0],B[k].at(-1))>EPS))throw Error('Costura de elo aberta');for(let i=0;i<A[k].length-1;i++){let a=A[k][i],b=A[k][i+1],c=B[k][i],d=B[k][i+1];segs.push({k,i,a,b,c,d,r:f.raio,n:f.nucleo,min:a.map((_,j)=>Math.min(a[j],b[j],c[j],d[j])-f.raio-EPS),max:a.map((_,j)=>Math.max(a[j],b[j],c[j],d[j])+f.raio+EPS)});}}
  segs.sort((a,b)=>a.min[0]-b.min[0]);let comparacoes=0,pares=0,excluidos=0,autocontatos=0,intercontatos=0,nucleos=0,incertos=0,comprimidos=0,contatos=[],truncado=false;
@@ -28,7 +42,7 @@ export function certificarConjunto(fs,A,B,{limite=600000,detalhes=80}={}){
 // V72: obstáculos estáticos, primitivas analíticas. Comprimentos em cm.
 // Distância assinada 1-Lipschitz; limites por subdivisão do segmento em movimento.
 const clamp72=(v,a,b)=>Math.max(a,Math.min(b,v));
-const vec72=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
+const vec72=pontoV85;
 const dot72=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
 const mix72=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
 function inverseXYZ72(p,rot){
@@ -66,8 +80,9 @@ export function distanciaRigidoV72(p,o){
  return Math.hypot(...d.map(x=>Math.max(0,x)))+Math.min(0,Math.max(...d));
 }
 export function certificarRigidosV72(fs,A,B,obs,{limite=200000,profundidade=14}={}){
+ validarTransicaoV85(fs,A,B);
  if(!Array.isArray(obs)||obs.length>1000||!Number.isInteger(limite)||limite<1||limite>2000000||!Number.isInteger(profundidade)||profundidade<0||profundidade>20)throw Error('Limites rígidos inválidos');
- const pos=x=>Number.isFinite(x)&&x>0;
+ const pos=x=>Number.isFinite(x)&&x>0&&x<=1e4;
  for(const o of obs){
   if(!o||!['esfera','cilindro','caixa','toro'].includes(o.tipo))throw Error('Obstáculo inválido');
   if(o.tipo==='cilindro'){if(!vec72(o.a)||!vec72(o.b)||dist(o.a,o.b)<EPS||!pos(o.r))throw Error('Cilindro inválido');}

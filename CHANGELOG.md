@@ -1,3 +1,10 @@
+# V85 — Continuidade, contatos e transições
+
+- Mínimo entre segmentos por bordas e candidato interior, com produto vetorial para reduzir cancelamento em segmentos quase paralelos.
+- Validação densa e limitada de eixos, preservação de deslocamentos acumulados, rejeição de arcos e topologias adulterados.
+- Mesmos contratos para auditoria rígida e de fios; testes de cruzamentos no movimento, limites e costuras.
+- Campanha 100 mil ciclos e estados intermediários de receitas. Resultados somente em Actions.
+
 # V84 — Robustez geométrica e segunda campanha de 100 mil ciclos
 
 - Limites numéricos nas primitivas e guias; validação sem cache de identidade que ignorava mutações.
