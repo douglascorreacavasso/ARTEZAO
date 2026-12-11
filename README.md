@@ -96,3 +96,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V74
 
 [Joalheria de arame: geometrias de montagem](docs/ATUALIZACAO_V74.md).
+
+## Atualização V75
+
+[Bancada de conformação de arame](docs/ATUALIZACAO_V75.md).

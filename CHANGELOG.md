@@ -1,3 +1,8 @@
+# V75 — Conformação de arame
+
+- Bancada experimental de dobra circular, ponta livre tangente e liberação angular.
+- Exportação de trajetória e testes de conservação de comprimento.
+
 # V74 — Joalheria de arame: estruturas de montagem
 
 - Seis modelos adicionais, armação de quatro garras e bracelete de dois fios.
