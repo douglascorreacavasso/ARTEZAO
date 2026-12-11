@@ -1,0 +1,32 @@
+name: Mesa adversarial V77
+on:
+  push:
+    branches: ['validacao-v77*']
+  workflow_dispatch:
+    inputs:
+      ciclos:
+        description: 'Ciclos por execução (1–1000; campanha maior requer lotes)'
+        default: '1'
+        required: true
+permissions:
+  contents: read
+jobs:
+  ataques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Executar mesa
+        env:
+          CICLOS: ${{ inputs.ciclos || '1' }}
+        run: |
+          [[ "$CICLOS" =~ ^[0-9]+$ ]] && (( CICLOS >= 1 && CICLOS <= 1000 ))
+          node testes/ataques-v77.mjs --ciclos="$CICLOS" --versao="$GITHUB_SHA" --saida=resultado-ataques.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mesa-adversarial
+          path: resultado-ataques.json
