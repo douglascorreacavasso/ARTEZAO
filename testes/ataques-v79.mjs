@@ -18,8 +18,8 @@ function scenario(t,n,s,v){
  case 'Tranças':custom={cruzamentos:Array.from({length:n},(_,i)=>(i+v)%2)};break;
  case 'Tricô':case 'Crochê':custom={carreiras:Array.from({length:2+v%3},(_,i)=>Array.from({length:n},(_,j)=>(t==='Tricô'?'MP':'BHA')[(i+j+v)%(t==='Tricô'?2:3)]).join(''))};break;
  case 'Contas':if(v%3===0)return receitaPadrao({tipo:t,cores:palette,grade:Array.from({length:3+v%4},(_,i)=>Array.from({length:n},(_,j)=>(i+j)%4-1))});opt={ordem:Array.from({length:n},(_,i)=>(i+v)%3),acessorios:{pingentes:[0,n-1],fecho:!!(v%2)}};break;
- case 'Arame':custom=v%2?{joiaV73:{modelo:['anel','bracelete','espiral','brincos'][v%4],diametro_mm:.4+.1*(v%9)}}:{joiaV74:{modelo:['arvore','torcido','flor','mandala'][v%4],diametro_mm:.4+.1*(v%9)}};break;
- case 'Wire wrapping':custom=v%2?{joiaV73:{modelo:v%4===1?'pedra':'cabochao',diametro_mm:.4+.1*(v%9)}}:{joiaV74:{modelo:v%4===0?'garras':'anel-pedra',diametro_mm:.4+.1*(v%9)}};break;
+ case 'Arame':custom=v%2?{joiaV73:{modelo:['anel','bracelete','espiral','brincos'][v%4],diametro_mm:(4+v%9)/10}}:{joiaV74:{modelo:['arvore','torcido','flor','mandala'][v%4],diametro_mm:(4+v%9)/10}};break;
+ case 'Wire wrapping':custom=v%2?{joiaV73:{modelo:v%4===1?'pedra':'cabochao',diametro_mm:(4+v%9)/10}}:{joiaV74:{modelo:v%4===0?'garras':'anel-pedra',diametro_mm:(4+v%9)/10}};break;
  case 'Cerâmica':case 'Torno':perfil=Array.from({length:n+1},(_,i)=>s*(.4+2.2*(.5+.5*Math.sin(i*Math.PI/n+v*.15))));custom={realismoV36:!!(v%2)};break;
  case 'Costura':opt={ponto:v%2?'retorno':'alinhavo',sobreposicao:.3+.1*(v%10),...(v%3===0?{rota:[[-3,0],[-1,.02],[1,-.02],[3,0]]}:{})};break;
  case 'String art':custom={rota:Array.from({length:2+n},(_,i)=>(i*(n-1)+v)%n)};break;
