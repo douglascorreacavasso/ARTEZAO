@@ -60,7 +60,7 @@ export function joiaV74(r,entrada){
    if(k<3)pts.push(...sample(48,t=>point(p1,a+TAU/4*t)).slice(1));
   }
   add('Armação contínua de quatro garras',pts);
-  Object.assign(meta,{raio_pedra_cm:R,garras:4,folga_radial_nominal_cm:axis-R-rad,centro_pedra:[0,cy,0],abertura_armacao_cm:dist(pts[0],pts.at(-1])-2*rad});
+  Object.assign(meta,{raio_pedra_cm:R,garras:4,folga_radial_nominal_cm:axis-R-rad,centro_pedra:[0,cy,0],abertura_armacao_cm:dist(pts[0],pts.at(-1))-2*rad});
   pendentes.push('fechamento da armação e travamento das pontas','ensaio de retenção da pedra');
   if(!anel)pendentes.push('argola de suspensão');
  }
