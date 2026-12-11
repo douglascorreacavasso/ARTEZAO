@@ -81,7 +81,7 @@ const linhas=[
     "Crochê",
     "O crochê documentado ganhou destaque no século XIX; o FIDM Museum registra seu desenvolvimento na Irlanda.",
     "Não há inventor único confirmado.",
-    "Século XIX.",
+    "Século XIX, com desenvolvimento e difusão documentados.",
     "Usar uma agulha com gancho para criar correntes e pontos a partir de laçadas.",
     "Fio e agulha de crochê.",
     "Conferir altura dos pontos, corrente de virada e tensão.",
