@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Executar mesa
         env:
-          CICLOS: ${{ inputs.ciclos || '1' }}
+          CICLOS: ${{ inputs.ciclos || '2' }}
         run: |
           [[ "$CICLOS" =~ ^[0-9]+$ ]] && (( CICLOS >= 1 && CICLOS <= 1000 ))
           node testes/ataques-v77.mjs --ciclos="$CICLOS" --versao="$GITHUB_SHA" --saida=resultado-ataques.json

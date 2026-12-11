@@ -1,3 +1,8 @@
+# V77 — Auditoria adversarial e aulas
+
+- Mesa determinística de 850 perfis, relatórios por ateliê e casos reproduzíveis.
+- Histórico, autoria e fundamentos para 17 aulas; validações de prática, XP e backup.
+
 # V76 — Dobragem sequencial de arame
 
 - Curvas sequenciais em planos 3D, seleção por comprimento material, prefixo fixo e auditoria de autocontato.
