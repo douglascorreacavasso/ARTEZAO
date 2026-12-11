@@ -1,3 +1,8 @@
+# V76 — Dobragem sequencial de arame
+
+- Curvas sequenciais em planos 3D, seleção por comprimento material, prefixo fixo e auditoria de autocontato.
+- Histórico, desfazer e exportação da sequência.
+
 # V75 — Conformação de arame
 
 - Bancada experimental de dobra circular, ponta livre tangente e liberação angular.

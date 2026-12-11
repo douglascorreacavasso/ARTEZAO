@@ -100,3 +100,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V75
 
 [Bancada de conformação de arame](docs/ATUALIZACAO_V75.md).
+
+## Atualização V76
+
+[Dobragem sequencial de arame em 3D](docs/ATUALIZACAO_V76.md).
