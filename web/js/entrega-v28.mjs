@@ -22,8 +22,8 @@ export const empacotarBackup=(projetos,grafo,jogo)=>({formato:'artezao-backup',v
 // Compensa escritas anteriores caso alguma falhe; comunica se compensação também falhar.
 export async function restaurarBackup(b,{api,storage}){
  const anterior={projetos:await api('projetos'),grafo:await api('grafo'),jogo:storage.getItem('az-jogo')};
- const feitas=[];try{await api('projetos',b.projetos);feitas.push('projetos');await api('grafo',b.grafo);feitas.push('grafo');storage.setItem('az-jogo',JSON.stringify(b.jogo));}
- catch(e){const falhas=[];for(const k of feitas.reverse())try{await api(k,anterior[k])}catch{falhas.push(k)};throw Error('Restauração interrompida: '+e.message+(falhas.length?' | Reversão falhou em '+falhas.join(', ')+'. Preserve o backup anterior.':' | Escritas anteriores revertidas.'));}
+ const feitas=[];try{feitas.push('projetos');await api('projetos',b.projetos);feitas.push('grafo');await api('grafo',b.grafo);feitas.push('jogo');storage.setItem('az-jogo',JSON.stringify(b.jogo));}
+ catch(e){const falhas=[];for(const k of feitas.reverse())try{if(k==='jogo'){if(storage.getItem('az-jogo')!==anterior.jogo){if(anterior.jogo===null)storage.removeItem('az-jogo');else storage.setItem('az-jogo',anterior.jogo);}}else await api(k,anterior[k])}catch{falhas.push(k)};throw Error('Restauração interrompida: '+e.message+(falhas.length?' | Reversão falhou em '+falhas.join(', ')+'. Preserve o backup anterior.':' | Escritas anteriores revertidas.'));}
 }
 export function iniciarOffline(status){
  if(!('serviceWorker' in navigator)||!window.isSecureContext){status('Modo offline indisponível neste endereço. Use HTTPS ou localhost.');return;}

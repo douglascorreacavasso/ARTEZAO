@@ -40,6 +40,7 @@ jobs:
           node testes/geometria-v76.mjs
           node testes/aulas-v77.mjs
           node testes/ataques-v77.mjs --ciclos=1 --saida=/tmp/ataques-v77.json --exigir-zero=1
+          node testes/ataques-v80.mjs --ciclos=2 --saida=/tmp/ataques-v80.json
           node testes/trajetoria-v65.mjs
       - uses: actions/setup-go@v5
         with:

@@ -29,3 +29,5 @@ jobs:
       - run: node testes/ataques-v78.mjs --ciclos=2 --saida=/tmp/ataques-v78.json --exigir-zero=1
 
       - run: node testes/ataques-v79.mjs --ciclos=1 --saida=/tmp/ataques-v79.json --exigir-zero=1
+
+      - run: node testes/ataques-v80.mjs --ciclos=2 --saida=/tmp/ataques-v80.json

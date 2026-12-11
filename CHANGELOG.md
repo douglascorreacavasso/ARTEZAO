@@ -1,3 +1,8 @@
+# V80 — Sessões e persistência
+
+- Fila de gravação compartilhada, restauração exclusiva e token de navegação.
+- Testes de falha parcial, snapshots e concorrência simulada.
+
 # V79 — Validação de formas e ataques especializados
 
 - Auditoria de primitivas, receitas personalizadas, backup e prévia/restauração.

@@ -116,3 +116,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V79
 
 [Ataques especializados à geometria](docs/ATUALIZACAO_V79.md).
+
+## Atualização V80
+
+[Sessões e persistência](docs/ATUALIZACAO_V80.md).

@@ -1,0 +1,22 @@
+name: Mesa de sessões V80
+on:
+  push:
+    branches: ['validacao-v80*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ataques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node testes/ataques-v80.mjs --ciclos=10 --versao="$GITHUB_SHA" --saida=resultado-v80.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mesa-v80
+          path: resultado-v80.json
