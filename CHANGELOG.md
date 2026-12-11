@@ -1,3 +1,10 @@
+# V81 — Rascunhos locais de criação livre (validação)
+
+- Captura a cada três segundos, ao sair da oficina e ao ocultar a página; rascunhos separados por aba e sessão.
+- Recuperação como cópia, exportação e descarte explícito. Falhas de quota não apagam o último rascunho válido.
+- Escopo inicial: oficinas clássicas em criação livre, excluindo Tie-dye V35, aulas, desafios e editor direto não aplicado. Não resolve concorrência na galeria, XP ou servidor.
+- Testes adversariais de rascunhos e roteiro Chromium para três viewports; consultar Actions para resultados reais.
+
 # V80 — Sessões e persistência
 
 - Fila de gravação compartilhada, restauração exclusiva e token de navegação.

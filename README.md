@@ -120,3 +120,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V80
 
 [Sessões e persistência](docs/ATUALIZACAO_V80.md).
+
+## V81 — Recuperar rascunhos
+
+Nos Ateliês, o painel Recuperar rascunhos lista cópias locais da criação livre clássica. Recuperar abre uma nova sessão e não substitui o projeto salvo. Salve normalmente na galeria; descarte rascunhos desnecessários manualmente. Não inclui Tie-dye V35, desafios, aulas ou edição direta ainda não aplicada. O armazenamento é por navegador/origem; não é sincronização entre dispositivos. Falhas de armazenamento são avisadas. A concorrência da galeria permanece pendente.
