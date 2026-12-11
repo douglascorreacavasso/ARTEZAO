@@ -11,7 +11,7 @@ export function editarV31(r,d,x,y){let s=r.escala,N=d.ajustesV31.length,i=-1;
  else if(r.tipo==='Crochê'){if(Math.abs(x)>r.n*.55*s)return false;i=Math.round((N*.45-y/s)/.9)-1;}
  else {if(Math.abs(x)>2.5*s)return false;i=Math.floor(N/2-y/(1.25*s));}
  if(i<0||i>=N)return false;if(d.carreirasCroche&&d.pontoCroche){let col=Math.round(x/(.72*s)+(r.n-1)/2);if(col<0||col>=r.n)return false;let j=(i+1)%2?r.n-1-col:col,row=d.carreirasCroche[i];if(row[j]===d.pontoCroche)return false;d.carreirasCroche[i]=row.slice(0,j)+d.pontoCroche+row.slice(j+1);return true;}if(d.ajustesV31[i]===d.valorV31)return false;d.ajustesV31[i]=d.valorV31;return true;}
-export function aplicarV31(r,a){if(!tiposV31.includes(r.tipo)||!Array.isArray(a)||a.length!==quantV31(r)||a.some(v=>!Number.isFinite(v)||v<.8||v>1.2))throw Error('Ajustes V31 inválidos');r.custom={...r.custom,ajustesV31:a.slice()};const N=a.length,s=r.escala,t=r.tipo;
+export function aplicarV31(r,a){if(r.custom?.joiaV73)throw Error('Use os parâmetros da joia V73 em vez do editor de elos/voltas antigo');if(!tiposV31.includes(r.tipo)||!Array.isArray(a)||a.length!==quantV31(r)||a.some(v=>!Number.isFinite(v)||v<.8||v>1.2))throw Error('Ajustes V31 inválidos');r.custom={...r.custom,ajustesV31:a.slice()};const N=a.length,s=r.escala,t=r.tipo;
  const interp=u=>{u=clamp(u,0,N-1);let i=Math.floor(u);return a[i]+(a[Math.min(N-1,i+1)]-a[i])*(u-i);};
  const revisao=r.revisaoGeometria===68&&(t==='Wire wrapping'||t==='Filtro dos sonhos');
  const map=p=>{let [x,y,z]=p;

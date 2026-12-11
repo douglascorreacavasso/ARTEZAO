@@ -1,3 +1,8 @@
+# V73 — Joalheria paramétrica
+
+- Seis modelos de arame, espessura independente, consumo, medidas e etapas.
+- Auditoria geométrica e restauração; modelos antigos preservados.
+
 # V72 — Obstáculos rígidos estáticos
 
 - Auditoria opcional de esferas, cilindros, caixas e toros durante a indução de fios.

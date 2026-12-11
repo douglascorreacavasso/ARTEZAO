@@ -42,6 +42,7 @@ jobs:
           node testes/geometria-v70.mjs
           node testes/geometria-v71.mjs
           node testes/geometria-v72.mjs
+          node testes/geometria-v73.mjs
           node testes/trajetoria-v65.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
