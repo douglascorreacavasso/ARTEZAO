@@ -1,3 +1,7 @@
+# V79 — Validação de formas e ataques especializados
+
+- Auditoria de primitivas, receitas personalizadas, backup e prévia/restauração.
+
 # V78 — Campanha adversarial com retomada
 
 - Checkpoints e cooperação por casos reproduzíveis.

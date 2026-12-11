@@ -1,0 +1,4 @@
+# V79 — Ataques especializados à geometria
+Mesa de 850 avaliações por ciclo, 50 por ateliê. Dez mutações de formas inválidas, dez configurações personalizadas, dez reconstruções, dez backups e dez operações de prévia/restauração por técnica. Varia dimensões e compartilha casos entre ateliês. Receitas personalizadas incluem tecido, carreiras, trama, bordado, costura, joalheria, contas, grades e perfis. Não equivale a 850 IAs.
+Validador agora examina primitivas sólidas iniciais e produzidas ao executar etapas, inclusive formas de objetos: coordenadas finitas, dimensões, raio, rotação, escala, segmento degenerado e tipo suportado. Verificação estrutural, não prova de ausência de colisões, área de polígonos, auto-interseção, física ou qualidade visual. Motores anteriores preservados.
+Resultados da mesa e da regressão nos Actions. Campanha de milhão de ciclos incompleta.

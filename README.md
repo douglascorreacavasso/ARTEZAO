@@ -112,3 +112,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V78
 
 [Campanha adversarial com retomada](docs/ATUALIZACAO_V78.md).
+
+## Atualização V79
+
+[Ataques especializados à geometria](docs/ATUALIZACAO_V79.md).
