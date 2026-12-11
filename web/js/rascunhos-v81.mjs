@@ -4,7 +4,7 @@ export function criarRascunhosV81(storage, escritor, agora=()=>new Date().toISOS
  const prefixo='az-rascunho-v81:';
  const chave=s=>prefixo+encodeURIComponent(escritor)+':'+encodeURIComponent(s);
  const valido=p=>p&&typeof p.tipo==='string'&&p.config&&typeof p.config.sessao==='string'&&p.config.sessao.length>0&&p.config.sessao.length<=150&&Number.isSafeInteger(p.passo)&&p.passo>=0&&p.config.modo===false&&p.config.aula===false&&!p.config.v35&&!p.config.somenteVer;
- const ler=(k,raw)=>{if(typeof raw!=='string'||raw.length>2_000_000)throw Error('Rascunho ausente ou acima do limite');const d=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error('Chave proibida');return v;});if(!d||d.versao!==1||typeof d.escritor!=='string'||typeof d.atualizado!=='string'||!Number.isFinite(Date.parse(d.atualizado))||!valido(d.projeto)||k!==prefixo+encodeURIComponent(d.escritor)+':'+encodeURIComponent(d.projeto.config.sessao))throw Error('Rascunho inválido');return {chave:k,...d};};
+ const ler=(k,raw)=>{if(typeof raw!=='string'||raw.length>2_000_000)throw Error('Rascunho ausente ou acima do limite');const d=JSON.parse(raw,(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error('Chave proibida');return v;});if(!d||d.versao!==1||typeof d.escritor!=='string'||typeof d.atualizado!=='string'||!Number.isFinite(Date.parse(d.atualizado))||!valido(d.projeto)||k!==prefixo+encodeURIComponent(d.escritor)+':'+encodeURIComponent(d.projeto.config.sessao))throw Error('Rascunho inválido');return {versao:d.versao,escritor:d.escritor,atualizado:d.atualizado,projeto:d.projeto,chave:k};};
  function salvar(p){
   if(!valido(p))throw Error('Projeto de rascunho inválido');
   const k=chave(p.config.sessao), anterior=storage.getItem(k), dados=JSON.stringify(p);
@@ -19,6 +19,6 @@ export function criarRascunhosV81(storage, escritor, agora=()=>new Date().toISOS
   itens.sort((a,b)=>b.atualizado.localeCompare(a.atualizado));return {itens,invalidos};
  }
  function obter(k){if(typeof k!=='string'||!k.startsWith(prefixo))throw Error('Chave inválida');return ler(k,storage.getItem(k));}
- function remover(k){obter(k);storage.removeItem(k);}
+ function remover(k,esperado){const atual=obter(k);if(esperado!==undefined&&JSON.stringify(atual)!==JSON.stringify(esperado))throw Error('Rascunho alterado em outra aba. Atualize a lista antes de descartar.');storage.removeItem(k);}
  return {salvar,listar,obter,remover};
 }

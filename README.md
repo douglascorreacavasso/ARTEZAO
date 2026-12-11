@@ -128,3 +128,7 @@ Nos Ateliês, o painel Recuperar rascunhos lista cópias locais da criação liv
 ## V82 — Concorrência local
 
 Em caso de conflito de projeto/grafo entre abas, exporte o backup da sessão em edição e recarregue antes de tentar gravar. A proteção não mescla alterações, não sincroniza dispositivos e não cobre o servidor nem XP. Rascunhos continuam independentes e paginados. Bancada: `node testes/ataques-v82.mjs --ciclos=50000`.
+
+## V83 — Progresso e restauração
+
+XP de uma aba desatualizada não é gravado sobre XP diferente já persistido. Exporte o trabalho e recarregue ao receber conflito. É verificação otimista, não uma transação distribuída; não garante proteção para gravações exatamente simultâneas. O descarte de rascunho recusa uma revisão diferente da exibida. Consulte `docs/AUDITORIA-V83.md`.

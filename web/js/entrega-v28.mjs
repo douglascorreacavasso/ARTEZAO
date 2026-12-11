@@ -20,10 +20,10 @@ export function lerBackup(texto){
 export const empacotarBackup=(projetos,grafo,jogo)=>({formato:'artezao-backup',versao:1,exportado:new Date().toISOString(),projetos,grafo,jogo});
 // A restauração entre três armazenamentos não é uma transação distribuída.
 // Compensa escritas anteriores caso alguma falhe; comunica se compensação também falhar.
-export async function restaurarBackup(b,{api,storage}){
+export async function restaurarBackup(b,{api,storage,esperadoJogo}){
  const anterior={projetos:await api('projetos'),grafo:await api('grafo'),jogo:storage.getItem('az-jogo')};
- const feitas=[];try{feitas.push('projetos');await api('projetos',b.projetos);feitas.push('grafo');await api('grafo',b.grafo);feitas.push('jogo');storage.setItem('az-jogo',JSON.stringify(b.jogo));}
- catch(e){const falhas=[];for(const k of feitas.reverse())try{if(k==='jogo'){if(storage.getItem('az-jogo')!==anterior.jogo){if(anterior.jogo===null)storage.removeItem('az-jogo');else storage.setItem('az-jogo',anterior.jogo);}}else await api(k,anterior[k])}catch{falhas.push(k)};throw Error('Restauração interrompida: '+e.message+(falhas.length?' | Reversão falhou em '+falhas.join(', ')+'. Preserve o backup anterior.':' | Escritas anteriores revertidas.'));}
+ if(esperadoJogo!==undefined&&anterior.jogo!==esperadoJogo)throw Error('Conflito de XP antes da restauração.');const destino=JSON.stringify(b.jogo);const feitas=[];try{feitas.push('projetos');await api('projetos',b.projetos);feitas.push('grafo');await api('grafo',b.grafo);if(storage.getItem('az-jogo')!==anterior.jogo)throw Error('Conflito de XP durante a restauração.');feitas.push('jogo');storage.setItem('az-jogo',destino);}
+ catch(e){const falhas=[];for(const k of feitas.reverse())try{if(k==='jogo'){const raw=storage.getItem('az-jogo');if(raw!==anterior.jogo){if(raw!==destino)throw Error('XP alterado externamente; reversão recusada.');if(anterior.jogo===null)storage.removeItem('az-jogo');else storage.setItem('az-jogo',anterior.jogo);}}else await api(k,anterior[k])}catch{falhas.push(k)};throw Error('Restauração interrompida: '+e.message+(falhas.length?' | Reversão falhou em '+falhas.join(', ')+'. Preserve o backup anterior.':' | Escritas anteriores revertidas.'));}
 }
 export function iniciarOffline(status){
  if(!('serviceWorker' in navigator)||!window.isSecureContext){status('Modo offline indisponível neste endereço. Use HTTPS ou localhost.');return;}

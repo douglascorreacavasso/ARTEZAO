@@ -26,4 +26,5 @@ try{
   await context.close();
   console.log('Recuperação real Chromium '+width+'x'+height+' aprovada');
  }
+ const context=await browser.newContext({serviceWorkers:'block'});try{const p=await context.newPage(),q=await context.newPage();await Promise.all([p.goto('http://127.0.0.1:8765/'),q.goto('http://127.0.0.1:8765/')]);for(const page of [p,q])await page.evaluate(async()=>{const {criarProgressoV83}=await import('/js/progresso-v83.mjs');window.testeXP=criarProgressoV83(localStorage,()=>({xp:0,feitos:{},premios:{}}));window.testeXP.iniciar();});await p.evaluate(()=>window.testeXP.salvar({xp:12,feitos:{},premios:{}}));assert.equal(await q.evaluate(()=>{try{window.testeXP.salvar({xp:3,feitos:{},premios:{}});return false;}catch(e){return /Conflito/.test(e.message);}}),true);assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('az-jogo')).xp),12);console.log('Conflito XP entre duas abas Chromium bloqueado');}finally{await context.close();}
 }finally{await browser.close();}

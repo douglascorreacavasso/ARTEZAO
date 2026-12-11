@@ -1,3 +1,11 @@
+# V83 — Integridade do progresso, restauração e campanha de 100 mil ciclos
+
+- Proteção otimista de XP e preservação de progresso inválido para exportação manual; alerta sobre alterações externas.
+- Restauração verifica conflito de XP antes da escrita e evita reversão sobre alteração externa identificável.
+- Descarte de rascunho compara revisão; chave interna não pode ser substituída pelo conteúdo.
+- Pausa de captura periódica em página oculta; teste Chromium de duas abas.
+- 12 famílias determinísticas em 100 mil ciclos programados. Consulte Actions; sem alegação de correção autônoma.
+
 # V82 — Concorrência, rascunhos e bancada de 50 mil ciclos
 
 - Proteção otimista de gravações locais por origem com Web Locks quando disponíveis; rejeita snapshots obsoletos de projetos e grafo. Não abrange XP ou servidor, nem garante exclusão mútua sem Web Locks.
