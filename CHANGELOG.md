@@ -1,3 +1,10 @@
+# V84 — Robustez geométrica e segunda campanha de 100 mil ciclos
+
+- Limites numéricos nas primitivas e guias; validação sem cache de identidade que ignorava mutações.
+- Medição compartilhada de trajetória densa e finita; verificação de resolução e histórico de arame V76.
+- Campanha de oito famílias por ciclo, receita real a cada cem ciclos, regressão separada de todos os motores.
+- Não altera fórmulas de pose aprovadas nem certifica fabricação física.
+
 # V83 — Integridade do progresso, restauração e campanha de 100 mil ciclos
 
 - Proteção otimista de XP e preservação de progresso inválido para exportação manual; alerta sobre alterações externas.

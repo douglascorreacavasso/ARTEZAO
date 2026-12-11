@@ -132,3 +132,7 @@ Em caso de conflito de projeto/grafo entre abas, exporte o backup da sessão em 
 ## V83 — Progresso e restauração
 
 XP de uma aba desatualizada não é gravado sobre XP diferente já persistido. Exporte o trabalho e recarregue ao receber conflito. É verificação otimista, não uma transação distribuída; não garante proteção para gravações exatamente simultâneas. O descarte de rascunho recusa uma revisão diferente da exibida. Consulte `docs/AUDITORIA-V83.md`.
+
+## V84 — Auditoria geométrica
+
+Validação de coordenadas, medidas e históricos de arame; campanha de propriedades determinística com 100 mil ciclos. Limite operacional de 1 milhão para coordenadas/dimensões e 100 mil pontos por primitiva, não certificação física. Consulte `docs/AUDITORIA-V84.md` e logs Actions.

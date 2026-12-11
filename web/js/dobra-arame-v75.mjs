@@ -1,3 +1,4 @@
+import {medirTrajetoV84} from './medidas-v84.mjs';
 // V75: cinemática de dobra plana por comprimento de arco, em cm.
 // Retorno elástico é um parâmetro ilustrativo, não uma propriedade medida.
 const norm=p=>Math.hypot(...p);
@@ -23,6 +24,5 @@ export function dobraV75(entrada={}){
  return {config:c,raio_fio_cm:r,raio_eixo_cm:R,comprimento_dobra_cm:L,comprimento_total_cm:total,angulo_carregado_graus:c.angulo_graus,angulo_liberado_graus:c.angulo_graus*(1-ret),obstaculo,pose};
 }
 export function medirDobraV75(p,rest){
- const lengths=p.slice(1).map((q,i)=>norm(q.map((x,k)=>x-p[i][k]))),L=lengths.reduce((a,b)=>a+b,0),ds=rest/(p.length-1);
- return {comprimento_poligonal_cm:L,erro_max_segmento:Math.max(...lengths.map(v=>Math.abs(v-ds)/ds))};
+ return medirTrajetoV84(p,rest);
 }

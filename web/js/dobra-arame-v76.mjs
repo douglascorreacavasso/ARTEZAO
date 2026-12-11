@@ -1,3 +1,4 @@
+import {medirTrajetoV84} from './medidas-v84.mjs';
 // V76: dobras sequenciais em planos 3D; comprimento material em cm.
 // Modelo cinemático: sem força, atrito, plasticidade ou geometria articulada de ferramenta.
 import {prepararFios,certificarConjunto} from './fisica-v32.mjs';
@@ -18,6 +19,7 @@ export function normalizarDobraV76(a,wire){
  return {inicio_cm,mandril_mm,angulo_graus,plano_graus,retorno_pct,fim_cm,comprimento_dobra_cm:L};
 }
 export function poseArameV76(wire,ativa=null,progresso=1,liberacao=1){
+ const base=criarArameV76(wire);if(!Array.isArray(wire.dobras)||wire.dobras.length>128)throw Error('Histórico do arame inválido');for(const d of wire.dobras){const canon=normalizarDobraV76(d,base);if(!Number.isFinite(d.fim_cm)||!Number.isFinite(d.comprimento_dobra_cm)||Math.abs(d.fim_cm-canon.fim_cm)>EPS||Math.abs(d.comprimento_dobra_cm-canon.comprimento_dobra_cm)>EPS)throw Error('Histórico de dobra inconsistente');base.dobras.push(canon);}wire=base;
  if(!Number.isFinite(progresso)||!Number.isFinite(liberacao)||progresso<0||progresso>1||liberacao<0||liberacao>1)throw Error('Progresso inválido');
  const ops=wire.dobras.map(d=>({...d,b:1,q:1}));if(ativa)ops.push({...normalizarDobraV76(ativa,wire),b:progresso,q:liberacao});
  function at(u){
@@ -38,8 +40,8 @@ export function poseArameV76(wire,ativa=null,progresso=1,liberacao=1){
  return Array.from({length:wire.nos+1},(_,i)=>at(wire.comprimento_cm*i/wire.nos));
 }
 export function medirArameV76(wire,p){
- const ds=wire.comprimento_cm/wire.nos,ls=p.slice(1).map((v,i)=>dist(v,p[i]));
- return {comprimento_poligonal_cm:ls.reduce((a,b)=>a+b,0),erro_max_segmento:Math.max(...ls.map(x=>Math.abs(x-ds)/ds))};
+ if(!Number.isInteger(wire?.nos)||wire.nos<128||wire.nos>512||p?.length!==wire.nos+1)throw Error('Discretização do arame incompatível');
+ return medirTrajetoV84(p,wire.comprimento_cm);
 }
 export function auditarDobraV76(wire,entrada,{quadros=20,limite=300000}={}){
  if(!Number.isInteger(quadros)||quadros<4||quadros>40)throw Error('Quadros inválidos');
