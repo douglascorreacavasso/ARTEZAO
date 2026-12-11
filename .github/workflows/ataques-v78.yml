@@ -1,0 +1,35 @@
+name: Mesa adversarial V78
+on:
+  push:
+    branches: ['validacao-v78*']
+  workflow_dispatch:
+    inputs:
+      ciclos:
+        description: 'Ciclos (1–1000)'
+        default: '100'
+        required: true
+permissions:
+  contents: read
+jobs:
+  ataques:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Executar mesa em dois lotes com retomada
+        env:
+          CICLOS: ${{ inputs.ciclos || '2' }}
+        run: |
+          [[ "$CICLOS" =~ ^[0-9]+$ ]] && (( CICLOS >= 1 && CICLOS <= 1000 ))
+          node testes/ataques-v78.mjs --ciclos=1 --versao="$GITHUB_SHA" --saida=resultado-v78.json
+          if (( CICLOS > 1 )); then
+            node testes/ataques-v78.mjs --ciclos="$((CICLOS-1))" --versao="$GITHUB_SHA" --saida=resultado-v78.json --retomar=1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mesa-v78
+          path: resultado-v78.json
