@@ -1,3 +1,8 @@
+# V71 — Compactação progressiva localizada
+
+- Modos compactar/manter e compactar/soltar, plano central comum e seleção de eixo.
+- Indicadores geométricos por quadro e regressões de sobrecarga.
+
 # V70 — Indução localizada e restauração de etapas
 
 - Preparação idempotente de etapas no motor comum.

@@ -80,3 +80,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V70
 
 [Indução localizada e estado de fabricação](docs/ATUALIZACAO_V70.md).
+
+## Atualização V71
+
+[Compactação progressiva localizada](docs/ATUALIZACAO_V71.md).
