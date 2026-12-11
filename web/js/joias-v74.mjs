@@ -39,7 +39,7 @@ export function joiaV74(r,entrada){
   const R=Math.max(1.35*s,18*rad),lobes=modelo==='flor'?5:8,da=Math.asin(Math.min(.3,2.5*rad/(.8*R)));
   const pts=sample(384,t=>{const a=da+(TAU-2*da)*t,Rt=R*(.92+.12*Math.cos(lobes*a));return [Rt*Math.cos(a),Rt*Math.sin(a),0];});
   add(modelo==='flor'?'Contorno floral':'Roseta',pts);
-  Object.assign(meta,{petalas:lobes,raio_nominal_cm:R,abertura_cm:dist(pts[0],pts.at(-1])-2*rad});
+  Object.assign(meta,{petalas:lobes,raio_nominal_cm:R,abertura_cm:dist(pts[0],pts.at(-1))-2*rad});
   pendentes.push('argola de suspensão','acabamento da abertura');
  }else{
   const R=.75*s,axis=R+rad+.045*s,phi=.73;
