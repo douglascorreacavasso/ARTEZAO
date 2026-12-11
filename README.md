@@ -124,3 +124,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## V81 — Recuperar rascunhos
 
 Nos Ateliês, o painel Recuperar rascunhos lista cópias locais da criação livre clássica. Recuperar abre uma nova sessão e não substitui o projeto salvo. Salve normalmente na galeria; descarte rascunhos desnecessários manualmente. Não inclui Tie-dye V35, desafios, aulas ou edição direta ainda não aplicada. O armazenamento é por navegador/origem; não é sincronização entre dispositivos. Falhas de armazenamento são avisadas. A concorrência da galeria permanece pendente.
+
+## V82 — Concorrência local
+
+Em caso de conflito de projeto/grafo entre abas, exporte o backup da sessão em edição e recarregue antes de tentar gravar. A proteção não mescla alterações, não sincroniza dispositivos e não cobre o servidor nem XP. Rascunhos continuam independentes e paginados. Bancada: `node testes/ataques-v82.mjs --ciclos=50000`.

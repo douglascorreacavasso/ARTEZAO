@@ -1,3 +1,10 @@
+# V82 — Concorrência, rascunhos e bancada de 50 mil ciclos
+
+- Proteção otimista de gravações locais por origem com Web Locks quando disponíveis; rejeita snapshots obsoletos de projetos e grafo. Não abrange XP ou servidor, nem garante exclusão mútua sem Web Locks.
+- Validação de rascunhos, limites e paginação; fallback de renderização sem método WebGL.
+- Testes Chromium exercitam abertura e fechamento das gavetas móveis.
+- Campanha especializada de 10 famílias, 50 mil ciclos, parada na primeira rodada com falhas, relatório a cada mil. Perfis determinísticos, não agentes IA autônomos. Resultados somente nos logs.
+
 # V81 — Rascunhos locais de criação livre (validação)
 
 - Captura a cada três segundos, ao sair da oficina e ao ocultar a página; rascunhos separados por aba e sessão.
