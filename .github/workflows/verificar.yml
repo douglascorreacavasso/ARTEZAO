@@ -20,3 +20,4 @@ jobs:
       - run: node testes/geometria-v71.mjs
       - run: node testes/geometria-v72.mjs
       - run: node testes/geometria-v73.mjs
+      - run: node testes/geometria-v74.mjs

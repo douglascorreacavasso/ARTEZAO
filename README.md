@@ -92,3 +92,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V73
 
 [Joalheria paramétrica de arame](docs/ATUALIZACAO_V73.md).
+
+## Atualização V74
+
+[Joalheria de arame: geometrias de montagem](docs/ATUALIZACAO_V74.md).

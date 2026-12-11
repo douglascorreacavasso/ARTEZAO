@@ -1,3 +1,8 @@
+# V74 — Joalheria de arame: estruturas de montagem
+
+- Seis modelos adicionais, armação de quatro garras e bracelete de dois fios.
+- Consumo, etapas e auditoria de folgas; montagem física explicitamente pendente.
+
 # V73 — Joalheria paramétrica
 
 - Seis modelos de arame, espessura independente, consumo, medidas e etapas.

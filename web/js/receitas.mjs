@@ -1,3 +1,4 @@
+import {joiaV74} from './joias-v74.mjs';
 import {joiaV73} from './joias-v73.mjs';
 import {aplicarV31} from './direto-v31.mjs';
 import {aplicarMimetismo,referenciasAtelie} from './mimetismo-v40.mjs';
@@ -17,6 +18,7 @@ const len=p=>p.slice(1).reduce((s,b,i)=>s+Math.hypot(...b.map((v,j)=>v-p[i][j]))
 function receitaBase(tipo,n=8,cores=['#df35aa','#25b8e9','#ffcd32','#ff8731'],escala=1,perfilCustom=null,motorVersao=12,opcoes=null,custom=null){
  ({tipo,n,cores,escala}=config(tipo,n,escala,cores));
  const r={tipo,n,cores,escala,fios:[],formas:[],objetos:[],passos:[],camera:{pos:[0,0,36*escala],alvo:[0,0,0]},escalaAlca:.45,unidade:'cm',nivel:'aproximação geométrica'};
+ if(custom?.joiaV74&&['Arame','Wire wrapping'].includes(tipo))return joiaV74(r,custom.joiaV74);
  if(custom?.joiaV73&&['Arame','Wire wrapping'].includes(tipo))return joiaV73(r,custom.joiaV73);
  if(custom&&['String art','Bordado'].includes(tipo))return rotaArtesanal(r,custom,motorVersao===12||motorVersao>=69);
  // O padrão de String art é uma sequência de cordas entre pinos reais.
