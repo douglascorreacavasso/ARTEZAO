@@ -84,3 +84,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V71
 
 [Compactação progressiva localizada](docs/ATUALIZACAO_V71.md).
+
+## Atualização V72
+
+[Obstáculos rígidos estáticos](docs/ATUALIZACAO_V72.md).

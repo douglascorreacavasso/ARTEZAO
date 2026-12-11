@@ -1,3 +1,8 @@
+# V72 — Obstáculos rígidos estáticos
+
+- Auditoria opcional de esferas, cilindros, caixas e toros durante a indução de fios.
+- Subdivisão conservadora, limites de orçamento e relatório de formas ignoradas.
+
 # V71 — Compactação progressiva localizada
 
 - Modos compactar/manter e compactar/soltar, plano central comum e seleção de eixo.
