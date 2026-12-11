@@ -108,3 +108,7 @@ Veja [docs/ATUALIZACAO_V66.md](docs/ATUALIZACAO_V66.md) para as correções de p
 ## Atualização V77
 
 [Mesa de auditoria e Academia](docs/ATUALIZACAO_V77.md).
+
+## Atualização V78
+
+[Campanha adversarial com retomada](docs/ATUALIZACAO_V78.md).

@@ -1,3 +1,8 @@
+# V78 — Campanha adversarial com retomada
+
+- Checkpoints e cooperação por casos reproduzíveis.
+- Validação de mapas de jogo, histórico canônico, sessão e ID de projeto.
+
 # V77 — Auditoria adversarial e aulas
 
 - Mesa determinística de 850 perfis, relatórios por ateliê e casos reproduzíveis.

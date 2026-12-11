@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - name: Executar mesa em dois lotes com retomada
         env:
-          CICLOS: ${{ inputs.ciclos || '2' }}
+          CICLOS: ${{ inputs.ciclos || '40' }}
         run: |
           [[ "$CICLOS" =~ ^[0-9]+$ ]] && (( CICLOS >= 1 && CICLOS <= 1000 ))
           node testes/ataques-v78.mjs --ciclos=1 --versao="$GITHUB_SHA" --saida=resultado-v78.json

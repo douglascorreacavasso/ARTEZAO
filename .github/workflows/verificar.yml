@@ -25,3 +25,5 @@ jobs:
       - run: node testes/geometria-v76.mjs
       - run: node testes/aulas-v77.mjs
       - run: node testes/ataques-v77.mjs --ciclos=1 --saida=/tmp/ataques-v77.json --exigir-zero=1
+
+      - run: node testes/ataques-v78.mjs --ciclos=2 --saida=/tmp/ataques-v78.json --exigir-zero=1
