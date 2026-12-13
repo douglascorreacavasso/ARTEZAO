@@ -268,3 +268,12 @@ textarea.livro{width:100%;min-height:180px}
 @media(hover:hover) and (pointer:fine){.tie-roupas button:hover{border-color:#f3c69c;transform:translateY(-2px)}}
 @media(max-width:600px){.tie-v35{padding:8px}.tie-roupas{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tie-v35>header{padding:10px}.tie-controles button{min-height:44px}}
 @media(prefers-reduced-motion:reduce),(pointer:coarse){#splash-v35>img,.tie-roupas button{animation:none;transition:none}}
+
+/* V86 — abertura sem vídeo, sem dependências e com transição leve. */
+#splash-v35:not([hidden]){background:radial-gradient(ellipse at 50% 35%,#48343d,#27232d 68%)}
+#splash-v35 h1{font-size:clamp(2rem,7vw,3.3rem);letter-spacing:.04em;margin:0;color:#ffe8d4}
+#splash-v35.az-ready{opacity:0;transition:opacity .22s ease;pointer-events:none}
+.tie-roupas button{background:linear-gradient(155deg,#3c343c,#29272d);padding:12px;box-shadow:0 3px 9px #0003;color:#fff}
+.tie-roupas button img{border:1px solid #e2d2c7;aspect-ratio:4/3;object-fit:contain}
+.tie-cena{box-shadow:0 8px 20px #0003}.tie-controles{gap:8px}.tie-controles input[type=range]{width:min(100%,240px);accent-color:#e9b982;min-height:44px}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){#splash-v35.az-ready{transition:none}.tie-roupas button,.tie-cena{box-shadow:none}}

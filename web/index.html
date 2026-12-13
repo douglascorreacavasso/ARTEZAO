@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#25272c">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="artezao.css">
+<link id="az-css" rel="stylesheet" href="artezao.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 <link rel="modulepreload" href="js/app.js">
 <style>#splash-v35:not([hidden]){position:fixed;inset:0;z-index:20000;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#27232d;color:#fff}#splash-v35[hidden]{display:none}#az-boot-progress{width:min(72vw,260px);height:8px;accent-color:#e1b48b}</style>
@@ -103,10 +103,11 @@
 
 <script>
 (()=>{const splash=document.getElementById('splash-v35'),msg=document.getElementById('az-boot-msg'),retry=document.getElementById('splash-pular'),bar=document.getElementById('az-boot-progress');
+const assets=new Set();const mark=id=>{assets.add(id);bar.value=assets.size/4;msg.textContent=assets.size===4?'Ateliês prontos':`Preparando recursos essenciais (${assets.size}/4)…`};bar.value=0;if(document.getElementById('az-css').sheet)mark('az-css');
 let done=false;retry.onclick=()=>location.reload();const slow=setTimeout(()=>{if(!done){msg.textContent='Ainda carregando os arquivos essenciais. Em conexões lentas pode demorar.';retry.hidden=false}},12000);
 const fail=()=>{if(done)return;done=true;clearTimeout(slow);msg.textContent='Não foi possível abrir o Artezão. Confira a conexão e tente novamente.';bar.hidden=true;retry.hidden=false};
-window.addEventListener('error',e=>{if(e.target?.id==='az-app-entry'||e.target?.id==='az-tour'||e.target?.id==='az-padrao')fail()},true);
-document.addEventListener('load',e=>{if(e.target?.id!=='az-app-entry'||done)return;done=true;clearTimeout(slow);bar.value=1;msg.textContent='Ateliês prontos';retry.hidden=true;splash.hidden=true},true);
+window.addEventListener('error',e=>{if(['az-css','az-app-entry','az-tour','az-padrao'].includes(e.target?.id))fail()},true);
+document.addEventListener('load',e=>{if(done||!['az-css','az-app-entry','az-tour','az-padrao'].includes(e.target?.id))return;mark(e.target.id);if(e.target.id!=='az-app-entry')return;done=true;clearTimeout(slow);bar.value=1;msg.textContent='Ateliês prontos';retry.hidden=true;splash.classList.add('az-ready');setTimeout(()=>{splash.hidden=true},matchMedia('(prefers-reduced-motion: reduce),(pointer:coarse)').matches?0:230)},true);
 })();
 </script>
 <script id="az-tour" src="tour.js"></script>
