@@ -65,8 +65,8 @@ export function enrolarEspiral(src,center,fold,sinal=1,cfg=CFG_ESPIRAL){
 export function apertarFaixas(src,p,ties){if(!ties.length)return p;let q=p.slice(),n=src.n;for(let i=0;i<n;i++){let x=q[3*i],z=q[3*i+2],k=0;for(let t of ties){let dx=t.b[0]-t.a[0],dz=t.b[1]-t.a[1],L=dx*dx+dz*dz;if(L<1e-8)continue;let u=((x-t.a[0])*dx+(z-t.a[1])*dz)/L,d2=(x-t.a[0]-u*dx)**2+(z-t.a[1]-u*dz)**2;k=Math.max(k,Math.exp(-d2/.0012))}let h=q[3*i+1]-q[3*(i+n)+1];q[3*i+1]-=Math.min(.25*k*h,Math.max(0,h-ESPESSURA))}return q}
 
 // Auditoria do enrolado: valores finitos, espessura preservada, nada abaixo da mesa.
-// (Sobreposição de camadas é esperada num rolo, por isso não é tratada como erro.)
-export function auditarEnrolado(src,p){let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(p[3*(i+n)+1]<.004||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:0,faces:src.idx.length/3}}
+// Auditoria local de espessura e mesa; não certifica colisões entre triângulos.
+export function auditarEnrolado(src,p){let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(Math.min(p[3*i+1],p[3*(i+n)+1])<.004-1e-7||!Number.isFinite(t)||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:null,faces:src.idx.length/3}}
 
 // Elástico que abraça o rolo inteiro passando pelo centro (como as faixas radiais do jogo).
 export function caminhoFaixa(src,p,a,b,level=0){
@@ -105,22 +105,33 @@ export function pingoCamada(ctx,u,v,color,r,alpha){let x=u*ctx.canvas.width,y=(1
 export const CAMADA=.05;
 export function enrolarRolo(src,fold,sinal=1){
  const f=clamp(fold,0,1),e=f*f*(3-2*f),n=src.n,p=src.p,out=new Array(p.length);
+ if(f===0)return p.slice();
  if(!src._ext){let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity;for(let i=0;i<n;i++){a=Math.min(a,p[3*i+2]);b=Math.max(b,p[3*i+2]);c=Math.min(c,p[3*i]);d=Math.max(d,p[3*i])}src._ext=[a,b,c,d]}
  if(!src._expo)src._expo=new Float32Array(n);
- const [z0,z1]=sinal>0?[src._ext[1],src._ext[0]]:[src._ext[0],src._ext[1]],dir=Math.sign(z1-z0)||1,L=Math.abs(z1-z0),D=e*L,r0=.035,a=CAMADA/(2*Math.PI);
- const th=s=>(-r0+Math.sqrt(r0*r0+2*a*Math.max(0,s)))/a,thD=th(D),Rc=r0+a*thD,zc=z0+dir*D;
+ const [z0,z1]=sinal>0?[src._ext[1],src._ext[0]]:[src._ext[0],src._ext[1]],dir=Math.sign(z1-z0)||1,D=e*Math.abs(z1-z0);
+ // Raio cresce por volta; folga inclui a espessura e a ondulação residual.
+ // Comprimento de arco exato (não aproximação por r*dtheta). A tangente
+ // externa é horizontal e encontra o tecido ainda aberto sem salto.
+ let thick=ESPESSURA;for(let i=0;i<n;i++)thick=Math.max(thick,Math.abs(p[3*i+1]-p[3*(i+n)+1]));
+ const pitch=Math.max(CAMADA,thick+.065),a=pitch/(2*Math.PI),r0=Math.max(.075,thick*2);
+ const F=r=>(r*Math.hypot(r,a)+a*a*Math.asinh(r/a))/(2*a),F0=F(r0);
+ const th=s=>{let t=(Math.sqrt(r0*r0+2*a*Math.max(0,s))-r0)/a;for(let k=0;k<5;k++){let r=r0+a*t;t=Math.max(0,t-(F(r)-F0-s)/Math.hypot(r,a))}return t};
+ const td=th(D),rd=r0+a*td,ad=-Math.atan2(rd,a),zd=rd*Math.cos(ad),yd=rd*Math.sin(ad);
+ let floor=Infinity;
  for(let i=0;i<n;i++){
-  const x=p[3*i],s=Math.abs(p[3*i+2]-z0),t0=p[3*i+1],b0=p[3*(i+n)+1],h=t0-b0;
-  // franzido para o meio: rugas ao longo da largura
-  const fr=1-.28*e,X=x*fr,ruga=.022*e*Math.sin(x*38+s*9);
-  src._expo[i]=.5+.5*Math.sin(x*38+s*9);
-  let Y,Z,ny,nz;
-  if(s>=D){Y=(t0+b0)/2+ruga*.3;Z=p[3*i+2];ny=1;nz=0}
-  else{const t=th(s),r=r0+a*t,al=-Math.PI/2-dir*(thD-t);Y=Rc+r*Math.sin(al)+ruga*.4;Z=zc+r*Math.cos(al)*dir;ny=-Math.sin(al);nz=-Math.cos(al)*dir;Y=Math.max(Y,.004+h)}
-  const hh=Math.max(h,ESPESSURA)*(1+.5*e)/2; // malha mais grossa ao enrolar
-  Z-=dir*D/2; // o rolo termina no centro da mesa
-  out[3*i]=out[3*(i+n)]=X;out[3*i+1]=Y+ny*hh;out[3*i+2]=Z+nz*hh;out[3*(i+n)+1]=Math.max(.004,Y-ny*hh);out[3*(i+n)+2]=Z-nz*hh;
+  const x=p[3*i],s=Math.abs(p[3*i+2]-z0),t0=p[3*i+1],b0=p[3*(i+n)+1],mid=(t0+b0)/2,hh=Math.max(Math.abs(t0-b0),ESPESSURA)/2;
+  let Y=mid,Z=p[3*i+2],ny=1,nz=0;
+  if(s<D){const t=th(s),r=r0+a*t,al=t-td+ad,cs=Math.cos(al),sn=Math.sin(al),speed=Math.hypot(r,a);
+   Y=mid+r*sn-yd;Z=z0+dir*(D+r*cs-zd);
+   ny=(a*cs-r*sn)/speed;nz=-dir*(a*sn+r*cs)/speed;
+  }
+  Z-=dir*D/2;
+  out[3*i]=out[3*(i+n)]=x;out[3*i+1]=Y+ny*hh;out[3*i+2]=Z+nz*hh;
+  out[3*(i+n)+1]=Y-ny*hh;out[3*(i+n)+2]=Z-nz*hh;
+  floor=Math.min(floor,out[3*i+1],out[3*(i+n)+1]);src._expo[i]=1;
  }
+ // Se necessário, desloca toda a peça, nunca apenas uma face.
+ if(floor<.004)for(let i=1;i<out.length;i+=3)out[i]+=.004-floor;
  return out;
 }
 

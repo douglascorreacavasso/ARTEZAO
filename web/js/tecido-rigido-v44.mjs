@@ -28,7 +28,7 @@ export function passo(T,dAng,{iter=12,empurra=.0012,atrito=.85,amort=.92}={}){
   A[3*i]=P[3*i];A[3*i+1]=P[3*i+1];A[3*i+2]=P[3*i+2];
   vy-=.00028; // gravidade (passo de 1/60 s)
   // a mão empurra a borda para o centro enquanto gira (só onde o pano está no chão)
-  if(P[3*i+1]<h*.6){const k=empurra*Math.abs(dAng)/.02*Math.min(1,r/.5);vx-=x/r*k;vz-=z/r*k}
+  if(r>1e-9&&P[3*i+1]<h*.6){const k=empurra*Math.abs(dAng)/.02*Math.min(1,r/.5);vx-=x/r*k;vz-=z/r*k}
   // o pano em volta do garfo é arrastado pelo giro (atrito do garfo + mão), cada vez menos longe do centro
   {const g=(T.arrasto??0)*Math.exp(-(r-T.raioGarfo)/((T.alcance??.35)*(1-(T.encurta??0)*Math.min(1,T.angulo/(2*Math.PI)))))*dAng;vx+=-z*g;vz+=x*g}
   P[3*i]+=vx;P[3*i+1]+=vy;P[3*i+2]+=vz;
@@ -57,15 +57,15 @@ function autocolisao(T){
   for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++){const l=g.get(K(cx+dx,cy+dy,cz+dz));if(!l)continue;
    for(const j of l){if(j<=i)continue;const ex=P[3*j]-P[3*i],ey=P[3*j+1]-P[3*i+1],ez=P[3*j+2]-P[3*i+2],q=ex*ex+ey*ey+ez*ez;if(q>=h2)continue;
     const rx=P0[3*j]-P0[3*i],rz=P0[3*j+2]-P0[3*i+2];if(rx*rx+rz*rz<viz)continue; // mesmo pedaço de pano
-    const m=Math.sqrt(q)||1e-6,f=(h-m)*.5;let ux=ex/m,uy=ey/m,uz=ez/m;if(q<1e-12){ux=0;uy=1;uz=0}
+    const m=Math.sqrt(q);let ux=m>1e-9?ex/m:0,uy=m>1e-9?ey/m:1,uz=m>1e-9?ez/m:0;
     // empilha: quem está mais alto sobe
-    const wi=T.fixo[i]?0:1,wj=T.fixo[j]?0:1;P[3*i]-=ux*f*wi;P[3*i+1]-=uy*f*wi;P[3*i+2]-=uz*f*wi;P[3*j]+=ux*f*wj;P[3*j+1]+=uy*f*wj;P[3*j+2]+=uz*f*wj}}}
+    const wi=T.fixo[i]?0:1,wj=T.fixo[j]?0:1,w=wi+wj;if(!w)continue;const f=(h-m)/w;P[3*i]-=ux*f*wi;P[3*i+1]-=uy*f*wi;P[3*i+2]-=uz*f*wi;P[3*j]+=ux*f*wj;P[3*j+1]+=uy*f*wj;P[3*j+2]+=uz*f*wj}}}
 }
 // Converte em malha sólida (frente + verso com a espessura) no formato src.p (2n vértices).
 export function malhaSolida(T,out){const {n,P,tri,h}=T;out=out||new Float32Array(6*n);const N=new Float32Array(3*n);
  for(let t=0;t<tri.length;t+=3){const a=tri[t],b=tri[t+1],c=tri[t+2],ux=P[3*b]-P[3*a],uy=P[3*b+1]-P[3*a+1],uz=P[3*b+2]-P[3*a+2],vx=P[3*c]-P[3*a],vy=P[3*c+1]-P[3*a+1],vz=P[3*c+2]-P[3*a+2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;for(const v of [a,b,c]){N[3*v]+=nx;N[3*v+1]+=ny;N[3*v+2]+=nz}}
- for(let i=0;i<n;i++){let nx=N[3*i],ny=N[3*i+1],nz=N[3*i+2],m=Math.hypot(nx,ny,nz)||1;nx/=m;ny/=m;nz/=m;if(ny<0){nx=-nx;ny=-ny;nz=-nz}const e=h*.48;
-  out[3*i]=P[3*i]+nx*e;out[3*i+1]=P[3*i+1]+ny*e;out[3*i+2]=P[3*i+2]+nz*e;out[3*(i+n)]=P[3*i]-nx*e;out[3*(i+n)+1]=Math.max(.004,P[3*i+1]-ny*e);out[3*(i+n)+2]=P[3*i+2]-nz*e}
+ for(let i=0;i<n;i++){let nx=N[3*i],ny=N[3*i+1],nz=N[3*i+2],m=Math.hypot(nx,ny,nz)||1;nx/=m;ny/=m;nz/=m;if(m===1&&Math.hypot(nx,ny,nz)<1e-9){nx=0;ny=1;nz=0}const e=h*.48; // conserva a orientação da frente, inclusive quando vira para baixo
+  out[3*i]=P[3*i]+nx*e;out[3*i+1]=P[3*i+1]+ny*e;out[3*i+2]=P[3*i+2]+nz*e;out[3*(i+n)]=P[3*i]-nx*e;out[3*(i+n)+1]=P[3*i+1]-ny*e;out[3*(i+n)+2]=P[3*i+2]-nz*e;const up=Math.max(0,.004-Math.min(out[3*i+1],out[3*(i+n)+1]));out[3*i+1]+=up;out[3*(i+n)+1]+=up}
  return out}
 // Medidas: quanto as arestas esticaram/encolheram (deve ser ~0%) e quanto a peça se compactou.
 export function medir(T){const {P,E,L}=T;let maxE=0,soma=0;for(let k=0;k<L.length;k++){const a=E[2*k],b=E[2*k+1],m=Math.hypot(P[3*b]-P[3*a],P[3*b+1]-P[3*a+1],P[3*b+2]-P[3*a+2]),e=Math.abs(m/L[k]-1);maxE=Math.max(maxE,e);soma+=e}
