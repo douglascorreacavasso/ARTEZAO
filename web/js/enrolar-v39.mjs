@@ -180,7 +180,11 @@ export function enrolarEspiralV43(src,center,fold,sinal=1,cfg={}){
 export function sombraV43(src,fold,out){const n=src.n,e=Math.min(1,Math.max(0,fold));out=out||new Float32Array(2*n*3);for(let i=0;i<2*n;i++){const ex=src._expo?src._expo[i%n]:1,v=1-.6*Math.min(1,e*2.5)*Math.pow(1-Math.max(0,ex),5);out[3*i]=out[3*i+1]=out[3*i+2]=v}return out}
 
 // V87: cortes transversais amostrados; não certifica CCD nem contatos tangentes.
+export function prontoParaAmarrar({pedido,real,seguro,limite=1}){
+ return seguro===true&&[pedido,real,limite].every(Number.isFinite)&&limite>0&&pedido>=limite*.9&&real>=pedido-1e-6;
+}
 export function auditarCortesRolo(src,p,{cortes=7}={}){
+ if(!Number.isInteger(cortes)||cortes<1||cortes>32||p.length!==src.p.length||src.idx.length%3!==0||src.idx.some(i=>!Number.isInteger(i)||i<0||i>=p.length/3))return {ok:false,cruzamentos:0,cortes:0,segmentos:0};
  let min=Infinity,max=-Infinity;
  for(let i=0;i<p.length;i+=3){if(!Number.isFinite(p[i])||!Number.isFinite(p[i+1])||!Number.isFinite(p[i+2]))return {ok:false,cruzamentos:0,cortes:0};min=Math.min(min,p[i]);max=Math.max(max,p[i])}
  if(!(max>min))return {ok:false,cruzamentos:0,cortes:0};
