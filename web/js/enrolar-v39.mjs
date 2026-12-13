@@ -210,3 +210,41 @@ export function auditarCortesRolo(src,p,{cortes=7}={}){
  }
  return {ok:cruzamentos===0&&segmentos>0,cruzamentos,cortes,segmentos};
 }
+
+// V90: auditoria de interseção geométrica da malha renderizada, não apenas dos vértices.
+// Verifica cruzamento oblíquo e sobreposição coplanar com área positiva. Contato
+// de borda e triângulos unidos por aresta não são tratados como autocolisão.
+// Não é CCD nem teste de distância mínima; orçamento esgotado não significa aprovação.
+export function auditarTriangulos(src,p,{maxPares=1000000,eps=1e-7}={}){
+ const idx=src.idx,fail=(status,pares=0,par=null)=>({ok:status==='livre',status,pares,par});
+ if(!idx||!p||p.length%3||idx.length%3||!Number.isSafeInteger(maxPares)||maxPares<1||!(eps>0&&Number.isFinite(eps)))return fail('invalida');
+ if(p.some(v=>!Number.isFinite(v))||idx.some(i=>!Number.isInteger(i)||i<0||i>=p.length/3))return fail('invalida');
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const tris=[];for(let i=0;i<idx.length;i+=3){let ids=[idx[i],idx[i+1],idx[i+2]],v=ids.map(j=>[p[3*j],p[3*j+1],p[3*j+2]]),n=cr(sub(v[1],v[0]),sub(v[2],v[0])),L=Math.hypot(...n);
+  if(L<=eps*eps)continue; n=n.map(x=>x/L);
+  tris.push({id:i/3,ids,v,n,lo:[0,1,2].map(k=>Math.min(v[0][k],v[1][k],v[2][k])),hi:[0,1,2].map(k=>Math.max(v[0][k],v[1][k],v[2][k]))});
+ }
+ if(!tris.length)return fail('invalida');
+ // Eixo com menor extensão média relativa das caixas, para reduzir candidatos.
+ let axis=0,best=Infinity;for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity,span=0;for(const t of tris){lo=Math.min(lo,t.lo[k]);hi=Math.max(hi,t.hi[k]);span+=t.hi[k]-t.lo[k]}let score=hi-lo>eps?span/(hi-lo):Infinity;if(score<best){axis=k;best=score}}
+ tris.sort((a,b)=>a.lo[axis]-b.lo[axis]);let pares=0;
+ const edgeCross=(A,B,ds)=>{for(let i=0;i<3;i++){let j=(i+1)%3,d=ds[i],q=ds[j];if(!((d>eps&&q<-eps)||(d<-eps&&q>eps)))continue;
+  let a=A.v[i],b=A.v[j],u=d/(d-q),x=a.map((v,k)=>v+(b[k]-v)*u),inside=true;
+  for(let k=0;k<3;k++){let z=B.v[k],edge=sub(B.v[(k+1)%3],z),len=Math.hypot(...edge);if(dot(cr(edge,sub(x,z)),B.n)<=eps*len){inside=false;break}}
+  if(inside)return true;}return false};
+ const coplanar=(A,B)=>{let k=0;for(let j=1;j<3;j++)if(Math.abs(A.n[j])>Math.abs(A.n[k]))k=j;let x=(k+1)%3,y=(k+2)%3;
+  for(const T of [A,B])for(let i=0;i<3;i++){let a=T.v[i],b=T.v[(i+1)%3],dx=b[x]-a[x],dy=b[y]-a[y],l=Math.hypot(dx,dy);if(l<=eps)continue;let u=-dy/l,v=dx/l;
+   let pa=A.v.map(q=>q[x]*u+q[y]*v),pb=B.v.map(q=>q[x]*u+q[y]*v);
+   if(Math.min(Math.max(...pa),Math.max(...pb))-Math.max(Math.min(...pa),Math.min(...pb))<=eps)return false;}
+  return true;};
+ for(let i=0;i<tris.length;i++){let A=tris[i];for(let j=i+1;j<tris.length&&tris[j].lo[axis]<=A.hi[axis]+eps;j++){if(++pares>maxPares)return fail('limite',maxPares);
+  let B=tris[j];if([0,1,2].some(k=>A.hi[k]<B.lo[k]-eps||B.hi[k]<A.lo[k]-eps))continue;
+  let shared=A.ids.filter(v=>B.ids.includes(v)).length;if(shared===2)continue;
+  if(shared===3)return fail('colisao',pares,[A.id,B.id]);
+  let da=A.v.map(v=>dot(sub(v,B.v[0]),B.n)),db=B.v.map(v=>dot(sub(v,A.v[0]),A.n));
+  if(da.every(d=>d>eps)||da.every(d=>d<-eps)||db.every(d=>d>eps)||db.every(d=>d<-eps))continue;
+  let same=da.every(d=>Math.abs(d)<=eps)&&db.every(d=>Math.abs(d)<=eps);
+  if(same?coplanar(A,B):edgeCross(A,B,da)||edgeCross(B,A,db))return fail('colisao',pares,[A.id,B.id]);
+ }}
+ return fail('livre',pares);
+}
