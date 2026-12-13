@@ -40,3 +40,4 @@ jobs:
 
       - run: node testes/ataques-v84.mjs --ciclos=100 --saida=/tmp/ataques-v84.json
       - run: node testes/rolo-v87.mjs
+      - run: node testes/rolo-v88.mjs

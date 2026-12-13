@@ -103,6 +103,8 @@ export function pingoCamada(ctx,u,v,color,r,alpha){let x=u*ctx.canvas.width,y=(1
 // "Enroladinho" (como massa de rocambole): a peça é franzida para o meio no sentido da largura e
 // enrolada da barra para a gola em espiral de Arquimedes com camada de malha GROSSA (cada volta soma CAMADA).
 export const CAMADA=.05;
+// V88: os ângulos de arco dependem da malha original e do sentido, não do quadro.
+const cacheRolo=new WeakMap();
 export function enrolarRolo(src,fold,sinal=1){
  const f=clamp(fold,0,1),e=f*f*(3-2*f),n=src.n,p=src.p,out=new Array(p.length);
  if(f===0)return p.slice();
@@ -112,18 +114,20 @@ export function enrolarRolo(src,fold,sinal=1){
  // Raio cresce por volta; folga inclui a espessura e a ondulação residual.
  // Comprimento de arco exato (não aproximação por r*dtheta). A tangente
  // externa é horizontal e encontra o tecido ainda aberto sem salto.
- let thick=ESPESSURA;for(let i=0;i<n;i++)thick=Math.max(thick,Math.abs(p[3*i+1]-p[3*(i+n)+1]));
+ let cache=cacheRolo.get(src);if(!cache||cache.p!==p||cache.n!==n){let thick=ESPESSURA;for(let i=0;i<n;i++)thick=Math.max(thick,Math.abs(p[3*i+1]-p[3*(i+n)+1]));cache={p,n,thick,angulos:new Map()};cacheRolo.set(src,cache)}
+ const thick=cache.thick;
  // Folga radial entre voltas, sem ondulações independentes no interior do rolo.
  const pitch=Math.max(CAMADA,thick+.035),a=pitch/(2*Math.PI),r0=Math.max(.085,thick*2.5);
  const F=r=>(r*Math.hypot(r,a)+a*a*Math.asinh(r/a))/(2*a),F0=F(r0);
  const th=s=>{let t=(Math.sqrt(r0*r0+2*a*Math.max(0,s))-r0)/a;for(let k=0;k<5;k++){let r=r0+a*t;t=Math.max(0,t-(F(r)-F0-s)/Math.hypot(r,a))}return t};
+ let angulos=cache.angulos.get(dir);if(!angulos){angulos=new Float64Array(n);for(let i=0;i<n;i++)angulos[i]=th(Math.abs(p[3*i+2]-z0));cache.angulos.set(dir,angulos)}
  const td=th(D),rd=r0+a*td,ad=-Math.atan2(rd,a),zd=rd*Math.cos(ad),yd=rd*Math.sin(ad);
  let floor=Infinity;
  for(let i=0;i<n;i++){
   const x=p[3*i],s=Math.abs(p[3*i+2]-z0),t0=p[3*i+1],b0=p[3*(i+n)+1],mid=(t0+b0)/2,hh=Math.max(Math.abs(t0-b0),ESPESSURA)/2;
   const midPlano=.10+(mid-.10)*(1-e);
   let Y=midPlano,Z=p[3*i+2],ny=1,nz=0;
-  if(s<D){const t=th(s),r=r0+a*t,al=t-td+ad,cs=Math.cos(al),sn=Math.sin(al),speed=Math.hypot(r,a);
+  if(s<D){const t=angulos[i],r=r0+a*t,al=t-td+ad,cs=Math.cos(al),sn=Math.sin(al),speed=Math.hypot(r,a);
    Y=midPlano+r*sn-yd;Z=z0+dir*(D+r*cs-zd);
    ny=(a*cs-r*sn)/speed;nz=-dir*(a*sn+r*cs)/speed;
   }
