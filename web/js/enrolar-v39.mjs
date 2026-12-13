@@ -174,3 +174,31 @@ export function enrolarEspiralV43(src,center,fold,sinal=1,cfg={}){
 
 // Sombra V43: só o fundo do sulco escurece (linha fina), como nos quadros do jogo.
 export function sombraV43(src,fold,out){const n=src.n,e=Math.min(1,Math.max(0,fold));out=out||new Float32Array(2*n*3);for(let i=0;i<2*n;i++){const ex=src._expo?src._expo[i%n]:1,v=1-.6*Math.min(1,e*2.5)*Math.pow(1-Math.max(0,ex),5);out[3*i]=out[3*i+1]=out[3*i+2]=v}return out}
+
+// V87: cortes transversais amostrados; não certifica CCD nem contatos tangentes.
+export function auditarCortesRolo(src,p,{cortes=7}={}){
+ let min=Infinity,max=-Infinity;
+ for(let i=0;i<p.length;i+=3){if(!Number.isFinite(p[i])||!Number.isFinite(p[i+1])||!Number.isFinite(p[i+2]))return {ok:false,cruzamentos:0,cortes:0};min=Math.min(min,p[i]);max=Math.max(max,p[i])}
+ if(!(max>min))return {ok:false,cruzamentos:0,cortes:0};
+ let cruzamentos=0,segmentos=0;
+ const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ for(let k=0;k<cortes;k++){
+  const x=min+(max-min)*(k+.517)/cortes,ss=[];
+  for(let i=0;i<src.idx.length;i+=3){
+   const hit=[];
+   for(let j=0;j<3;j++){
+    const a=3*src.idx[i+j],b=3*src.idx[i+(j+1)%3];
+    if((p[a]<x)===(p[b]<x))continue;
+    const u=(x-p[a])/(p[b]-p[a]);hit.push([p[a+1]+u*(p[b+1]-p[a+1]),p[a+2]+u*(p[b+2]-p[a+2])]);
+   }
+   if(hit.length===2)ss.push({a:hit[0],b:hit[1],lo:Math.min(hit[0][0],hit[1][0]),hi:Math.max(hit[0][0],hit[1][0]),zl:Math.min(hit[0][1],hit[1][1]),zh:Math.max(hit[0][1],hit[1][1])});
+  }
+  segmentos+=ss.length;ss.sort((a,b)=>a.lo-b.lo);
+  for(let i=0;i<ss.length;i++)for(let j=i+1;j<ss.length&&ss[j].lo<=ss[i].hi;j++){
+   const u=ss[i],v=ss[j];if(u.zh<v.zl||v.zh<u.zl)continue;
+   const a=orient(u.a,u.b,v.a),b=orient(u.a,u.b,v.b),c=orient(v.a,v.b,u.a),d=orient(v.a,v.b,u.b);
+   if(a*b<0&&c*d<0&&Math.min(Math.abs(a),Math.abs(b),Math.abs(c),Math.abs(d))>1e-10)cruzamentos++;
+  }
+ }
+ return {ok:cruzamentos===0&&segmentos>0,cruzamentos,cortes,segmentos};
+}
