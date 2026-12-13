@@ -225,9 +225,13 @@ export function auditarTriangulos(src,p,{maxPares=1000000,eps=1e-7}={}){
   tris.push({id:i/3,ids,v,n,lo:[0,1,2].map(k=>Math.min(v[0][k],v[1][k],v[2][k])),hi:[0,1,2].map(k=>Math.max(v[0][k],v[1][k],v[2][k]))});
  }
  if(!tris.length)return fail('invalida');
- // Eixo com menor extensão média relativa das caixas, para reduzir candidatos.
- let axis=0,best=Infinity;for(let k=0;k<3;k++){let lo=Infinity,hi=-Infinity,span=0;for(const t of tris){lo=Math.min(lo,t.lo[k]);hi=Math.max(hi,t.hi[k]);span+=t.hi[k]-t.lo[k]}let score=hi-lo>eps?span/(hi-lo):Infinity;if(score<best){axis=k;best=score}}
- tris.sort((a,b)=>a.lo[axis]-b.lo[axis]);let pares=0;
+ // Hierarquia de caixas em três dimensões. A malha densa não precisa
+ // comparar todas as faces que coincidem em apenas um eixo.
+ const overlap=(A,B)=>!(A.hi[0]<B.lo[0]-eps||B.hi[0]<A.lo[0]-eps||A.hi[1]<B.lo[1]-eps||B.hi[1]<A.lo[1]-eps||A.hi[2]<B.lo[2]-eps||B.hi[2]<A.lo[2]-eps);
+ function build(T){let lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(const t of T)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],t.lo[k]);hi[k]=Math.max(hi[k],t.hi[k]);}
+  let node={lo,hi,count:T.length};if(T.length<=8){node.T=T;return node;}let k=0;for(let j=1;j<3;j++)if(hi[j]-lo[j]>hi[k]-lo[k])k=j;
+  T.sort((a,b)=>a.lo[k]+a.hi[k]-b.lo[k]-b.hi[k]);let mid=T.length>>1;node.a=build(T.slice(0,mid));node.b=build(T.slice(mid));return node;}
+ let pares=0,visitas=0;
  const edgeCross=(A,B,ds)=>{for(let i=0;i<3;i++){let j=(i+1)%3,d=ds[i],q=ds[j];if(!((d>eps&&q<-eps)||(d<-eps&&q>eps)))continue;
   let a=A.v[i],b=A.v[j],u=d/(d-q),x=a.map((v,k)=>v+(b[k]-v)*u),inside=true;
   for(let k=0;k<3;k++){let z=B.v[k],edge=sub(B.v[(k+1)%3],z),len=Math.hypot(...edge);if(dot(cr(edge,sub(x,z)),B.n)<=eps*len){inside=false;break}}
@@ -237,14 +241,26 @@ export function auditarTriangulos(src,p,{maxPares=1000000,eps=1e-7}={}){
    let pa=A.v.map(q=>q[x]*u+q[y]*v),pb=B.v.map(q=>q[x]*u+q[y]*v);
    if(Math.min(Math.max(...pa),Math.max(...pb))-Math.max(Math.min(...pa),Math.min(...pb))<=eps)return false;}
   return true;};
- for(let i=0;i<tris.length;i++){let A=tris[i];for(let j=i+1;j<tris.length&&tris[j].lo[axis]<=A.hi[axis]+eps;j++){if(++pares>maxPares)return fail('limite',maxPares);
-  let B=tris[j];if([0,1,2].some(k=>A.hi[k]<B.lo[k]-eps||B.hi[k]<A.lo[k]-eps))continue;
-  let shared=A.ids.filter(v=>B.ids.includes(v)).length;if(shared===2)continue;
-  if(shared===3)return fail('colisao',pares,[A.id,B.id]);
+ function pair(A,B){
+  if(!overlap(A,B))return null;
+  if(++pares>maxPares)return fail('limite',maxPares);
+  let shared=A.ids.filter(v=>B.ids.includes(v)).length;if(shared===3)return fail('colisao',pares,[A.id,B.id]);
   let da=A.v.map(v=>dot(sub(v,B.v[0]),B.n)),db=B.v.map(v=>dot(sub(v,A.v[0]),A.n));
-  if(da.every(d=>d>eps)||da.every(d=>d<-eps)||db.every(d=>d>eps)||db.every(d=>d<-eps))continue;
+  if(da.every(d=>d>eps)||da.every(d=>d<-eps)||db.every(d=>d>eps)||db.every(d=>d<-eps))return null;
   let same=da.every(d=>Math.abs(d)<=eps)&&db.every(d=>Math.abs(d)<=eps);
-  if(same?coplanar(A,B):edgeCross(A,B,da)||edgeCross(B,A,db))return fail('colisao',pares,[A.id,B.id]);
- }}
+  // Vizinhos coplanares também podem sobrepor se uma face inverter.
+  if(same?coplanar(A,B):shared<2&&(edgeCross(A,B,da)||edgeCross(B,A,db)))return fail('colisao',pares,[A.id,B.id]);
+  return null;
+ }
+ function walk(A,B){
+  if(++visitas>maxPares*16)return fail('limite',pares);
+  if(!overlap(A,B))return null;
+  if(A===B){if(A.T){for(let i=0;i<A.T.length;i++)for(let j=i+1;j<A.T.length;j++){let r=pair(A.T[i],A.T[j]);if(r)return r;}return null;}
+   return walk(A.a,A.a)||walk(A.a,A.b)||walk(A.b,A.b);}
+  if(A.T&&B.T){for(const x of A.T)for(const y of B.T){let r=pair(x,y);if(r)return r;}return null;}
+  if(!A.T&&(B.T||A.count>=B.count))return walk(A.a,B)||walk(A.b,B);
+  return walk(A,B.a)||walk(A,B.b);
+ }
+ const root=build(tris),result=walk(root,root);if(result)return result;
  return fail('livre',pares);
 }
