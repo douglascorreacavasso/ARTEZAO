@@ -116,9 +116,11 @@ export function caminhoFaixa(src,p,a,b,level=0){
  for(let it=0;it<2;it++)for(let j=1;j<up.length-1;j++)up[j][1]=Math.max(up[j][1],(up[j-1][1]+up[j+1][1])/2);
  // A volta inferior acompanha a menor altura observada, sem cruzar a face inferior.
  let menor=Infinity;for(let s=first;s<=last;s++)menor=Math.min(menor,bottom[s]);
- const L=P(first-2),Rr=P(last+2),base=Math.min(.006,menor-margin);L[1]=Rr[1]=base;
+ // A lateral do tubo precisa da mesma folga que o topo, mesmo no último nível.
+ const afastamento=Math.max(2,Math.ceil(margin/step));
+ const L=P(first-afastamento),Rr=P(last+afastamento),base=Math.min(.006,menor-margin);L[1]=Rr[1]=base;
  let path=[[L[0],up[0][1],L[2]],...up,[Rr[0],up.at(-1)[1],Rr[2]],Rr,L,[L[0],up[0][1],L[2]]];
- return {path,a,b,level,topCount:up.length+2,span:(last-first)*step,folgaInferior:menor-base,raio:RAIO_FIO_TIE,folgaAmostral:margin-RAIO_FIO_TIE};
+ return {path,a,b,level,topCount:up.length+2,span:(last-first)*step,folgaInferior:menor-base,raio:RAIO_FIO_TIE,folgaAmostral:margin-RAIO_FIO_TIE,folgaLateralAmostral:afastamento*step-RAIO_FIO_TIE};
 }
 
 // Linha da amarração passa a cruzar o centro do rolo quando o risco passa perto dele.

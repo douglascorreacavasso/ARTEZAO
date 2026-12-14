@@ -1,0 +1,2 @@
+# V116 — folga lateral proporcional ao fio
+A margem vertical crescia com o nível da amarração, mas as laterais ainda usavam duas células fixas. Agora o deslocamento lateral é calculado pela mesma margem, arredondado para cima em células inteiras. Foram aprovados 18 casos sintéticos com diferentes larguras e níveis; as seis baterias locais anteriores também foram repetidas. Não altera a malha de tecido nem certifica colisão volumétrica do tubo, especialmente fora do plano amostrado. O fio pode ficar mais afastado nas laterais. Todos os sete fluxos da V115 passaram.
