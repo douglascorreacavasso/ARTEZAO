@@ -1,0 +1,2 @@
+import {posePodeAvancar} from '../web/js/tiedye-v35.mjs';
+let n=0;for(const seguro of [true,false,'experimental'])for(const experimental of [true,false])for(const [real,pedido] of [[1,1],[.8,1],[0,0],[NaN,0],[0,Infinity]]){const esperado=(seguro===true||experimental&&seguro==='experimental')&&Number.isFinite(real)&&Number.isFinite(pedido)&&real===pedido;if(posePodeAvancar({seguro,real,pedido,experimental})!==esperado)throw Error('aceitação indevida');n++}console.log(JSON.stringify({checks:n}));

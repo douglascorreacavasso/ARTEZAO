@@ -50,3 +50,4 @@ jobs:
       - run: node testes/integridade-v99.mjs
       - run: node testes/etapas-v100.mjs
       - run: node testes/gestos-v101.mjs
+      - run: node testes/pose-v102.mjs

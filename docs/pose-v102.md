@@ -1,0 +1,2 @@
+# V102 — confirmação da pose exibida
+A passagem para amarrar ou revelar exige que a pose exibida corresponda ao alvo e tenha passado na validação local. A reconstrução comunica falha explicitamente; o avanço não registra a operação nesse caso. O enrolamento pendente é resolvido antes de confirmar. Trajetórias experimentais mantêm sua classificação, não são promovidas a certificadas. Trinta combinações unitárias aprovadas. Não equivale a certificação de colisões contínuas nem a teste visual do tecido.
