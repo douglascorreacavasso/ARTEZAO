@@ -71,6 +71,7 @@ jobs:
           node testes/pintura-real-v108.mjs
           node testes/setores-v109.mjs
           node testes/faixas-v110.mjs
+          node testes/retorno-faixa-v111.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5
@@ -81,10 +82,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          confirmacoes=0
           for tentativa in $(seq 1 12); do
             if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -Eq '^[0-9]+$'; then
-              echo "Artefato disponível na API."
-              exit 0
+              confirmacoes=$((confirmacoes+1))
+              if [ "$confirmacoes" -ge 2 ]; then
+                echo "Artefato disponível em duas consultas consecutivas."
+                exit 0
+              fi
+            else
+              confirmacoes=0
             fi
             echo "Aguardando propagação do artefato ($tentativa/12)"
             sleep 5

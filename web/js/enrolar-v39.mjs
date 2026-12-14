@@ -72,7 +72,7 @@ export function auditarEnrolado(src,p){if(!src||!Number.isSafeInteger(src.n)||sr
 export function caminhoFaixa(src,p,a,b,level=0){
  if(!src?.idx||!p||p.length%3||src.idx.length%3||!a||!b||a.length!==2||b.length!==2||![...a,...b,level].every(Number.isFinite)||level<0)return null;
  let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(!Number.isFinite(len)||len<.035)return null;dx/=len;dz/=len;
- const ox=a[0]/2+b[0]/2,oz=a[1]/2+b[1]/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1);
+ const ox=a[0]/2+b[0]/2,oz=a[1]/2+b[1]/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1),bottom=new Float64Array(2*M+1).fill(Infinity);
  // Recusa malha corrompida antes de interpolar; a faixa só usa índices válidos.
  for(const j of src.idx)if(!Number.isSafeInteger(j)||j<0||j>=p.length/3)return null;
  for(const v of p)if(!Number.isFinite(v))return null;
@@ -81,7 +81,7 @@ export function caminhoFaixa(src,p,a,b,level=0){
   for(let j=0;j<3;j++){let q=t[j],r=t[(j+1)%3];if(q.v===0)hits.push(q);if(q.v*r.v<0){let k=q.v/(q.v-r.v);hits.push({u:q.u+(r.u-q.u)*k,y:q.y+(r.y-q.y)*k})}}
   if(hits.length<2)continue;hits.sort((x,y)=>x.u-y.u);let l=hits[0],r=hits.at(-1);
   if(![l.u,r.u,l.y,r.y].every(Number.isFinite))continue;
-  for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y}}
+  for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y;if(y<bottom[s+M])bottom[s+M]=y}}
  let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
  if(first<0||last-first<5)return null;
  const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];
@@ -89,9 +89,11 @@ export function caminhoFaixa(src,p,a,b,level=0){
  for(let s=first;s<=last;s++){let y=top[s]>=0?top[s]:prev;prev=y;if((s-first)%2&&s!==last)continue;let q=P(s);q[1]=y+margin;up.push(q)}
  // suaviza picos isolados (o elástico estica por cima das cristas)
  for(let it=0;it<2;it++)for(let j=1;j<up.length-1;j++)up[j][1]=Math.max(up[j][1],(up[j-1][1]+up[j+1][1])/2);
- const L=P(first-2),Rr=P(last+2),base=.006;L[1]=Rr[1]=base;
+ // A volta inferior acompanha a menor altura observada, sem cruzar a face inferior.
+ let menor=Infinity;for(let s=first;s<=last;s++)menor=Math.min(menor,bottom[s]);
+ const L=P(first-2),Rr=P(last+2),base=Math.min(.006,menor-margin);L[1]=Rr[1]=base;
  let path=[[L[0],up[0][1],L[2]],...up,[Rr[0],up.at(-1)[1],Rr[2]],Rr,L,[L[0],up[0][1],L[2]]];
- return {path,a,b,level,topCount:up.length+2,span:(last-first)*step};
+ return {path,a,b,level,topCount:up.length+2,span:(last-first)*step,folgaInferior:menor-base};
 }
 
 // Linha da amarração passa a cruzar o centro do rolo quando o risco passa perto dele.
