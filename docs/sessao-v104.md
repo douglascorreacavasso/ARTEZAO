@@ -1,0 +1,2 @@
+# V104 — publicação e isolamento de criação
+O run 49289541362 enviou o artefato 16753827250 com sucesso, mas deploy-pages consultou a API logo depois e encontrou zero artefatos. Agora a etapa consulta a API até 12 vezes, com intervalo de 5 segundos, antes de publicar. Não garante disponibilidade do serviço externo. A galeria deixa de alterar botões/avisos de outra peça quando uma gravação assíncrona termina após troca ou saída. Quatro verificações de identidade de sessão aprovadas. A gravação em si não é cancelada. Sem alteração de geometria.

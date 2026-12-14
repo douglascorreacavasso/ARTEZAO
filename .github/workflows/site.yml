@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -63,11 +64,27 @@ jobs:
           node testes/gestos-v101.mjs
           node testes/pose-v102.mjs
           node testes/amarracao-v103.mjs
+          node testes/sessao-v104.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - name: Confirmar visibilidade do artefato antes da publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for tentativa in $(seq 1 12); do
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -Eq '^[0-9]+        id: deployment
+; then
+              echo "Artefato disponível na API."
+              exit 0
+            fi
+            echo "Aguardando propagação do artefato ($tentativa/12)"
+            sleep 5
+          done
+          echo "::error::Artefato enviado, mas ainda não disponível na API do GitHub."
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment

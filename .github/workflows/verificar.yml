@@ -52,3 +52,4 @@ jobs:
       - run: node testes/gestos-v101.mjs
       - run: node testes/pose-v102.mjs
       - run: node testes/amarracao-v103.mjs
+      - run: node testes/sessao-v104.mjs
