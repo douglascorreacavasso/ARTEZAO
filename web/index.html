@@ -103,11 +103,18 @@
 
 <script>
 (()=>{const splash=document.getElementById('splash-v35'),msg=document.getElementById('az-boot-msg'),retry=document.getElementById('splash-pular'),bar=document.getElementById('az-boot-progress');
-const assets=new Set();const mark=id=>{assets.add(id);bar.value=assets.size/4;msg.textContent=assets.size===4?'Ateliês prontos':`Preparando recursos essenciais (${assets.size}/4)…`};bar.value=0;if(document.getElementById('az-css').sheet)mark('az-css');
-let done=false;retry.onclick=()=>location.reload();const slow=setTimeout(()=>{if(!done){msg.textContent='Ainda carregando os arquivos essenciais. Em conexões lentas pode demorar.';retry.hidden=false}},12000);
-const fail=()=>{if(done)return;done=true;clearTimeout(slow);msg.textContent='Não foi possível abrir o Artezão. Confira a conexão e tente novamente.';bar.hidden=true;retry.hidden=false};
-window.addEventListener('error',e=>{if(['az-css','az-app-entry','az-tour','az-padrao'].includes(e.target?.id))fail()},true);
-document.addEventListener('load',e=>{if(done||!['az-css','az-app-entry','az-tour','az-padrao'].includes(e.target?.id))return;mark(e.target.id);if(e.target.id!=='az-app-entry')return;done=true;clearTimeout(slow);bar.value=1;msg.textContent='Ateliês prontos';retry.hidden=true;splash.classList.add('az-ready');setTimeout(()=>{splash.hidden=true},matchMedia('(prefers-reduced-motion: reduce),(pointer:coarse)').matches?0:230)},true);
+const required=new Set(['az-css','az-tour','az-padrao','az-app-entry']),assets=new Set();let done=false,slow,deadline;
+const clear=()=>{clearTimeout(slow);clearTimeout(deadline);document.removeEventListener('load',onload,true);window.removeEventListener('error',onerror,true)};
+const fail=()=>{if(done)return;done=true;clear();msg.textContent='Não foi possível abrir o Artezão. Confira a conexão e tente novamente.';bar.hidden=true;retry.hidden=false};
+const finish=()=>{if(done||assets.size!==required.size)return;done=true;clear();bar.value=1;msg.textContent='Ateliês prontos';retry.hidden=true;splash.classList.add('az-ready');setTimeout(()=>{splash.hidden=true},matchMedia('(prefers-reduced-motion: reduce),(pointer:coarse)').matches?0:230)};
+function mark(id){if(done||!required.has(id))return;assets.add(id);bar.value=assets.size/required.size;msg.textContent=`Preparando recursos essenciais (${assets.size}/${required.size})…`;finish()}
+function onload(e){const id=e.target?.id;if(id==='az-app-entry'&&document.getElementById('az-css').sheet)mark('az-css');mark(id)}
+function onerror(e){if(required.has(e.target?.id))fail()}
+bar.value=0;retry.onclick=()=>location.reload();
+document.addEventListener('load',onload,true);window.addEventListener('error',onerror,true);
+slow=setTimeout(()=>{if(!done){msg.textContent='Ainda carregando os arquivos essenciais. Em conexões lentas pode demorar.';retry.hidden=false}},12000);
+deadline=setTimeout(fail,120000);
+if(document.getElementById('az-css').sheet)mark('az-css');
 })();
 </script>
 <script id="az-tour" src="tour.js"></script>

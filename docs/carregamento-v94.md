@@ -1,0 +1,2 @@
+# V94 — abertura verificável
+A tela de entrada só termina após os quatro recursos essenciais, em qualquer ordem. Eventos duplicados não contam duas vezes; falhas mantêm opção de recarga; após 120 segundos sem conclusão, apresenta erro recuperável. O cache offline integral anterior permanece. O teste de 440 poses do catálogo V93 entra no CI e na publicação; a bateria de carregamento usa ambiente DOM simulado e não mede tempo real de rede ou FPS.
