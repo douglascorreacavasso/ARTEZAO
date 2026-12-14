@@ -184,7 +184,7 @@ export function prontoParaAmarrar({pedido,real,seguro,limite=1}){
  return seguro===true&&[pedido,real,limite].every(Number.isFinite)&&limite>0&&pedido>=limite*.9&&real>=pedido-1e-6;
 }
 export function auditarCortesRolo(src,p,{cortes=7}={}){
- if(!Number.isInteger(cortes)||cortes<1||cortes>32||p.length!==src.p.length||src.idx.length%3!==0||src.idx.some(i=>!Number.isInteger(i)||i<0||i>=p.length/3))return {ok:false,cruzamentos:0,cortes:0,segmentos:0};
+ if(!src?.p||!src?.idx||!p||typeof src.idx.some!=='function'||!Number.isInteger(cortes)||cortes<1||cortes>32||p.length%3!==0||p.length!==src.p.length||src.idx.length%3!==0||src.idx.some(i=>!Number.isInteger(i)||i<0||i>=p.length/3))return {ok:false,cruzamentos:0,cortes:0,segmentos:0};
  let min=Infinity,max=-Infinity;
  for(let i=0;i<p.length;i+=3){if(!Number.isFinite(p[i])||!Number.isFinite(p[i+1])||!Number.isFinite(p[i+2]))return {ok:false,cruzamentos:0,cortes:0};min=Math.min(min,p[i]);max=Math.max(max,p[i])}
  if(!(max>min))return {ok:false,cruzamentos:0,cortes:0};

@@ -52,6 +52,7 @@ jobs:
           node testes/trajetoria-v65.mjs
           node testes/rolo-v87.mjs
           node testes/rolo-v88.mjs
+          node testes/camiseta-v91.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5

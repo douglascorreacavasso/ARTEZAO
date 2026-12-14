@@ -10,5 +10,7 @@ for(const nivel of [1,2])for(const size of [.85,1,1.15]){
   poses++;cortes+=sec.cortes;segmentos+=sec.segmentos;vertices+=2*src.n;
  }
 }
-const bad=auditarCortesRolo({idx:[0,1,2,3,4,5]},[-1,-1,-1,-1,1,1,1,0,0,-1,-1,1,-1,1,-1,1,0,0],{cortes:1});if(bad.ok||!bad.cruzamentos)throw Error('Controle positivo falhou');
+const cruzado=[-1,-1,-1,-1,1,1,1,0,0,-1,-1,1,-1,1,-1,1,0,0];
+const bad=auditarCortesRolo({p:cruzado,idx:[0,1,2,3,4,5]},cruzado,{cortes:1});if(bad.ok||!bad.cruzamentos)throw Error('Controle positivo falhou');
+for(const invalida of [null,{}, {idx:[0,1,2]}, {p:cruzado,idx:[0,1,99]}])if(auditarCortesRolo(invalida,cruzado).ok)throw Error('Entrada inválida aprovada');
 return {poses,cortes,segmentos,vertices,controlePositivo:bad.cruzamentos};})()));
