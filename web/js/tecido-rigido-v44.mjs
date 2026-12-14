@@ -128,3 +128,35 @@ function alvoEstrela(T,i){
  let th=base+k*setor+dn;y*=1-g.deita*f;th+=sg*g.deita*f*y/(rho+.02);
  th+=T.angulo*Math.exp(-Math.max(0,r0-T.raioGarfo)/g.alcance)*(1-.35*f);
  const o=g.out;o[0]=centro[0]+rho*Math.cos(th);o[2]=centro[1]+rho*Math.sin(th);o[1]=T.h*.5+y;return o}
+
+// Trilha de retorno da espiral: checkpoints de poses realmente calculadas.
+// Orçamento de memória é da trilha (não inclui a malha ativa e a pose final).
+export function criarTrilhaEspiral(total,tamanho,maxBytes=8*1024*1024){
+ if(!Number.isSafeInteger(total)||total<1||!Number.isSafeInteger(tamanho)||tamanho<6||tamanho%6||!Number.isSafeInteger(maxBytes)||maxBytes<0)throw new RangeError('Trilha inválida');
+ const slots=Math.min(total,Math.floor(maxBytes/(4*tamanho)));
+ return {total,tamanho,slots,intervalo:slots?Math.ceil(total/slots):Infinity,poses:[],bytes:0};
+}
+export function guardarPoseEspiral(trilha,k,p){
+ if(!Number.isSafeInteger(k)||k<1||k>trilha.total||k%trilha.intervalo!==0||trilha.poses.length>=trilha.slots||p.length!==trilha.tamanho||!p.every(Number.isFinite))return false;
+ if(trilha.poses.length&&k<=trilha.poses.at(-1).k)return false;
+ const pose=Float32Array.from(p);trilha.poses.push({k,p:pose});trilha.bytes+=pose.byteLength;return true;
+}
+export function trechoTrilhaEspiral(trilha,k,inicio,fim,kFim){
+ if(!Number.isFinite(kFim)||kFim<=0||!Number.isFinite(k))return {a:inicio,b:inicio,t:0};
+ k=Math.max(0,Math.min(kFim,k));let a=inicio,ka=0,b=fim,kb=kFim;
+ for(const q of trilha?.poses||[]){if(q.k>=kFim)break;if(q.k<=k){a=q.p;ka=q.k}else{b=q.p;kb=q.k;break}}
+ return {a,b,t:kb>ka?(k-ka)/(kb-ka):0};
+}
+// Interpola apenas entre checkpoints vizinhos, mantendo a espessura local.
+// As poses gravadas são recuperadas exatamente; não certifica CCD.
+export function interpolarPoseEspiral(S,R,t,espessura){
+ if(t<=0)return S.slice();if(t>=1)return R.slice();
+ const n=S.length/6,q=new Float32Array(S.length);
+ for(let i=0;i<n;i++){let a=3*i,b=3*(i+n),m=[0,0,0],d=[0,0,0];
+  for(let k=0;k<3;k++){m[k]=(S[a+k]+S[b+k])/2+((R[a+k]+R[b+k])/2-(S[a+k]+S[b+k])/2)*t;d[k]=(S[a+k]-S[b+k])+((R[a+k]-R[b+k])-(S[a+k]-S[b+k]))*t}
+  let L=Math.hypot(...d);if(L<1e-6){d=[0,1,0];L=1}
+  const e=Math.max(espessura,Math.hypot(S[a]-S[b],S[a+1]-S[b+1],S[a+2]-S[b+2])*(1-t)+Math.hypot(R[a]-R[b],R[a+1]-R[b+1],R[a+2]-R[b+2])*t)/2;
+  for(let k=0;k<3;k++){q[a+k]=m[k]+d[k]/L*e;q[b+k]=m[k]-d[k]/L*e}
+  const up=Math.max(0,.0045-Math.min(q[a+1],q[b+1]));q[a+1]+=up;q[b+1]+=up;
+ }return q;
+}
