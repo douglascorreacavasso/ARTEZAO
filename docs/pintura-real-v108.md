@@ -1,0 +1,2 @@
+# V108 — pintura sobre malha real
+Se uma gota acertar um triângulo mas a seleção de vértices não encontrar nenhum alvo, a coordenada UV da interseção recebe a tinta. Mantém o algoritmo anterior quando existem alvos; evita gotas registradas sem tinta. A bateria compara a busca espacial com a linear sobre a camiseta real do catálogo, duas densidades, dois sentidos e três graus de enrolamento, com 20 consultas por pose. Quatro controles de fallback UV. A comparação é numérica, não uma prova visual ou de FPS.
