@@ -76,8 +76,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for tentativa in $(seq 1 12); do
-            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -Eq '^[0-9]+        id: deployment
-; then
+            if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?name=github-pages" --jq '.artifacts[] | select(.name == "github-pages" and .expired == false) | .id' | grep -Eq '^[0-9]+$'; then
               echo "Artefato disponível na API."
               exit 0
             fi
