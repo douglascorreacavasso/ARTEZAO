@@ -48,7 +48,11 @@ export function passo(T,dAng,{iter=12,empurra=.0012,atrito=.85,amort=.92}={}){
  }
  // atrito com a mesa (uma vez por passo): o pano encostado escorrega menos
  for(let i=0;i<n;i++){if(T.fixo[i]||P[3*i+1]>h*.52)continue;P[3*i]=A[3*i]+(P[3*i]-A[3*i])*(1-atrito*.5);P[3*i+2]=A[3*i+2]+(P[3*i+2]-A[3*i+2])*(1-atrito*.5)}
- for(let k=0,m=E.length/2;k<m;k++)fixar(T,E[2*k],E[2*k+1],L[k],1);
+ // Alterna a ordem da projeção após o atrito e reaplica o piso.
+ // Opt-in no guia da bancada: outros consumidores mantêm o comportamento antigo.
+ const finais=T.guia?.refinoFinal??1;
+ for(let rep=0;rep<finais;rep++){for(let k=0,m=E.length/2;k<m;k++){let j=rep%2?m-1-k:k;fixar(T,E[2*j],E[2*j+1],L[j],1);}
+  if(finais>1)for(let i=0;i<n;i++)if(!T.fixo[i]&&P[3*i+1]<h*.5)P[3*i+1]=h*.5;}
 }
 function fixar(T,a,b,L,k){const P=T.P,dx=P[3*b]-P[3*a],dy=P[3*b+1]-P[3*a+1],dz=P[3*b+2]-P[3*a+2],m=Math.hypot(dx,dy,dz);if(m<1e-9)return;const wa=T.fixo[a]?0:1,wb=T.fixo[b]?0:1,w=wa+wb;if(!w)return;const f=(m-L)/m*k/w;P[3*a]+=dx*f*wa;P[3*a+1]+=dy*f*wa;P[3*a+2]+=dz*f*wa;P[3*b]-=dx*f*wb;P[3*b+1]-=dy*f*wb;P[3*b+2]-=dz*f*wb}
 // Camadas: dois pontos que não eram vizinhos no pano plano ficam a ≥ espessura (a de cima sobe).
@@ -95,7 +99,7 @@ export function guiar(T,{K=8,curva=.9,voltasTot=2.2,final=.4,fecha=.75,deita=.55
  const {P0,centro,n}=T;let R=0;for(let i=0;i<n;i++)R=Math.max(R,Math.hypot(P0[3*i]-centro[0],P0[3*i+2]-centro[1]));
  const Rd=new Float32Array(72);for(let i=0;i<n;i++){const x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],b=((Math.floor((Math.atan2(z,x)+Math.PI)/(2*Math.PI)*72))%72+72)%72;Rd[b]=Math.max(Rd[b],Math.hypot(x,z))}
  for(let k=0;k<3;k++){const c=Rd.slice();for(let b=0;b<72;b++)Rd[b]=Math.max(c[b],(c[(b+71)%72]+c[(b+1)%72])*.5*.98)} // contorno por direção (para arredondar a rosa)
- T.guia={K,curva,voltasTot,final,fecha,deita,alcance,kg,ky,tipo,banda,dens,bolha,offset,R,Rd,redondo:arguments[1]?.redondo??.6,ritmo:arguments[1]?.ritmo??1,rampa:arguments[1]?.rampa??0,out:[0,0,0]};return T.guia}
+ T.guia={K,curva,voltasTot,final,fecha,deita,alcance,kg,ky,tipo,banda,dens,bolha,offset,R,Rd,redondo:arguments[1]?.redondo??.6,ritmo:arguments[1]?.ritmo??1,rampa:arguments[1]?.rampa??0,refinoFinal:Math.max(1,Math.min(8,Math.floor(arguments[1]?.refinoFinal||1))),out:[0,0,0]};return T.guia}
 export function alvoGuia(T,i){
  if(T.guia.tipo==='estrela')return alvoEstrela(T,i);
  const g=T.guia,{P0,centro}=T,x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],r0=Math.hypot(x,z)+1e-6,th0=Math.atan2(z,x);
