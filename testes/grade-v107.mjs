@@ -1,0 +1,2 @@
+import {criarGradeTinta,tingirCamadas} from '../web/js/enrolar-v39.mjs';
+let checks=0;const p=[0,.1,0,1,.1,1,-1,.1,-1,2,.1,2],src={n:2,uv:[0,0,.2,.2,.5,.5,.9,.9]};for(const cel of [.085,1e-300,1e100]){const g=criarGradeTinta(p,cel);for(const [x,z,r] of [[0,0,.085],[0,0,1e100],[1e100,1e100,.085],[-1,-1,.5],[2,2,.1],[0,0,0]]){const a=tingirCamadas(src,p,x,z,r),b=tingirCamadas(src,p,x,z,r,g);if(JSON.stringify(a)!==JSON.stringify(b))throw Error('resultado divergente');checks++}}console.log(JSON.stringify({checks}));

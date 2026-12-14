@@ -1,0 +1,2 @@
+# V107 — limite da busca espacial
+A grade de tinta limita a busca à área realmente ocupada e usa a busca linear quando a consulta excede o custo da grade ou as coordenadas não cabem em índices inteiros seguros. Evita laços enormes ou sem progresso para raios extremos, mantendo a ordem original e o resultado. 18 comparações isoladas aprovadas. A bateria V106 continua no CI. A falha intermitente do deploy Pages reapareceu mesmo após a confirmação REST; o build padrão e os testes da V106 passaram. Não atribuímos esse erro ao motor de tinta.

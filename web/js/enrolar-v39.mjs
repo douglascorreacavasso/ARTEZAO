@@ -96,9 +96,16 @@ export function encaixarNoCentro(a,b,center,tol=.2){let dx=b[0]-a[0],dz=b[1]-a[1
 // V106: grade XZ da pose atual; preserva a ordem original dos vértices.
 export function criarGradeTinta(p,cel=.085){
  if(!p||p.length%3||!Number.isFinite(cel)||cel<=0)throw Error('Grade de tinta inválida');
- const bins=new Map(),key=(x,z)=>x+':'+z;
- for(let j=0;j<p.length/3;j++){const x=Math.floor(p[3*j]/cel),z=Math.floor(p[3*j+2]/cel);if(!Number.isFinite(x)||!Number.isFinite(z))continue;const k=key(x,z);let b=bins.get(k);if(!b)bins.set(k,b=[]);b.push(j)}
- return {p,buscar(x,z,r){if(![x,z,r].every(Number.isFinite)||r<=0)return [];const a=[];for(let i=Math.floor((x-r)/cel);i<=Math.floor((x+r)/cel);i++)for(let k=Math.floor((z-r)/cel);k<=Math.floor((z+r)/cel);k++){const b=bins.get(key(i,k));if(b)for(const j of b)a.push(j)}return a.sort((a,b)=>a-b)}};
+ const bins=new Map(),key=(x,z)=>x+':'+z,validos=[];
+ let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity,insegura=false;
+ for(let j=0;j<p.length/3;j++){const px=p[3*j],pz=p[3*j+2];if(!Number.isFinite(px)||!Number.isFinite(pz))continue;validos.push(j);const x=Math.floor(px/cel),z=Math.floor(pz/cel);if(!Number.isSafeInteger(x)||!Number.isSafeInteger(z)){insegura=true;continue}minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);const k=key(x,z);let b=bins.get(k);if(!b)bins.set(k,b=[]);b.push(j)}
+ return {p,buscar(x,z,r){if(![x,z,r].every(Number.isFinite)||r<=0||!validos.length)return [];
+ if(insegura)return validos.slice();
+ const a=[],x0=Math.max(minX,Math.floor((x-r)/cel)),x1=Math.min(maxX,Math.floor((x+r)/cel)),z0=Math.max(minZ,Math.floor((z-r)/cel)),z1=Math.min(maxZ,Math.floor((z+r)/cel));
+ if(x0>x1||z0>z1)return [];
+ // Para raios extremos ou uma grade esparsa, percorrer os vértices é mais barato.
+ if((x1-x0+1)*(z1-z0+1)>Math.max(64,bins.size*2))return validos.slice();
+ for(let i=x0;i<=x1;i++)for(let k=z0;k<=z1;k++){const b=bins.get(key(i,k));if(b)for(const j of b)a.push(j)}return a.sort((a,b)=>a-b)}};
 }
 export function tingirCamadas(src,p,x,z,raioMundo=.085,grade=null){let res=[],r2=raioMundo*raioMundo,N=2*src.n,ymax=0;const candidatos=grade?.p===p?grade.buscar(x,z,raioMundo):null;for(let i=0;i<(candidatos?candidatos.length:N);i++){const j=candidatos?candidatos[i]:i;let d=(p[3*j]-x)**2+(p[3*j+2]-z)**2;if(d<r2){res.push({j,d,y:p[3*j+1]});ymax=Math.max(ymax,p[3*j+1])}}// vales das pregas ficam escondidos: recebem pouca tinta e viram os raios brancos do resultado
  const ex=j=>src._expo?Math.pow(src._expo[j%src.n],.9):1;
