@@ -65,6 +65,7 @@ jobs:
           node testes/pose-v102.mjs
           node testes/amarracao-v103.mjs
           node testes/sessao-v104.mjs
+          node testes/quantizacao-v105.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5
