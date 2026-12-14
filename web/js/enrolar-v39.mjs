@@ -232,10 +232,27 @@ export function auditarTriangulos(src,p,{maxPares=1000000,eps=1e-7}={}){
   let node={lo,hi,count:T.length};if(T.length<=8){node.T=T;return node;}let k=0;for(let j=1;j<3;j++)if(hi[j]-lo[j]>hi[k]-lo[k])k=j;
   T.sort((a,b)=>a.lo[k]+a.hi[k]-b.lo[k]-b.hi[k]);let mid=T.length>>1;node.a=build(T.slice(0,mid));node.b=build(T.slice(mid));return node;}
  let pares=0,visitas=0;
+ // Duas faces que cortam os respectivos planos geram dois segmentos
+ // sobre a mesma reta. A intersecção é o comprimento comum, inclusive
+ // quando as extremidades dos segmentos caem exatamente em arestas.
  const edgeCross=(A,B,ds)=>{for(let i=0;i<3;i++){let j=(i+1)%3,d=ds[i],q=ds[j];if(!((d>eps&&q<-eps)||(d<-eps&&q>eps)))continue;
   let a=A.v[i],b=A.v[j],u=d/(d-q),x=a.map((v,k)=>v+(b[k]-v)*u),inside=true;
   for(let k=0;k<3;k++){let z=B.v[k],edge=sub(B.v[(k+1)%3],z),len=Math.hypot(...edge);if(dot(cr(edge,sub(x,z)),B.n)<=eps*len){inside=false;break}}
   if(inside)return true;}return false};
+ const intervalo=(T,ds,axis)=>{
+  let v=[];for(let i=0;i<3;i++){let j=(i+1)%3,d=ds[i],q=ds[j];
+   if(Math.abs(d)<=eps)v.push(dot(T.v[i],axis));
+   if((d>eps&&q<-eps)||(d<-eps&&q>eps)){let u=d/(d-q),a=T.v[i],b=T.v[j];v.push(dot(a.map((x,k)=>x+(b[k]-x)*u),axis));}
+  }return v.length>=2?[Math.min(...v),Math.max(...v)]:null;
+ };
+ const obliqua=(A,B,da,db)=>{
+  const straddle=d=>d.some(x=>x>eps)&&d.some(x=>x<-eps);
+  if(!straddle(da)||!straddle(db))return false; // contato pela borda, não penetração bilateral
+  let axis=cr(A.n,B.n),L=Math.hypot(...axis);if(L<1e-12)return false;
+  axis=axis.map(x=>x/L);
+  let a=intervalo(A,da,axis),b=intervalo(B,db,axis);
+  return !!a&&!!b&&Math.min(a[1],b[1])-Math.max(a[0],b[0])>eps;
+ };
  const coplanar=(A,B)=>{let k=0;for(let j=1;j<3;j++)if(Math.abs(A.n[j])>Math.abs(A.n[k]))k=j;let x=(k+1)%3,y=(k+2)%3;
   for(const T of [A,B])for(let i=0;i<3;i++){let a=T.v[i],b=T.v[(i+1)%3],dx=b[x]-a[x],dy=b[y]-a[y],l=Math.hypot(dx,dy);if(l<=eps)continue;let u=-dy/l,v=dx/l;
    let pa=A.v.map(q=>q[x]*u+q[y]*v),pb=B.v.map(q=>q[x]*u+q[y]*v);
@@ -249,7 +266,7 @@ export function auditarTriangulos(src,p,{maxPares=1000000,eps=1e-7}={}){
   if(da.every(d=>d>eps)||da.every(d=>d<-eps)||db.every(d=>d>eps)||db.every(d=>d<-eps))return null;
   let same=da.every(d=>Math.abs(d)<=eps)&&db.every(d=>Math.abs(d)<=eps);
   // Vizinhos coplanares também podem sobrepor se uma face inverter.
-  if(same?coplanar(A,B):shared<2&&(edgeCross(A,B,da)||edgeCross(B,A,db)))return fail('colisao',pares,[A.id,B.id]);
+  if(same?coplanar(A,B):shared<2&&(obliqua(A,B,da,db)||edgeCross(A,B,da)||edgeCross(B,A,db)))return fail('colisao',pares,[A.id,B.id]);
   return null;
  }
  function walk(A,B){
