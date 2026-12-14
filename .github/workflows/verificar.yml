@@ -66,3 +66,4 @@ jobs:
       - run: node testes/extremos-faixa-v115.mjs
       - run: node testes/lateral-faixa-v116.mjs
       - run: node testes/imersao-camera-v117.mjs
+      - run: node testes/gotas-v118.mjs

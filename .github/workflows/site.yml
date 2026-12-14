@@ -78,6 +78,7 @@ jobs:
           node testes/extremos-faixa-v115.mjs
           node testes/lateral-faixa-v116.mjs
           node testes/imersao-camera-v117.mjs
+          node testes/gotas-v118.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5
