@@ -4,10 +4,10 @@
 // Torcer = o garfo prende o centro e gira; o resto da peça é arrastado pelas próprias ligações
 // e pelo atrito com a mesa, e a mão empurra a borda para o centro. As pregas surgem sozinhas
 // porque o pano não pode encolher — ele tem que subir e dobrar por cima de si mesmo.
-export function criarTecido(src,{espessura=.05,raioGarfo=.07,centro=[0,0]}={}){
+export function criarTecido(src,{espessura=.05,raioGarfo=.07,centro=[0,0],ruido=.0005}={}){
  const n=src.n,P=new Float32Array(3*n),A=new Float32Array(3*n);
  for(let i=0;i<3*n;i++)P[i]=A[i]=src.p[i];
- const h=espessura;for(let i=0;i<n;i++){P[3*i+1]=A[3*i+1]=h*.5+.0005*Math.sin(i*12.9898)} // leve ruído: deixa a flambagem escolher para onde dobrar
+ const h=espessura;for(let i=0;i<n;i++){P[3*i+1]=A[3*i+1]=h*.5+Math.max(0,Number.isFinite(ruido)?ruido:0)*Math.sin(i*12.9898)} // leve ruído: deixa a flambagem escolher para onde dobrar
  const tri=[];for(let k=0;k<src.idx.length;k+=3){const a=src.idx[k],b=src.idx[k+1],c=src.idx[k+2];if(a<n&&b<n&&c<n)tri.push(a,b,c)}
  const ar=new Map(),E=[],Lb=[],D=[];
  const d=(a,b)=>Math.hypot(P[3*a]-P[3*b],P[3*a+2]-P[3*b+2]);
@@ -35,7 +35,7 @@ export function passo(T,dAng,{iter=12,empurra=.0012,atrito=.85,amort=.92}={}){
   // o pano em volta do garfo é arrastado pelo giro (atrito do garfo + mão), cada vez menos longe do centro
   {const g=(T.arrasto??0)*Math.exp(-(r-T.raioGarfo)/((T.alcance??.35)*(1-(T.encurta??0)*Math.min(1,T.angulo/(2*Math.PI)))))*dAng;vx+=-z*g;vz+=x*g}
   P[3*i]+=vx;P[3*i+1]+=vy;P[3*i+2]+=vz;
-  if(T.guia){const g=T.guia,a=alvoGuia(T,i);P[3*i]+=(a[0]-P[3*i])*g.kg;P[3*i+2]+=(a[2]-P[3*i+2])*g.kg;if(a[1]>P[3*i+1])P[3*i+1]+=(a[1]-P[3*i+1])*g.kg*g.ky}
+  if(T.guia){const g=T.guia,a=alvoGuia(T,i),kRamp=g.rampa>0?Math.min(1,Math.abs(T.angulo)/g.rampa):1;P[3*i]+=(a[0]-P[3*i])*g.kg*kRamp;P[3*i+2]+=(a[2]-P[3*i+2])*g.kg*kRamp;if(a[1]>P[3*i+1])P[3*i+1]+=(a[1]-P[3*i+1])*g.kg*kRamp*g.ky}
  }
  for(let it=0;it<iter;it++){
   // comprimento FIXO: não estica e não encolhe (rígido como papel)
@@ -95,7 +95,7 @@ export function guiar(T,{K=8,curva=.9,voltasTot=2.2,final=.4,fecha=.75,deita=.55
  const {P0,centro,n}=T;let R=0;for(let i=0;i<n;i++)R=Math.max(R,Math.hypot(P0[3*i]-centro[0],P0[3*i+2]-centro[1]));
  const Rd=new Float32Array(72);for(let i=0;i<n;i++){const x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],b=((Math.floor((Math.atan2(z,x)+Math.PI)/(2*Math.PI)*72))%72+72)%72;Rd[b]=Math.max(Rd[b],Math.hypot(x,z))}
  for(let k=0;k<3;k++){const c=Rd.slice();for(let b=0;b<72;b++)Rd[b]=Math.max(c[b],(c[(b+71)%72]+c[(b+1)%72])*.5*.98)} // contorno por direção (para arredondar a rosa)
- T.guia={K,curva,voltasTot,final,fecha,deita,alcance,kg,ky,tipo,banda,dens,bolha,offset,R,Rd,redondo:arguments[1]?.redondo??.6,ritmo:arguments[1]?.ritmo??1,out:[0,0,0]};return T.guia}
+ T.guia={K,curva,voltasTot,final,fecha,deita,alcance,kg,ky,tipo,banda,dens,bolha,offset,R,Rd,redondo:arguments[1]?.redondo??.6,ritmo:arguments[1]?.ritmo??1,rampa:arguments[1]?.rampa??0,out:[0,0,0]};return T.guia}
 export function alvoGuia(T,i){
  if(T.guia.tipo==='estrela')return alvoEstrela(T,i);
  const g=T.guia,{P0,centro}=T,x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],r0=Math.hypot(x,z)+1e-6,th0=Math.atan2(z,x);
