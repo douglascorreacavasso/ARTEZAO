@@ -1,0 +1,2 @@
+# V115 — extremos entre amostras
+A seção dos fios já preservava amostras completas, mas um extremo podia ficar entre dois pontos da grade de 0,008. Cada extremo agora contribui conservadoramente aos dois nós vizinhos. A precisão da altura superior usa Float64. Foram testados 30 casos sintéticos de cristas e vales deslocados e repetidas as cinco baterias locais anteriores de amarração. O caminho pode ficar ligeiramente mais afastado do tecido; não certifica todo o volume do tubo, contato com a mesa ou dinâmica contínua. A V114 passou em todos os sete fluxos de CI.

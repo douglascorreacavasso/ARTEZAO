@@ -86,7 +86,7 @@ export const FOLGA_FIO_TIE=.004;
 export function caminhoFaixa(src,p,a,b,level=0){
  if(!src?.idx||!p||p.length%3||src.idx.length%3||!a||!b||a.length!==2||b.length!==2||![...a,...b,level].every(Number.isFinite)||level<0)return null;
  let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(!Number.isFinite(len)||len<.035)return null;dx/=len;dz/=len;
- const ox=a[0]/2+b[0]/2,oz=a[1]/2+b[1]/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1),bottom=new Float64Array(2*M+1).fill(Infinity);
+ const ox=a[0]/2+b[0]/2,oz=a[1]/2+b[1]/2,n=src.n,step=.008,M=400,top=new Float64Array(2*M+1).fill(-1),bottom=new Float64Array(2*M+1).fill(Infinity);
  // Recusa malha corrompida antes de interpolar; a faixa só usa índices válidos.
  for(const j of src.idx)if(!Number.isSafeInteger(j)||j<0||j>=p.length/3)return null;
  for(const v of p)if(!Number.isFinite(v))return null;
@@ -99,6 +99,9 @@ export function caminhoFaixa(src,p,a,b,level=0){
   const segmentos=hits.length===3?[[hits[0],hits[1]],[hits[1],hits[2]],[hits[0],hits[2]]]:[[hits[0],hits.at(-1)]];
   for(const [l,r] of segmentos){
    if(![l.u,r.u,l.y,r.y].every(Number.isFinite))continue;
+   // V115: um extremo entre amostras influencia os dois nós vizinhos.
+   // Assim o segmento interpolado entre eles não perde a crista nem o vale.
+   for(const q of [l,r])for(const s of [Math.floor(q.u/step),Math.ceil(q.u/step)]){if(s<-M||s>M)continue;const j=s+M;top[j]=Math.max(top[j],q.y);bottom[j]=Math.min(bottom[j],q.y)}
    for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y;if(y<bottom[s+M])bottom[s+M]=y;if(r.u===l.u){if(r.y>top[s+M])top[s+M]=r.y;if(r.y<bottom[s+M])bottom[s+M]=r.y}}
   }
  }

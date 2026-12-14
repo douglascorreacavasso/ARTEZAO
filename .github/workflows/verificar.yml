@@ -63,3 +63,4 @@ jobs:
       - run: node testes/perfil-faixa-v112.mjs
       - run: node testes/faixa-coplanar-v113.mjs
       - run: node testes/raio-faixa-v114.mjs
+      - run: node testes/extremos-faixa-v115.mjs
