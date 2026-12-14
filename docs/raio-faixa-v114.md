@@ -1,0 +1,2 @@
+# V114 — folga com espessura do fio
+A margem anterior de 0,010 era menor que o raio de 0,011 do tubo renderizado. A margem mínima passa a ser raio + 0,004, e o motor e a renderização compartilham a constante do raio. Vinte seções planas sintéticas aprovadas, verificando as superfícies superior e inferior. A margem representa afastamento amostral, não uma auditoria volumétrica contínua; o retorno pode permanecer abaixo da mesa. A física do tecido não foi alterada. Todos os sete fluxos da V113 foram aprovados.

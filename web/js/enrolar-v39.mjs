@@ -80,6 +80,9 @@ export function perfilSuperiorFaixa(top,first,last){
  return out;
 }
 
+// V114: a folga deve considerar o raio do tubo, não apenas seu eixo.
+export const RAIO_FIO_TIE=.011;
+export const FOLGA_FIO_TIE=.004;
 export function caminhoFaixa(src,p,a,b,level=0){
  if(!src?.idx||!p||p.length%3||src.idx.length%3||!a||!b||a.length!==2||b.length!==2||![...a,...b,level].every(Number.isFinite)||level<0)return null;
  let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(!Number.isFinite(len)||len<.035)return null;dx/=len;dz/=len;
@@ -101,7 +104,7 @@ export function caminhoFaixa(src,p,a,b,level=0){
  }
  let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
  if(first<0||last-first<5)return null;
- const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];
+ const margin=RAIO_FIO_TIE+FOLGA_FIO_TIE+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];
  const perfil=perfilSuperiorFaixa(top,first,last),up=[];
  if(!perfil.length)return null;
  // Não elimina amostras ímpares: uma crista estreita pode existir apenas nelas.
@@ -112,7 +115,7 @@ export function caminhoFaixa(src,p,a,b,level=0){
  let menor=Infinity;for(let s=first;s<=last;s++)menor=Math.min(menor,bottom[s]);
  const L=P(first-2),Rr=P(last+2),base=Math.min(.006,menor-margin);L[1]=Rr[1]=base;
  let path=[[L[0],up[0][1],L[2]],...up,[Rr[0],up.at(-1)[1],Rr[2]],Rr,L,[L[0],up[0][1],L[2]]];
- return {path,a,b,level,topCount:up.length+2,span:(last-first)*step,folgaInferior:menor-base};
+ return {path,a,b,level,topCount:up.length+2,span:(last-first)*step,folgaInferior:menor-base,raio:RAIO_FIO_TIE,folgaAmostral:margin-RAIO_FIO_TIE};
 }
 
 // Linha da amarração passa a cruzar o centro do rolo quando o risco passa perto dele.
