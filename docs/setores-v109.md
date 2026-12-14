@@ -1,0 +1,2 @@
+# V109 — pintura em setores da espiral
+Pré-calcula os setores e raios para a pose e as amarrações atuais. Cada gota consulta apenas o setor correspondente, mantendo ordem e intensidade dos vértices. Invalida o índice ao reconstruir a malha ou reiniciar. 600 consultas sintéticas com 20 mil vértices comparadas exatamente ao algoritmo anterior. Não altera a geometria; não equivale a medição de FPS ou validação visual.

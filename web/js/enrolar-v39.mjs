@@ -111,6 +111,16 @@ export function tingirCamadas(src,p,x,z,raioMundo=.085,grade=null){let res=[],r2
  const ex=j=>src._expo?Math.pow(src._expo[j%src.n],.9):1;
  return res.map(o=>({u:src.uv[2*o.j],v:src.uv[2*o.j+1],forca:(1-o.d/r2)*(.55+.45*o.y/Math.max(ymax,1e-6))*(.12+.88*ex(o.j))}))}
 
+// V109: setores e raios dependem da pose e dos fios, não da gota.
+export function criarSetoresTinta(pos,uv,center,ties){
+ const cx=center[0],cz=center[1],ang=(a,b)=>Math.atan2(b,a);
+ let lin=ties.map(t=>((ang(t.b[0]-t.a[0],t.b[1]-t.a[1])%Math.PI)+Math.PI)%Math.PI);if(!lin.length)lin=[0,Math.PI/3,2*Math.PI/3];
+ const bordas=[...lin,...lin.map(a=>a+Math.PI)].sort((a,b)=>a-b),fat=a=>{a=((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI);let k=0;while(k<bordas.length&&bordas[k]<=a)k++;return k%bordas.length};
+ const setores=Array.from({length:bordas.length},()=>[]);
+ for(let j=0;j<pos.length/3;j++){const px=pos[3*j]-cx,pz=pos[3*j+2]-cz;setores[fat(ang(px,pz))].push({j,r:Math.hypot(px,pz)})}
+ return {pos,buscar(x,z){const fd=fat(ang(x-cx,z-cz)),rd=Math.hypot(x-cx,z-cz),res=[];for(const o of setores[fd]){const dr=Math.abs(o.r-rd);if(dr>.16)continue;res.push({u:uv[2*o.j],v:uv[2*o.j+1],forca:Math.max(.25,1-dr/.16)})}return res},quantidade(x,z){return setores[fat(ang(x-cx,z-cz))].length}};
+}
+
 // Pinta uma camada sem escurecer por repetição (multiplicar várias vezes a mesma cor vira preto).
 export function pingoCamada(ctx,u,v,color,r,alpha){let x=u*ctx.canvas.width,y=(1-v)*ctx.canvas.height,rad=r*ctx.canvas.width,g=ctx.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,color);g.addColorStop(.5,color);g.addColorStop(1,color+'00');ctx.save();ctx.beginPath();ctx.rect(u<.5?0:ctx.canvas.width/2,0,ctx.canvas.width/2,ctx.canvas.height);ctx.clip();ctx.globalAlpha=alpha;ctx.fillStyle=g;ctx.fillRect(x-rad,y-rad,2*rad,2*rad);ctx.restore()}
 

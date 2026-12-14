@@ -57,3 +57,4 @@ jobs:
       - run: node testes/pintura-v106.mjs
       - run: node testes/grade-v107.mjs
       - run: node testes/pintura-real-v108.mjs
+      - run: node testes/setores-v109.mjs
