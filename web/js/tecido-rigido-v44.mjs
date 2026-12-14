@@ -149,14 +149,25 @@ export function trechoTrilhaEspiral(trilha,k,inicio,fim,kFim){
 }
 // Interpola apenas entre checkpoints vizinhos, mantendo a espessura local.
 // As poses gravadas são recuperadas exatamente; não certifica CCD.
+// Interpolação angular do vetor frente-verso. A interpolação linear de
+// vetores opostos passava por zero e causava um salto de orientação.
+function normalEntre(a,b,t){
+ const la=Math.hypot(...a),lb=Math.hypot(...b);
+ if(la<1e-12||lb<1e-12)return la>1e-12?a.map(x=>x/la):lb>1e-12?b.map(x=>x/lb):[0,1,0];
+ const u=a.map(x=>x/la),v=b.map(x=>x/lb),dot=Math.max(-1,Math.min(1,u.reduce((s,x,k)=>s+x*v[k],0)));
+ if(dot>.999999){const w=u.map((x,k)=>x+(v[k]-x)*t),l=Math.hypot(...w);return w.map(x=>x/l)}
+ let w=v.map((x,k)=>x-dot*u[k]),l=Math.hypot(...w);
+ if(l<1e-12){let k=0;for(let j=1;j<3;j++)if(Math.abs(u[j])<Math.abs(u[k]))k=j;w=u.map((x,j)=>(j===k?1:0)-u[k]*x);l=Math.hypot(...w)}
+ const ang=Math.acos(dot)*t,c=Math.cos(ang),sn=Math.sin(ang);
+ return u.map((x,k)=>x*c+w[k]/l*sn);
+}
 export function interpolarPoseEspiral(S,R,t,espessura){
  if(t<=0)return S.slice();if(t>=1)return R.slice();
  const n=S.length/6,q=new Float32Array(S.length);
- for(let i=0;i<n;i++){let a=3*i,b=3*(i+n),m=[0,0,0],d=[0,0,0];
-  for(let k=0;k<3;k++){m[k]=(S[a+k]+S[b+k])/2+((R[a+k]+R[b+k])/2-(S[a+k]+S[b+k])/2)*t;d[k]=(S[a+k]-S[b+k])+((R[a+k]-R[b+k])-(S[a+k]-S[b+k]))*t}
-  let L=Math.hypot(...d);if(L<1e-6){d=[0,1,0];L=1}
-  const e=Math.max(espessura,Math.hypot(S[a]-S[b],S[a+1]-S[b+1],S[a+2]-S[b+2])*(1-t)+Math.hypot(R[a]-R[b],R[a+1]-R[b+1],R[a+2]-R[b+2])*t)/2;
-  for(let k=0;k<3;k++){q[a+k]=m[k]+d[k]/L*e;q[b+k]=m[k]-d[k]/L*e}
+ for(let i=0;i<n;i++){let a=3*i,b=3*(i+n),m=[0,0,0],d0=[0,0,0],d1=[0,0,0];
+  for(let k=0;k<3;k++){m[k]=(S[a+k]+S[b+k])/2+((R[a+k]+R[b+k])/2-(S[a+k]+S[b+k])/2)*t;d0[k]=S[a+k]-S[b+k];d1[k]=R[a+k]-R[b+k]}
+  const d=normalEntre(d0,d1,t),e=Math.max(espessura,Math.hypot(...d0)*(1-t)+Math.hypot(...d1)*t)/2;
+  for(let k=0;k<3;k++){q[a+k]=m[k]+d[k]*e;q[b+k]=m[k]-d[k]*e}
   const up=Math.max(0,.0045-Math.min(q[a+1],q[b+1]));q[a+1]+=up;q[b+1]+=up;
  }return q;
 }
