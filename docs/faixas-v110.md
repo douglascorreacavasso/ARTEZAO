@@ -1,0 +1,2 @@
+# V110 — amostragem limitada das amarrações
+Valida índices e coordenadas da malha, extremidades do fio e nível antes de calcular a faixa. Limita a iteração ao intervalo existente de 801 amostras, sem percorrer coordenadas fora dele. Dez verificações isoladas, inclusive uma extensão artificial de 2 trilhões de unidades, aprovadas. O recorte já fazia parte do motor; a mudança evita trabalho inútil, não amplia a região física nem certifica ausência de interseção dos fios. A geometria do tecido permanece inalterada.

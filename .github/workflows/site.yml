@@ -70,6 +70,7 @@ jobs:
           node testes/grade-v107.mjs
           node testes/pintura-real-v108.mjs
           node testes/setores-v109.mjs
+          node testes/faixas-v110.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5

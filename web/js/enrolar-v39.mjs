@@ -70,13 +70,18 @@ export function auditarEnrolado(src,p){if(!src||!Number.isSafeInteger(src.n)||sr
 
 // Elástico que abraça o rolo inteiro passando pelo centro (como as faixas radiais do jogo).
 export function caminhoFaixa(src,p,a,b,level=0){
- let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.035)return null;dx/=len;dz/=len;
- const ox=(a[0]+b[0])/2,oz=(a[1]+b[1])/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1);
+ if(!src?.idx||!p||p.length%3||src.idx.length%3||!a||!b||a.length!==2||b.length!==2||![...a,...b,level].every(Number.isFinite)||level<0)return null;
+ let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(!Number.isFinite(len)||len<.035)return null;dx/=len;dz/=len;
+ const ox=a[0]/2+b[0]/2,oz=a[1]/2+b[1]/2,n=src.n,step=.008,M=400,top=new Float32Array(2*M+1).fill(-1);
+ // Recusa malha corrompida antes de interpolar; a faixa só usa índices válidos.
+ for(const j of src.idx)if(!Number.isSafeInteger(j)||j<0||j>=p.length/3)return null;
+ for(const v of p)if(!Number.isFinite(v))return null;
  for(let i=0;i<src.idx.length;i+=3){let ids=[src.idx[i],src.idx[i+1],src.idx[i+2]]; // frente e verso: no rolo o topo pode ser o verso
   let t=ids.map(j=>{let x=p[3*j]-ox,z=p[3*j+2]-oz;return {u:x*dx+z*dz,v:-x*dz+z*dx,y:p[3*j+1]}}),hits=[];
   for(let j=0;j<3;j++){let q=t[j],r=t[(j+1)%3];if(q.v===0)hits.push(q);if(q.v*r.v<0){let k=q.v/(q.v-r.v);hits.push({u:q.u+(r.u-q.u)*k,y:q.y+(r.y-q.y)*k})}}
   if(hits.length<2)continue;hits.sort((x,y)=>x.u-y.u);let l=hits[0],r=hits.at(-1);
-  for(let s=Math.ceil(l.u/step);s<=Math.floor(r.u/step);s++){if(s<-M||s>M)continue;let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y}}
+  if(![l.u,r.u,l.y,r.y].every(Number.isFinite))continue;
+  for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y}}
  let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
  if(first<0||last-first<5)return null;
  const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];

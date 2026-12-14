@@ -58,3 +58,4 @@ jobs:
       - run: node testes/grade-v107.mjs
       - run: node testes/pintura-real-v108.mjs
       - run: node testes/setores-v109.mjs
+      - run: node testes/faixas-v110.mjs
