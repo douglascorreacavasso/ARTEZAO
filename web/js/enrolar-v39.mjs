@@ -90,9 +90,15 @@ export function caminhoFaixa(src,p,a,b,level=0){
  for(let i=0;i<src.idx.length;i+=3){let ids=[src.idx[i],src.idx[i+1],src.idx[i+2]]; // frente e verso: no rolo o topo pode ser o verso
   let t=ids.map(j=>{let x=p[3*j]-ox,z=p[3*j+2]-oz;return {u:x*dx+z*dz,v:-x*dz+z*dx,y:p[3*j+1]}}),hits=[];
   for(let j=0;j<3;j++){let q=t[j],r=t[(j+1)%3];if(q.v===0)hits.push(q);if(q.v*r.v<0){let k=q.v/(q.v-r.v);hits.push({u:q.u+(r.u-q.u)*k,y:q.y+(r.y-q.y)*k})}}
-  if(hits.length<2)continue;hits.sort((x,y)=>x.u-y.u);let l=hits[0],r=hits.at(-1);
-  if(![l.u,r.u,l.y,r.y].every(Number.isFinite))continue;
-  for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y;if(y<bottom[s+M])bottom[s+M]=y}}
+  if(hits.length<2)continue;hits.sort((x,y)=>x.u-y.u);
+  // Uma face coplanar pode ter a crista ou o vale no vértice intermediário.
+  // Amostrar todas as suas arestas, inclusive a que liga os extremos, conserva ambos.
+  const segmentos=hits.length===3?[[hits[0],hits[1]],[hits[1],hits[2]],[hits[0],hits[2]]]:[[hits[0],hits.at(-1)]];
+  for(const [l,r] of segmentos){
+   if(![l.u,r.u,l.y,r.y].every(Number.isFinite))continue;
+   for(let s=Math.max(-M,Math.ceil(l.u/step));s<=Math.min(M,Math.floor(r.u/step));s++){let k=r.u>l.u?(s*step-l.u)/(r.u-l.u):0,y=l.y+(r.y-l.y)*k;if(y>top[s+M])top[s+M]=y;if(y<bottom[s+M])bottom[s+M]=y;if(r.u===l.u){if(r.y>top[s+M])top[s+M]=r.y;if(r.y<bottom[s+M])bottom[s+M]=r.y}}
+  }
+ }
  let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
  if(first<0||last-first<5)return null;
  const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];

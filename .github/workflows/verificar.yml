@@ -61,3 +61,4 @@ jobs:
       - run: node testes/faixas-v110.mjs
       - run: node testes/retorno-faixa-v111.mjs
       - run: node testes/perfil-faixa-v112.mjs
+      - run: node testes/faixa-coplanar-v113.mjs

@@ -1,0 +1,2 @@
+# V113 — seção coplanar da amarração
+Quando um triângulo coincide com o plano do fio, usar somente os dois extremos da seção pode omitir a altura do terceiro vértice. O cálculo passa a incluir as três arestas e os extremos verticais, mantendo os limites de amostragem existentes. Foram aprovados 19 controles sintéticos de cristas, vales e aresta vertical. Não altera a malha do tecido nem certifica o contato do tubo entre amostras ou com a mesa. A V112 teve todos os sete fluxos de CI aprovados.
