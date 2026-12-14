@@ -13,17 +13,20 @@ export function criarTecido(src,{espessura=.05,raioGarfo=.07,centro=[0,0]}={}){
  const d=(a,b)=>Math.hypot(P[3*a]-P[3*b],P[3*a+2]-P[3*b+2]);
  for(let t=0;t<tri.length;t+=3)for(let k=0;k<3;k++){const a=tri[t+k],b=tri[t+(k+1)%3],o=tri[t+(k+2)%3],key=a<b?a*n+b:b*n+a;const prev=ar.get(key);if(prev===undefined){ar.set(key,o);E.push(a,b);Lb.push(d(a,b))}else if(prev>=0){D.push(prev,o,d(prev,o),a,b);ar.set(key,-1)}}
  let soma=0;for(const l of Lb)soma+=l;const Lm=soma/Lb.length;
- const P0=P.slice();
- return {src,n,P,A,P0,tri,E,L:Float32Array.from(Lb),D,Lm,h,raioGarfo,centro,fixo:new Uint8Array(n),angulo:0,grade:new Map()};
+ const P0=P.slice(),fixo=new Uint8Array(n);let nearest=-1,dmin=Infinity,total=0;
+ // A seleção do garfo pertence à malha de repouso, nunca à pose já deformada.
+ for(let i=0;i<n;i++){const r=Math.hypot(P0[3*i]-centro[0],P0[3*i+2]-centro[1]);if(r<dmin){dmin=r;nearest=i}if(r<raioGarfo){fixo[i]=1;total++}}
+ if(!total&&nearest>=0)fixo[nearest]=1;
+ return {src,n,P,A,P0,tri,E,L:Float32Array.from(Lb),D,Lm,h,raioGarfo,centro,fixo,angulo:0,grade:new Map()};
 }
 // Um passo: gira o garfo dAng radianos e resolve as restrições.
 export function passo(T,dAng,{iter=12,empurra=.0012,atrito=.85,amort=.92}={}){
- const {n,P,A,E,L,D,h,centro}=T,cx=centro[0],cz=centro[1],c=Math.cos(dAng),s=Math.sin(dAng);
+ const {n,P,A,E,L,D,h,centro}=T,cx=centro[0],cz=centro[1];
  T.angulo+=dAng;
+ const c=Math.cos(T.angulo),s=Math.sin(T.angulo);
  for(let i=0;i<n;i++){
   const x=P[3*i]-cx,z=P[3*i+2]-cz,r=Math.hypot(x,z);
-  if(T.angulo===dAng&&r<T.raioGarfo)T.fixo[i]=1; // o garfo pega só o pano que estava no centro no começo
-  if(T.fixo[i]){P[3*i]=cx+x*c-z*s;P[3*i+2]=cz+x*s+z*c;P[3*i+1]=Math.min(P[3*i+1],h*.5);A[3*i]=P[3*i];A[3*i+1]=P[3*i+1];A[3*i+2]=P[3*i+2];continue}
+  if(T.fixo[i]){const rx=T.P0[3*i]-cx,rz=T.P0[3*i+2]-cz;P[3*i]=cx+rx*c-rz*s;P[3*i+2]=cz+rx*s+rz*c;P[3*i+1]=h*.5;A[3*i]=P[3*i];A[3*i+1]=P[3*i+1];A[3*i+2]=P[3*i+2];continue}
   let vx=(P[3*i]-A[3*i])*amort,vy=(P[3*i+1]-A[3*i+1])*amort,vz=(P[3*i+2]-A[3*i+2])*amort;
   A[3*i]=P[3*i];A[3*i+1]=P[3*i+1];A[3*i+2]=P[3*i+2];
   vy-=.00028; // gravidade (passo de 1/60 s)
@@ -98,7 +101,7 @@ export function alvoGuia(T,i){
  const g=T.guia,{P0,centro}=T,x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],r0=Math.hypot(x,z)+1e-6,th0=Math.atan2(z,x);
  const f=Math.pow(Math.min(1,Math.abs(T.angulo)/(2*Math.PI*g.voltasTot)),g.ritmo??1),sg=Math.sign(T.angulo)||1,setor=2*Math.PI/g.K;
  const Rdir=g.Rd[((Math.floor((th0+Math.PI)/(2*Math.PI)*72))%72+72)%72]||g.R,rr=r0*(1-g.redondo*f)+g.redondo*f*r0/Rdir*g.R*.8,rho=rr*(1-f*(1-g.final));
- const u=(th0-g.curva*Math.log(r0/.1+1))/setor,fr=u-Math.floor(u),c=f*g.fecha;
+ const u=(th0-sg*g.curva*Math.log(r0/.1+1))/setor,fr=u-Math.floor(u),c=f*g.fecha;
  let th=th0-(fr-.5)*setor*c; // o setor fecha em direção à sua linha do meio (sanfona)
  const a=r0*setor,b=rho*setor*(1-c),alt=.5*Math.sqrt(Math.max(0,a*a-b*b))*(1-2*Math.abs(fr-.5));
  let y=alt*(1-g.deita*f);th+=sg*g.deita*f*alt/(rho+.02); // a prega deita no sentido do giro
@@ -113,7 +116,7 @@ function alvoEstrela(T,i){
  const g=T.guia,{P0,centro}=T,x=P0[3*i]-centro[0],z=P0[3*i+2]-centro[1],r0=Math.hypot(x,z)+1e-6,th0=Math.atan2(z,x);
  const f=Math.pow(Math.min(1,Math.abs(T.angulo)/(2*Math.PI*g.voltasTot)),g.ritmo??1),sg=Math.sign(T.angulo)||1,setor=2*Math.PI/g.K;
  const Rdir=g.Rd[((Math.floor((th0+Math.PI)/(2*Math.PI)*72))%72+72)%72]||g.R,rr=r0*(1-g.redondo*f)+g.redondo*f*r0/Rdir*g.R*.8,rho=rr*(1-f*(1-g.final));
- const base=g.offset+g.curva*Math.log(r0/.1+1),u=(th0-base)/setor,k=Math.round(u),d=(u-k)*setor,ad=Math.abs(d),bh=g.banda*setor/2,c=f*g.fecha;
+ const base=sg*(g.offset+g.curva*Math.log(r0/.1+1)),u=(th0-base)/setor,k=Math.round(u),d=(u-k)*setor,ad=Math.abs(d),bh=g.banda*setor/2,c=f*g.fecha;
  const bn=bh*(1-c),lo=setor/2-bh,ln=setor/2-bn; // larguras (ângulo) antes/depois: banda encolhe, parte solta ocupa o resto da fatia
  let dn,y;
  if(ad<bh){dn=Math.sign(d)*ad*(1-c);const s=ad/bh*g.dens,tri=1-2*Math.abs(s-Math.floor(s)-.5),a=r0*bh/g.dens,b=rho*bn/g.dens;y=.5*Math.sqrt(Math.max(0,a*a-b*b))*tri}
