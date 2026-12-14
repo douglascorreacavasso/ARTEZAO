@@ -1,0 +1,2 @@
+# V97 — coerência da sessão de torção
+Quando o alvo de dobra diminui ou o sentido muda, o solver é recriado a partir da malha original; evita manter uma pose antiga com indicador menor. O avanço mantém os lotes existentes por quadro. O desenrolamento posterior e o rolo concêntrico não foram alterados. Sete casos unitários aprovados nesta revisão. Não certifica colisões durante a torção física; a auditoria de poses continua necessária.
