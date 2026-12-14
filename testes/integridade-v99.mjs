@@ -1,0 +1,2 @@
+import {auditarEnrolado} from '../web/js/enrolar-v39.mjs';
+const src={n:1,idx:[]},good=[0,.1,0,0,.06,0];if(!auditarEnrolado(src,good).ok)throw Error('pose válida recusada');for(const [s,p] of [[null,good],[{n:0,idx:[]},[]],[src,[]],[src,[...good,1]],[src,[0,.1,0,0,NaN,0]],[src,[0,.1,0,0,.1,0]],[src,[0,.04,0,0,0,0]]])if(auditarEnrolado(s,p).ok)throw Error('pose inválida aprovada');console.log('8 verificações de integridade aprovadas');

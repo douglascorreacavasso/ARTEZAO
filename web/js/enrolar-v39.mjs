@@ -66,7 +66,7 @@ export function apertarFaixas(src,p,ties){if(!ties.length)return p;let q=p.slice
 
 // Auditoria do enrolado: valores finitos, espessura preservada, nada abaixo da mesa.
 // Auditoria local de espessura e mesa; não certifica colisões entre triângulos.
-export function auditarEnrolado(src,p){let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(Math.min(p[3*i+1],p[3*(i+n)+1])<.004-1e-7||!Number.isFinite(t)||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:null,faces:src.idx.length/3}}
+export function auditarEnrolado(src,p){if(!src||!Number.isSafeInteger(src.n)||src.n<1||!src.idx||!p||p.length!==6*src.n)return {ok:false,min:0,inv:1,cross:null,faces:0};let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(Math.min(p[3*i+1],p[3*(i+n)+1])<.004-1e-7||!Number.isFinite(t)||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:null,faces:src.idx.length/3}}
 
 // Elástico que abraça o rolo inteiro passando pelo centro (como as faixas radiais do jogo).
 export function caminhoFaixa(src,p,a,b,level=0){

@@ -1,0 +1,2 @@
+# V99 — integridade da malha e pausa da torção
+O auditor rejeita origem incompleta, número de vértices incoerente ou coordenadas insuficientes antes de percorrer os pares. A câmera pausa os lotes pendentes da espiral e retoma o alvo ao voltar à dobra; a pose existente não é recalculada durante a câmera. A bateria de progresso V97 entra também na distribuição. Oito casos isolados de integridade aprovados; a interação de câmera precisa de homologação no navegador, e não há certificação de colisões contínuas.
