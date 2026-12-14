@@ -54,3 +54,4 @@ jobs:
       - run: node testes/amarracao-v103.mjs
       - run: node testes/sessao-v104.mjs
       - run: node testes/quantizacao-v105.mjs
+      - run: node testes/pintura-v106.mjs

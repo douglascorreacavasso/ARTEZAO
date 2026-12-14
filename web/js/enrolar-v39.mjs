@@ -93,7 +93,14 @@ export function caminhoFaixa(src,p,a,b,level=0){
 export function encaixarNoCentro(a,b,center,tol=.2){let dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);if(L<1e-6)return [a,b];dx/=L;dz/=L;let vx=center[0]-a[0],vz=center[1]-a[1],t=vx*dx+vz*dz,px=a[0]+t*dx-center[0],pz=a[1]+t*dz-center[1];if(Math.hypot(px,pz)>tol)return [a,b];let h=Math.max(L/2,.5);return [[center[0]-dx*h,center[1]-dz*h],[center[0]+dx*h,center[1]+dz*h]]}
 
 // Tinta atravessa as camadas empilhadas sob a gota (como o corante encharca o rolo).
-export function tingirCamadas(src,p,x,z,raioMundo=.085){let res=[],r2=raioMundo*raioMundo,N=2*src.n,ymax=0;for(let j=0;j<N;j++){let d=(p[3*j]-x)**2+(p[3*j+2]-z)**2;if(d<r2){res.push({j,d,y:p[3*j+1]});ymax=Math.max(ymax,p[3*j+1])}}// vales das pregas ficam escondidos: recebem pouca tinta e viram os raios brancos do resultado
+// V106: grade XZ da pose atual; preserva a ordem original dos vértices.
+export function criarGradeTinta(p,cel=.085){
+ if(!p||p.length%3||!Number.isFinite(cel)||cel<=0)throw Error('Grade de tinta inválida');
+ const bins=new Map(),key=(x,z)=>x+':'+z;
+ for(let j=0;j<p.length/3;j++){const x=Math.floor(p[3*j]/cel),z=Math.floor(p[3*j+2]/cel);if(!Number.isFinite(x)||!Number.isFinite(z))continue;const k=key(x,z);let b=bins.get(k);if(!b)bins.set(k,b=[]);b.push(j)}
+ return {p,buscar(x,z,r){if(![x,z,r].every(Number.isFinite)||r<=0)return [];const a=[];for(let i=Math.floor((x-r)/cel);i<=Math.floor((x+r)/cel);i++)for(let k=Math.floor((z-r)/cel);k<=Math.floor((z+r)/cel);k++){const b=bins.get(key(i,k));if(b)for(const j of b)a.push(j)}return a.sort((a,b)=>a-b)}};
+}
+export function tingirCamadas(src,p,x,z,raioMundo=.085,grade=null){let res=[],r2=raioMundo*raioMundo,N=2*src.n,ymax=0;const candidatos=grade?.p===p?grade.buscar(x,z,raioMundo):null;for(let i=0;i<(candidatos?candidatos.length:N);i++){const j=candidatos?candidatos[i]:i;let d=(p[3*j]-x)**2+(p[3*j+2]-z)**2;if(d<r2){res.push({j,d,y:p[3*j+1]});ymax=Math.max(ymax,p[3*j+1])}}// vales das pregas ficam escondidos: recebem pouca tinta e viram os raios brancos do resultado
  const ex=j=>src._expo?Math.pow(src._expo[j%src.n],.9):1;
  return res.map(o=>({u:src.uv[2*o.j],v:src.uv[2*o.j+1],forca:(1-o.d/r2)*(.55+.45*o.y/Math.max(ymax,1e-6))*(.12+.88*ex(o.j))}))}
 

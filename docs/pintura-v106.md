@@ -1,0 +1,2 @@
+# V106 — busca espacial da tinta
+O rolo usa grade espacial XZ para localizar vértices próximos à gota. A ordem original dos vértices é mantida, preservando o resultado da pintura. A grade é descartada quando a geometria muda e ao reiniciar. 500 consultas sintéticas com 20 mil vértices comparadas exatamente ao método anterior; não é benchmark de FPS nem certificação visual. A pintura em espiral e as trajetórias experimentais permanecem inalteradas.
