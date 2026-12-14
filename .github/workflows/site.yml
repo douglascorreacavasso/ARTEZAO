@@ -72,6 +72,7 @@ jobs:
           node testes/setores-v109.mjs
           node testes/faixas-v110.mjs
           node testes/retorno-faixa-v111.mjs
+          node testes/perfil-faixa-v112.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5

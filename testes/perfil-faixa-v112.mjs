@@ -1,0 +1,3 @@
+import {perfilSuperiorFaixa,caminhoFaixa} from '../web/js/enrolar-v39.mjs';
+let n=0;for(const [p,a,b,r] of [[[.1,.8,.1],0,2,[.1,.8,.1]],[[.1,-1,-1,.7],0,3,[.1,.7,.7,.7]],[[.7,-1,.1],0,2,[.7,.7,.1]],[[.1,.2,.3],1,2,[.2,.3]],[[.1,NaN,.4],0,2,[.1,.4,.4]],[[.1,-1],0,1,[]],[[.1],0,2,[]]]){if(JSON.stringify(perfilSuperiorFaixa(p,a,b))!==JSON.stringify(r))throw Error('perfil incorreto');n++}
+const src={idx:[0,1,2,0,2,3,4,6,5,4,7,6],n:4};const p=[-1,.2,-1,1,.2,-1,1,.2,1,-1,.2,1,-1,.1,-1,1,.1,-1,1,.1,1,-1,.1,1];const r=caminhoFaixa(src,p,[-1,0],[1,0]);if(!r||r.topCount<250||r.path.length>806||!r.path.flat().every(Number.isFinite))throw Error('faixa inválida');n++;console.log(JSON.stringify({checks:n,topCount:r.topCount}));

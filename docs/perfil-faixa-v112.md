@@ -1,0 +1,2 @@
+# V112 — cristas da amarração
+O retorno superior antes descartava uma amostra a cada duas, podendo ignorar uma crista estreita. Agora mantém todas as amostras e interpola lacunas conservadoramente pela maior altura das bordas. Oito verificações isoladas aprovadas, incluindo um perfil com pico estreito e uma seção geométrica. A malha do tecido não muda. A margem inferior da V111 é mantida. Mais pontos no caminho podem elevar o custo da geração de fios; o limite de segmentos do tubo permanece. Não certifica colisão do tubo completo entre amostras nem contato com a mesa.

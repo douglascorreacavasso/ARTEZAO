@@ -69,6 +69,17 @@ export function apertarFaixas(src,p,ties){if(!ties.length)return p;let q=p.slice
 export function auditarEnrolado(src,p){if(!src||!Number.isSafeInteger(src.n)||src.n<1||!src.idx||!p||p.length!==6*src.n)return {ok:false,min:0,inv:1,cross:null,faces:0};let n=src.n,min=Infinity,bad=0;for(let i=0;i<n;i++){let t=Math.hypot(p[3*i]-p[3*(i+n)],p[3*i+1]-p[3*(i+n)+1],p[3*i+2]-p[3*(i+n)+2]);min=Math.min(min,t);if(Math.min(p[3*i+1],p[3*(i+n)+1])<.004-1e-7||!Number.isFinite(t)||!Number.isFinite(p[3*i])||!Number.isFinite(p[3*i+1])||!Number.isFinite(p[3*i+2]))bad++}return {ok:bad===0&&min>=ESPESSURA-1e-7,min,inv:bad,cross:null,faces:src.idx.length/3}}
 
 // Elástico que abraça o rolo inteiro passando pelo centro (como as faixas radiais do jogo).
+// V112: conserva todas as cristas amostradas e preenche lacunas pela maior borda.
+export function perfilSuperiorFaixa(top,first,last){
+ if(!top||!Number.isSafeInteger(first)||!Number.isSafeInteger(last)||first<0||last<first||last>=top.length||!Number.isFinite(top[first])||!Number.isFinite(top[last])||top[first]<0||top[last]<0)return [];
+ const out=[];let prev=top[first],s=first;
+ while(s<=last){if(Number.isFinite(top[s])&&top[s]>=0){prev=top[s];out.push(prev);s++;continue}
+  let k=s;while(k<=last&&(!Number.isFinite(top[k])||top[k]<0))k++;
+  const y=Math.max(prev,k<=last?top[k]:prev);while(s<k){out.push(y);s++}
+ }
+ return out;
+}
+
 export function caminhoFaixa(src,p,a,b,level=0){
  if(!src?.idx||!p||p.length%3||src.idx.length%3||!a||!b||a.length!==2||b.length!==2||![...a,...b,level].every(Number.isFinite)||level<0)return null;
  let dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(!Number.isFinite(len)||len<.035)return null;dx/=len;dz/=len;
@@ -85,8 +96,10 @@ export function caminhoFaixa(src,p,a,b,level=0){
  let first=-1,last=-1;for(let s=0;s<=2*M;s++)if(top[s]>=0){if(first<0)first=s;last=s}
  if(first<0||last-first<5)return null;
  const margin=.010+Math.min(level,16)*.002,P=s=>[ox+(s-M)*step*dx,0,oz+(s-M)*step*dz];
- let up=[],prev=top[first];
- for(let s=first;s<=last;s++){let y=top[s]>=0?top[s]:prev;prev=y;if((s-first)%2&&s!==last)continue;let q=P(s);q[1]=y+margin;up.push(q)}
+ const perfil=perfilSuperiorFaixa(top,first,last),up=[];
+ if(!perfil.length)return null;
+ // Não elimina amostras ímpares: uma crista estreita pode existir apenas nelas.
+ for(let s=first;s<=last;s++){let q=P(s);q[1]=perfil[s-first]+margin;up.push(q)}
  // suaviza picos isolados (o elástico estica por cima das cristas)
  for(let it=0;it<2;it++)for(let j=1;j<up.length-1;j++)up[j][1]=Math.max(up[j][1],(up[j-1][1]+up[j+1][1])/2);
  // A volta inferior acompanha a menor altura observada, sem cruzar a face inferior.
