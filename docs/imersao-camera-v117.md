@@ -1,0 +1,2 @@
+# V117 — estabilidade da imersão e dos gestos
+O redimensionamento e o zoom não redefinem a altura da peça ou a visibilidade da mesa durante a imersão. A troca de ferramenta durante a lavagem é bloqueada com aviso, mantendo a etapa atual. Cancelamentos de ponteiros secundários não interrompem o gesto ativo. Reiniciar limpa o indicador de conclusão. 14 verificações isoladas aprovadas. A física do tecido e as receitas permanecem inalteradas; não é homologação visual da lavagem, nem teste real multitoque. Todos os sete fluxos da V116 passaram.
