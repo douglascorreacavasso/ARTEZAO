@@ -60,6 +60,7 @@ jobs:
           node testes/espiral-progresso-v97.mjs
           node testes/integridade-v99.mjs
           node testes/etapas-v100.mjs
+          node testes/gestos-v101.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5

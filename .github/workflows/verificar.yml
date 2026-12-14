@@ -49,3 +49,4 @@ jobs:
       - run: node testes/espiral-progresso-v97.mjs
       - run: node testes/integridade-v99.mjs
       - run: node testes/etapas-v100.mjs
+      - run: node testes/gestos-v101.mjs

@@ -1,0 +1,2 @@
+# V101 — controle reversível do enrolamento
+Durante a dobra do rolo, o deslocamento para baixo avança e o deslocamento para cima retorna. A etapa de abrir continua aceitando ambos os sentidos, como antes. O primeiro deslocamento da espiral passa a usar a posição inicial real do ponteiro. O teste unitário cobre limites, deslocamentos reversíveis e valores inválidos: 1010 verificações. Não altera a geometria e não mede fidelidade visual ou colisões contínuas. A escolha de direção vertical é explicitada na interface.
