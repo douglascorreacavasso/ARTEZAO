@@ -3,7 +3,7 @@ import {listarMotores,carregarTrajetoria,poseTrajetoria,fonteTrajetoria,checarPo
 import {dobrarLimitado,dobrarSeguro,fronteira,caminhoAmarracao,deltaEspiral,ESPESSURA,comprimirPregas,auditarTecido} from './tecido-seguro-v37.mjs';
 import {malhaDensa,enrolarEspiral,auditarEnrolado,caminhoFaixa,encaixarNoCentro,tingirCamadas,pingoCamada,apertarFaixas,enrolarRolo,auditarCortesRolo,auditarTriangulos,prontoParaAmarrar,sombraDobras,enrolarEspiralV43,sombraV43} from './enrolar-v39.mjs';
 import {OrbitControls} from '../vendor/three/addons/controls/OrbitControls.js';
-import {criarTecido,passo as passoRigido,malhaSolida,guiar,medir as medirRigido} from './tecido-rigido-v44.mjs';
+import {criarTecido,passo as passoRigido,malhaSolida,guiar,medir as medirRigido,criarTrilhaEspiral,guardarPoseEspiral,trechoTrilhaEspiral,interpolarPoseEspiral} from './tecido-rigido-v44.mjs';
 // V47: espiral com malha RÍGIDA (não estica) guiada por vincos em espiral. Parâmetros escolhidos comparando com os 7 quadros do jogo (lab/sim-v47.html).
 export const CFG_RIGIDO_V47={espessura:.06,raioGarfo:.05,dobra:.1,iter:24,atrito:.5,amort:.5,dAng:.025,passos:600,guia:{K:8,curva:.9,voltasTot:2.2,final:.5,fecha:.9,deita:.35,alcance:.25,ritmo:.6,redondo:.7,kg:.55,ky:.25,rampa:2,refinoFinal:8}};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -31,15 +31,11 @@ try{renderer=new T.WebGLRenderer({antialias:true});renderer.toneMapping=T.ACESFi
 function fit(){let reveal=mode==='reveal'||mode==='camera'&&lastMode==='reveal';let top=!reveal&&mode!=='camera';mesh.position.x=0;mesh.visible=true;mesh.position.y=reveal?.70:0;mesh.rotation.x=reveal?Math.PI/2:0;table.visible=!reveal;for(let stain of stains)stain.visible=!reveal;camera.aspect=Math.max(.1,stage.clientWidth/Math.max(1,stage.clientHeight));let radius=Math.max(fold>.5&&!reveal?.3:.6,geo.boundingSphere.radius),limit=Math.min(camera.aspect,1),dist=Math.max(fold>.5&&!reveal?1.25:2.0,radius/(Math.tan(camera.fov*Math.PI/360)*limit)*1.32)/zoom;let target=new T.Vector3(0,reveal?.70:.12,0);camera.up.set(0,top?0:1,top?-1:0);if(top){camera.position.set(0,target.y+dist,0);camera.lookAt(target);}else{camera.position.set(Math.sin(viewAngle)*dist*(reveal?1:.53),target.y+dist*(reveal?.18:.85),Math.cos(viewAngle)*dist*(reveal?1:.53));camera.lookAt(target);}camera.updateProjectionMatrix();camera.updateMatrixWorld();if(ctrl){ctrl.target.copy(target);ctrl.minDistance=Math.max(1.2,radius*1.45);ctrl.maxDistance=Math.max(9,dist*1.7);if(!top)ctrl.update()}scene.updateMatrixWorld(true);stage.dataset.camera=top?'superior':reveal?'apresentacao':'orbital';}
 function resize(){if(!alive||!canvas)return;let w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);if(renderer)renderer.setSize(w,h,false);else{canvas.width=w;canvas.height=h}fit();dirty=true}
 function espiralRigida(f){const C=CFG_RIGIDO_V47,plano=planoPassosEspiral(rig,f,foldSign,C.passos);
- if(!rig||(mode==='fold'&&plano.recriar)){rig=criarTecido(source,{espessura:C.espessura,raioGarfo:C.raioGarfo,centro:center,ruido:0});rig.rigidezDobra=C.dobra;rig.arrasto=0;guiar(rig,C.guia);rig.k=0;rig.f=0;rig.dir=plano.dir;rig.snap=null}
- if(mode!=='fold'&&rig.k>0){if(!rig.snap){/* A pose aceita já foi calculada em lotes; nunca finalize centenas de passos na UI. */rig.snap=malhaSolida(rig).slice();rig.fs=Math.max(.001,rig.f)}const t=clamp(f/rig.fs,0,1),S=source.p,R=rig.snap,n=source.n,q=new Float32Array(R.length);
-  // abre interpolando o MEIO do pano e a direção frente-verso (a espessura nunca some no caminho)
-  for(let i=0;i<n;i++){let a=3*i,b=3*(i+n),m=[0,0,0],d=[0,0,0];for(let k=0;k<3;k++){m[k]=(S[a+k]+S[b+k])/2+((R[a+k]+R[b+k])/2-(S[a+k]+S[b+k])/2)*t;d[k]=(S[a+k]-S[b+k])+((R[a+k]-R[b+k])-(S[a+k]-S[b+k]))*t}
-   let L=Math.hypot(d[0],d[1],d[2]);if(L<1e-6){d=[0,1,0];L=1}const e=Math.max(ESPESSURA*1.02,Math.hypot(S[a]-S[b],S[a+1]-S[b+1],S[a+2]-S[b+2])*(1-t)+Math.hypot(R[a]-R[b],R[a+1]-R[b+1],R[a+2]-R[b+2])*t)/2;
-   for(let k=0;k<3;k++){q[a+k]=m[k]+d[k]/L*e;q[b+k]=m[k]-d[k]/L*e}if(Math.min(q[a+1],q[b+1])<.0045){const up=.0045-Math.min(q[a+1],q[b+1]);q[a+1]+=up;q[b+1]+=up}}
-  return q}
+ if(!rig||(mode==='fold'&&plano.recriar)){rig=criarTecido(source,{espessura:C.espessura,raioGarfo:C.raioGarfo,centro:center,ruido:0});rig.rigidezDobra=C.dobra;rig.arrasto=0;guiar(rig,C.guia);rig.k=0;rig.f=0;rig.dir=plano.dir;rig.snap=null;rig.trilha=criarTrilhaEspiral(C.passos,source.p.length,matchMedia('(pointer:coarse)').matches?4*1024*1024:8*1024*1024)}
+ if(mode!=='fold'&&rig.k>0){if(!rig.snap){/* A pose aceita já foi calculada em lotes; nunca finalize centenas de passos na UI. */rig.snap=malhaSolida(rig).slice();rig.fs=Math.max(.001,rig.f)}const trecho=trechoTrilhaEspiral(rig.trilha,clamp(f/rig.fs,0,1)*rig.k,source.p,rig.snap,rig.k);
+  return interpolarPoseEspiral(trecho.a,trecho.b,trecho.t,ESPESSURA*1.02)}
  rig.snap=null;rig.fAlvo=f;const alvo=plano.alvo,t0=performance.now();
- while(rig.k<alvo&&performance.now()-t0<12){passoRigido(rig,C.dAng*rig.dir,{iter:C.iter,empurra:0,atrito:C.atrito,amort:C.amort});rig.k++}
+ while(rig.k<alvo&&performance.now()-t0<12){passoRigido(rig,C.dAng*rig.dir,{iter:C.iter,empurra:0,atrito:C.atrito,amort:C.amort});rig.k++;if(rig.k%rig.trilha.intervalo===0)guardarPoseEspiral(rig.trilha,rig.k,malhaSolida(rig))}
  rig.f=rig.k/C.passos;if(rig.k<alvo&&!rigPend)rigPend=requestAnimationFrame(()=>{rigPend=0;if(alive&&mode==='fold')rebuild()});
  return malhaSolida(rig)}
 let roloPendente=false;
