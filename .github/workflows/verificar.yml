@@ -44,3 +44,5 @@ jobs:
       - run: node testes/camiseta-v91.mjs
       - run: node testes/catalogo-v93.mjs
       - run: node testes/carregamento-v94.mjs
+      - run: node testes/espiral-v95.mjs
+      - run: node testes/tiedye-v96.mjs

@@ -1,0 +1,2 @@
+# V96 — estabilidade da prévia e lavagem
+A prévia Canvas mantém os pixels da textura entre quadros que não alteraram a tinta; invalida por identidade da tela ou versão da textura Three.js. Não muda resolução, geometria ou UV. Reiniciar/sair cancela o callback de lavagem, evitando acesso a objetos já descartados. Teste isolado: 10.000 reaproveitamentos, quatro leituras reais no simulador, dois callbacks antigos bloqueados. O teste da estrela/espiral V95 passa a integrar o CI. Não mede FPS real nem garante ausência de colisões da espiral física.

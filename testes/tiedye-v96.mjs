@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {criarLeituraTextura,criarTemporizadorLavagem} from '../web/js/tiedye-v35.mjs';
+let reads=0;const make=()=>({width:4,height:4,getContext:()=>({getImageData:()=>({data:[++reads]})})});
+const a=make(),b=make(),c=criarLeituraTextura();
+assert.equal(c.ler(a,1)[0],1);for(let i=0;i<10000;i++)assert.equal(c.ler(a,1)[0],1);
+assert.equal(c.ler(a,2)[0],2);assert.equal(c.ler(b,2)[0],3);c.limpar();assert.equal(c.ler(b,2)[0],4);
+let id=0,executados=0,tasks=new Map();const timer=criarTemporizadorLavagem(fn=>{tasks.set(++id,fn);return id},()=>{});
+timer.iniciar(()=>executados++,2450);const antigo=tasks.get(id);timer.parar();antigo();assert.equal(executados,0);
+timer.iniciar(()=>executados++,2450);const anterior=tasks.get(id);timer.iniciar(()=>executados++,2450);anterior();assert.equal(executados,0);tasks.get(id)();assert.equal(executados,1);
+console.log(JSON.stringify({leituras:reads,reusos:10000,lavagensValidas:executados,callbacksObsoletosBloqueados:2}));

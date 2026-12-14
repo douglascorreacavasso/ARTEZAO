@@ -55,6 +55,8 @@ jobs:
           node testes/camiseta-v91.mjs
           node testes/catalogo-v93.mjs
           node testes/carregamento-v94.mjs
+          node testes/espiral-v95.mjs
+          node testes/tiedye-v96.mjs
       - name: Montar só o que o jogo precisa (index + web)
         run: mkdir -p _site && cp -r index.html .nojekyll web _site/
       - uses: actions/configure-pages@v5
