@@ -1,0 +1,2 @@
+import {linhasAmarracaoEquivalentes} from '../web/js/tiedye-v35.mjs';
+const a={a:[0,-1],b:[0,1]};let checks=0;for(const [b,expected] of [[{a:[0,1],b:[0,-1]},true],[{a:[0,-2],b:[0,2]},true],[{a:[.01,-1],b:[.01,1]},true],[{a:[.05,-1],b:[.05,1]},false],[{a:[-1,0],b:[1,0]},false],[{a:[0,0],b:[0,0]},false],[null,false]]){if(linhasAmarracaoEquivalentes(a,b)!==expected)throw Error('linha inesperada');checks++}console.log(JSON.stringify({checks}));

@@ -1,0 +1,2 @@
+# V103 — integridade das amarrações
+O cadastro de fios rejeita linhas coincidentes ou quase coincidentes (tolerância espacial de 0,022 e angular de 0,035 em seno). Só registra no histórico após reconstrução válida e existência de uma malha de fio. A confirmação conta fios visíveis, não apenas registros. Referências antigas de malha são limpas ao reconstruir. Sete casos unitários de equivalência aprovados; a interação completa ainda precisa de teste visual. Não altera a física do tecido nem certifica colisões contínuas.
