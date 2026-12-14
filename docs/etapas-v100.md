@@ -1,0 +1,2 @@
+# V100 — transições da bancada
+Os botões e controles da etapa são desabilitados durante os 600 ms de confirmação. A confirmação valida sessão, etapa e transição antes de executar; movimentos pendentes não modificam a peça nesse intervalo. Evita duplo registro de enrolamento/desenrolamento e ações fora da etapa. 36 combinações unitárias aprovadas. Nenhuma mudança no motor geométrico. A interação real de clique duplo fica para homologação no navegador.

@@ -1,0 +1,2 @@
+import {comandoEtapaPermitido} from '../web/js/tiedye-v35.mjs';
+let checks=0;for(const alive of [true,false])for(const transition of [0,123])for(const mode of ['fold','tie','paint'])for(const esperado of ['fold','tie','paint']){const actual=comandoEtapaPermitido({alive,transition,mode,esperado});if(actual!==(alive&&transition===0&&mode===esperado))throw Error('Comando indevido');checks++}console.log(JSON.stringify({checks}));
