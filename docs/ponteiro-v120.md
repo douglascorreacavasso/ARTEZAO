@@ -1,0 +1,2 @@
+# V120 — estabilidade dos gestos
+A projeção de ponteiros valida dimensões da área e coordenadas finitas, inclusive durante redimensionamento ou ocultação da bancada. Captura do ponteiro só ocorre após confirmar o gesto, e falhas de captura não iniciam a operação. Ponteiros secundários não deslocam a bisnaga durante outro gesto ativo. Não há mudança da física ou densidade da malha. Treze controles isolados aprovados; toque real e rotação do celular ainda precisam de homologação. Todos os sete fluxos da V119 passaram.
