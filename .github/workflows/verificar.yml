@@ -69,3 +69,4 @@ jobs:
       - run: node testes/gotas-v118.mjs
       - run: node testes/cache-canvas-v119.mjs
       - run: node testes/ponteiro-v120.mjs
+      - run: node testes/captura-v121.mjs
