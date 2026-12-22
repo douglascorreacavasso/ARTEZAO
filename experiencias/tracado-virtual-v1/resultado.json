@@ -1,0 +1,28 @@
+{
+  "treino": 90,
+  "experiencias_grafo": 90,
+  "nos": 571,
+  "arestas": 566,
+  "assertivas": 9,
+  "reserva": {
+    "n": 80,
+    "nativo_mae": 2.8896884884943587e-13,
+    "repeticao_historica_mae": 1.8531842727043116e-13,
+    "aprendiz_so_com_opt_in_mae": 2.8896884884943587e-13,
+    "max_erro_nativo": 1.7053025658242404e-12,
+    "abstencoes": {
+      "residuo_imaterial_ou_modelo_invalido": 80
+    }
+  },
+  "estresse": {
+    "n": 45,
+    "nativo_mae": 1.1978566287022354e-13,
+    "repeticao_historica_mae": 2.6361135496699723e-13,
+    "aprendiz_so_com_opt_in_mae": 1.1978566287022354e-13,
+    "max_erro_nativo": 1.4495071809506044e-12,
+    "abstencoes": {
+      "sem_suporte_na_configuracao": 45
+    }
+  },
+  "gate": "não promover: regra nativa já coincide com traçado virtual no conjunto observado"
+}
