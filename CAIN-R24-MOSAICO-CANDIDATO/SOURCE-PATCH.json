@@ -1,0 +1,31 @@
+{
+  "schema": "artezao-r24-overlay/1",
+  "baseline_version": "37.0.1",
+  "candidate_version": "37.0.2",
+  "changed": {
+    "js/app.js": {
+      "before_sha": "5c2d2ba951d843f203992a6d44efb8b2414c0436993593af104221c726de11e1",
+      "after_sha": "bf4fee61a5c6a2c447d4e985221d4c6f59dffad8f13f9ed26c9715c734f04402"
+    },
+    "sw.js": {
+      "before_sha": "43bcc58290438c6cd4f870c47a72792d4266d1fe67f658f3c573b776210fd864",
+      "after_sha": "87789017e0b04ee87e8ed29dd78851a7d0c7c63a4ea1d76121917c98fddde1d1"
+    }
+  },
+  "new_source": {
+    "js/creative-mosaico-r24.mjs": "ced9479b25d3f0ba1c753dd7b8ca05997d80ab9590f4d574f9112d32186e3dee",
+    "js/mosaic-r24-planner-pins.json": "20561d08aa184f191801ef0b12dbd7d5addbddf835e632c8558bc9e809964d5f",
+    "js/mosaic-r24-planner.mjs": "322e6896d85db307c7cc30bf36ebcf1b584a1c1b8bf6c1d9cc315453a496c301"
+  },
+  "r19_module_sha": "c5ecd278180f25ab500d7095ccb6c8ff376e01abd001713fb3e841df194a8811",
+  "launcher_sha": "5569539f82830af79563a607dd88bd95f9631246560e495ed69a57630e41dde8",
+  "icon_sha": "23138acc4214ed49b71dbd246f61f0f628e72f55e051226c197284b51773499d",
+  "package_files": {
+    "setup.ico": "23138acc4214ed49b71dbd246f61f0f628e72f55e051226c197284b51773499d",
+    "sw.js": "87789017e0b04ee87e8ed29dd78851a7d0c7c63a4ea1d76121917c98fddde1d1",
+    "js/app.js": "bf4fee61a5c6a2c447d4e985221d4c6f59dffad8f13f9ed26c9715c734f04402",
+    "js/creative-mosaico-r24.mjs": "ced9479b25d3f0ba1c753dd7b8ca05997d80ab9590f4d574f9112d32186e3dee",
+    "js/mosaic-r24-planner-pins.json": "20561d08aa184f191801ef0b12dbd7d5addbddf835e632c8558bc9e809964d5f",
+    "js/mosaic-r24-planner.mjs": "322e6896d85db307c7cc30bf36ebcf1b584a1c1b8bf6c1d9cc315453a496c301"
+  }
+}

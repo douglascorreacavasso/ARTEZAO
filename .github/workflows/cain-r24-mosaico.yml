@@ -1,0 +1,13 @@
+name: Artezao R24 mosaic source
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node CAIN-R24-MOSAICO-CANDIDATO/qa-planner.mjs
