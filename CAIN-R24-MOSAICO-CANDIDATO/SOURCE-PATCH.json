@@ -1,0 +1,17 @@
+{
+  "schema": "artezao-r24-overlay/1",
+  "baseline_version": "37.0.1",
+  "candidate_version": "37.0.2",
+  "changed": {
+    "js/app.js": {
+      "before_sha": "5c2d2ba951d843f203992a6d44efb8b2414c0436993593af104221c726de11e1",
+      "after_sha": "bf4fee61a5c6a2c447d4e985221d4c6f59dffad8f13f9ed26c9715c734f04402"
+    }
+  },
+  "new_source": {
+    "js/creative-mosaico-r24.mjs": "ced9479b25d3f0ba1c753dd7b8ca05997d80ab9590f4d574f9112d32186e3dee",
+    "js/mosaic-r24-planner-pins.json": "20561d08aa184f191801ef0b12dbd7d5addbddf835e632c8558bc9e809964d5f",
+    "js/mosaic-r24-planner.mjs": "322e6896d85db307c7cc30bf36ebcf1b584a1c1b8bf6c1d9cc315453a496c301"
+  },
+  "r19_module_sha": "c5ecd278180f25ab500d7095ccb6c8ff376e01abd001713fb3e841df194a8811"
+}
