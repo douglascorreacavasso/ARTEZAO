@@ -1,0 +1,31 @@
+name: Artezao R24 incremental package
+on:
+  push:
+    branches: ['candidate/cain-r24-mosaico']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python CAIN-R24-MOSAICO-CANDIDATO/generate_installer.py
+      - name: Compile guarded incremental update
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno unavailable' } }
+          & $iscc CAIN-R24-MOSAICO-CANDIDATO/update.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Compile failed' }
+          $dir = 'CAIN-R24-MOSAICO-CANDIDATO/installer'
+          $exe = Get-Item "$dir/*.exe"
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash
+          Set-Content "$dir/SHA256.txt" "$hash $($exe.Name)" -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Artezao-R24-incremental-package
+          path: CAIN-R24-MOSAICO-CANDIDATO/installer/
