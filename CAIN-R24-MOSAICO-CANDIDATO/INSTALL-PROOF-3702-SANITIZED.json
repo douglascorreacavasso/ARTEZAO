@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "version": "37.0.2",
+  "setup_sha": "5551e4fc2fb4dc291b19620216df2ee19aaadaba30d44121dc7260882df2967a",
+  "launcher_sha": "5569539f82830af79563a607dd88bd95f9631246560e495ed69a57630e41dde8",
+  "backup_sha": "6931d6e82fa500302ce205a21135a1a4ed8592a7c87d4fff44b8c55db3cda481",
+  "changed_files_verified": 5,
+  "old_app_files": 123,
+  "profile_byte_exact": true,
+  "launcher_unchanged": true,
+  "no_production_profile_opened": true,
+  "actual_installed_code_browser_qa": {
+    "fixture_generated": true,
+    "actual_ui": {
+      "main_button": true,
+      "previews": 3,
+      "explicit_negative_positive": true,
+      "one_local_feedback_scope": true,
+      "no_export_or_xp": true,
+      "screenshot_sha": "0f004568fe0f4cc58b2644a19b6cf2425f91d0f99cd87354817aa091051b9360"
+    },
+    "original_unchanged": true,
+    "no_training": true
+  }
+}
