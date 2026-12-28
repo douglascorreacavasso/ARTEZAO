@@ -1,0 +1,227 @@
+{
+  "schema": "artezao-cain-native-browser/1",
+  "fixture_generated": true,
+  "native_module": {
+    "proposals": [
+      {
+        "family": "Faixas alternadas",
+        "novel": 39,
+        "steps": 48,
+        "checks": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "family": "Diagonais",
+        "novel": 32,
+        "steps": 48,
+        "checks": [
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "family": "Núcleo radial",
+        "novel": 34,
+        "steps": 48,
+        "checks": [
+          true,
+          true,
+          true
+        ]
+      }
+    ],
+    "receipt": "ebf207000675274a0cfef122b2f4cb4e8137c0e35e4d0607998e6aeb11a59737",
+    "same_budget": 6,
+    "invalid_rejected": 2,
+    "original_unchanged": true,
+    "project_isolation": true,
+    "abstention": true,
+    "no_training": true
+  },
+  "actual_ui": {
+    "main_button": true,
+    "previews": 3,
+    "explicit_negative_positive": true,
+    "one_local_feedback_scope": true,
+    "no_export_or_xp": true,
+    "screenshot_sha": "aa9314f6b2b7eba34801d302f831d8da347e47967854a1540c29573d9f71e78a"
+  },
+  "no_production_changes": true,
+  "no_training": true,
+  "exact_patch_reconstruction": {
+    "sha_checks_pass": true,
+    "native_browser_reexecution": {
+      "schema": "artezao-cain-native-browser/1",
+      "fixture_generated": true,
+      "native_module": {
+        "proposals": [
+          {
+            "family": "Faixas alternadas",
+            "novel": 39,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "family": "Diagonais",
+            "novel": 32,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "family": "Núcleo radial",
+            "novel": 34,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "receipt": "ebf207000675274a0cfef122b2f4cb4e8137c0e35e4d0607998e6aeb11a59737",
+        "same_budget": 6,
+        "invalid_rejected": 2,
+        "original_unchanged": true,
+        "project_isolation": true,
+        "abstention": true,
+        "no_training": true
+      },
+      "actual_ui": {
+        "main_button": true,
+        "previews": 3,
+        "explicit_negative_positive": true,
+        "one_local_feedback_scope": true,
+        "no_export_or_xp": true,
+        "screenshot_sha": "aa9314f6b2b7eba34801d302f831d8da347e47967854a1540c29573d9f71e78a"
+      },
+      "no_production_changes": true,
+      "no_training": true
+    }
+  },
+  "installed_37_0_1": {
+    "installer": {
+      "app": "ARTEZAO",
+      "version": "37.0.1",
+      "incremental_not_standalone": true,
+      "setup_sha": "cc4b69c1fe524dccaee501db9e29fc032c7a76258a98e80c7ae00b29e64fb2a7",
+      "setup_bytes": 2132889,
+      "payload_files": {
+        "web/js/app.js": "5c2d2ba951d843f203992a6d44efb8b2414c0436993593af104221c726de11e1",
+        "web/artezao.css": "be5391ded3ec291e79c6015b324137face178a19dfef300f59d6f12d195e0f9f",
+        "web/sw.js": "43bcc58290438c6cd4f870c47a72792d4266d1fe67f658f3c573b776210fd864",
+        "web/js/creative-mosaico-r19.mjs": "c5ecd278180f25ab500d7095ccb6c8ff376e01abd001713fb3e841df194a8811",
+        "web/js/cain-r19/R19/engine/contract.js": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
+        "web/js/cain-r19/R18/engine/contract.js": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
+        "web/js/cain-r19/R17/engine/contract.js": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
+        "web/js/cain-r19/R17/engine/goal.js": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
+        "web/js/cain-r19/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b"
+      },
+      "icon_sizes_exact": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "original_exe_sha": "5569539f82830af79563a607dd88bd95f9631246560e495ed69a57630e41dde8",
+      "no_private_data_payload": true,
+      "setup_not_run": true
+    },
+    "deploy": {
+      "app": "ARTEZAO",
+      "version": "37.0.1",
+      "setup_sha": "cc4b69c1fe524dccaee501db9e29fc032c7a76258a98e80c7ae00b29e64fb2a7",
+      "changed_files_verified": 9,
+      "critical_app_files_unchanged": true,
+      "durable_app_data_identical": true,
+      "no_launch_or_reboot": true,
+      "incremental_not_standalone": true
+    },
+    "actual_installed_web_headless_qa": {
+      "schema": "artezao-cain-native-browser/1",
+      "fixture_generated": true,
+      "native_module": {
+        "proposals": [
+          {
+            "family": "Faixas alternadas",
+            "novel": 39,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "family": "Diagonais",
+            "novel": 32,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "family": "Núcleo radial",
+            "novel": 34,
+            "steps": 48,
+            "checks": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "receipt": "ebf207000675274a0cfef122b2f4cb4e8137c0e35e4d0607998e6aeb11a59737",
+        "same_budget": 6,
+        "invalid_rejected": 2,
+        "original_unchanged": true,
+        "project_isolation": true,
+        "abstention": true,
+        "no_training": true
+      },
+      "actual_ui": {
+        "main_button": true,
+        "previews": 3,
+        "explicit_negative_positive": true,
+        "one_local_feedback_scope": true,
+        "no_export_or_xp": true,
+        "screenshot_sha": "aa9314f6b2b7eba34801d302f831d8da347e47967854a1540c29573d9f71e78a"
+      },
+      "no_production_changes": true,
+      "no_training": true
+    }
+  }
+}

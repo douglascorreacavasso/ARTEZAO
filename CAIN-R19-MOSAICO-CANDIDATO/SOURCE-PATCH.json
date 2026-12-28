@@ -1,0 +1,65 @@
+{
+  "schema": "candidate-source-overlay/1",
+  "subdirectory": "web",
+  "changed": {
+    "js/app.js": {
+      "before_sha": "6bf325ab3c6c09fdabbbdd45cab03c5fcfed26679212f6c057a823fe5878736a",
+      "after_sha": "5c2d2ba951d843f203992a6d44efb8b2414c0436993593af104221c726de11e1",
+      "operations": [
+        {
+          "start": 0,
+          "end": 0,
+          "replacement": [
+            "import {criarMosaicos,registrarMosaico} from './creative-mosaico-r19.mjs';\n"
+          ]
+        },
+        {
+          "start": 53,
+          "end": 54,
+          "replacement": [
+            "function desenho(){vista('v-desenho');let h=$('v-desenho');h.replaceChildren(el('h1','Imagem → padrão editável'),el('p','Importe uma imagem ou pinte a grade. Contas: disposição visual, sem inferir costura.'));let f=el('input');f.type='file';f.accept='image/*';let size=el('input');size.type='number';size.min=3;size.max=24;size.value=16;let sel=el('select');for(let t of ['Mosaico','Contas']){let o=el('option',t);sel.append(o)}let pal=['#24212c','#ffffff','#df35aa','#25b8e9','#ffcd32','#ff8731','#358d63','#8556bb'];let idx=2,grade=Array.from({length:16},()=>Array(16).fill(-1)),cv=el('canvas');cv.width=cv.height=480;cv.style.cssText='width:min(100%,480px);touch-action:none;display:block';let ctx=cv.getContext('2d');function paint(){let n=grade.length;ctx.clearRect(0,0,480,480);grade.forEach((row,y)=>row.forEach((v,x)=>{ctx.fillStyle=v<0?'#777':pal[v];ctx.fillRect(x*480/n,y*480/n,480/n-1,480/n-1)}))}function mark(e){let b=cv.getBoundingClientRect(),n=grade.length,x=Math.floor((e.clientX-b.left)/b.width*n),y=Math.floor((e.clientY-b.top)/b.height*n);if(grade[y]&&x>=0&&x<n){grade[y][x]=idx;paint()}}cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);mark(e)};cv.onpointermove=e=>{if(cv.hasPointerCapture(e.pointerId))mark(e)};let bar=el('div');pal.forEach((c,i)=>{let b=btn(bar,c,()=>idx=i);b.style.background=c;b.style.color=i===1?'#000':'#fff'});btn(bar,'Borracha',()=>idx=-1);h.append(f,size,sel,bar,cv);btn(h,'Nova grade',()=>{let n=Math.max(3,Math.min(24,Math.round(Number(size.value)||16)));grade=Array.from({length:n},()=>Array(n).fill(-1));paint()});f.onchange=async()=>{try{if(!f.files[0])return;let im=await createImageBitmap(f.files[0]);let n=Math.max(3,Math.min(24,Math.round(Number(size.value)||16))),tmp=el('canvas');tmp.width=tmp.height=n;let c=tmp.getContext('2d');let k=Math.min(n/im.width,n/im.height);c.drawImage(im,(n-im.width*k)/2,(n-im.height*k)/2,im.width*k,im.height*k);im.close();grade=matriz(n,n,c.getImageData(0,0,n,n).data,pal);paint()}catch(e){aviso(e.message)}};let cainArea=el('div');cainArea.className='cain-mosaic';let consent=el('input');consent.type='checkbox';let consentLabel=el('label',' Padrão decorativo — autorizo variar cores dentro da forma, não símbolo aprovado.');consentLabel.prepend(consent);h.append(consentLabel);btn(h,'CAIN R19 · Variações de mosaico',async()=>{cainArea.replaceChildren(el('p','Validando receitas...'));let original={tipo:sel.value,cores:[...pal],grade:structuredClone(grade)},batch=await criarMosaicos(original,{decorative:consent.checked,storage:localStorage});cainArea.replaceChildren(el('p',batch.status==='proposals'?`CAIN R19: ${batch.proposals.length} alternativas verificadas · ${batch.baseline.length}/${batch.creative_budget} orçamento · sem aplicação automática.`:batch.reason));if(batch.status!=='proposals')return;let cards=el('div');cards.className='cain-mosaic-cards';cainArea.append(cards);for(let q of batch.proposals){let c=el('div'),pv=el('canvas');c.append(el('h3',q.family),el('p',`${q.novel} posições de cor diferentes · ${q.steps} peças verificadas`),pv);pv.width=pv.height=192;let cx=pv.getContext('2d'),n=q.grade.grade.length,w=q.grade.grade[0].length;for(let [y,row] of q.grade.grade.entries())for(let [x,v] of row.entries()){cx.fillStyle=v<0?'#777':pal[v];cx.fillRect(x*192/w,y*192/n,192/w-1,192/n-1)}btn(c,'Rejeitar',async()=>{await registrarMosaico(batch,{tipo:sel.value,cores:pal,grade},q.candidate,false,localStorage);c.replaceChildren(el('p','Rejeição registrada apenas neste padrão.'))});btn(c,'Usar padrão',async()=>{if(!consent.checked)throw Error('Confirmação decorativa necessária.');let out=await registrarMosaico(batch,{tipo:sel.value,cores:pal,grade},q.candidate,true,localStorage);grade=out.grade;paint();cainArea.replaceChildren(el('p','Padrão aplicado à grade, sem exportação ou XP. Você pode editar ou construir em 3D.'))});cards.append(c)}});h.append(cainArea);btn(h,'Construir em 3D',()=>abrir(sel.value,{modo:false,padrao:{tipo:sel.value,cores:pal,grade}}));btn(h,'Exportar padrão',()=>download({tipo:sel.value,cores:pal,grade},'padrao.json'));btn(h,'Engenharia reversa V21',laboratorioV13);paint();}\n"
+          ]
+        }
+      ],
+      "output_line_ending": "CRLF"
+    },
+    "artezao.css": {
+      "before_sha": "0c48268a4c98531cd72e0f597f25e99b721f083dd17702d6986d10ac960859f8",
+      "after_sha": "be5391ded3ec291e79c6015b324137face178a19dfef300f59d6f12d195e0f9f",
+      "operations": [
+        {
+          "start": 247,
+          "end": 247,
+          "replacement": [
+            "\n",
+            ".cain-mosaic{margin:12px 0;padding:12px;border:1px solid #70737c;border-radius:12px}.cain-mosaic-cards{display:flex;flex-wrap:wrap;gap:12px}.cain-mosaic-cards>div{max-width:240px;padding:10px;border:1px solid #70737c;border-radius:10px}.cain-mosaic canvas{width:min(192px,100%);display:block;border-radius:8px}\n"
+          ]
+        }
+      ],
+      "output_line_ending": "CRLF"
+    },
+    "sw.js": {
+      "before_sha": "d75d5b57bca246d94b630f4a4f09c67c856fb79491ab0c70ca633114ffcfd832",
+      "after_sha": "43bcc58290438c6cd4f870c47a72792d4266d1fe67f658f3c573b776210fd864",
+      "operations": [
+        {
+          "start": 1,
+          "end": 3,
+          "replacement": [
+            "const CACHE=PREFIX+\"37-1-cain-candidate\";\n",
+            "const ASSETS=[\"./js/creative-mosaico-r19.mjs\",\"./js/cain-r19/R19/engine/contract.js\",\"./js/cain-r19/R18/engine/contract.js\",\"./js/cain-r19/R17/engine/contract.js\",\"./js/cain-r19/R17/engine/goal.js\",\"./js/cain-r19/R17/engine/translate.js\",\"./js/tecido-seguro-v37.mjs\",\"./imagens/roupas/garment_5.jpg\",\"./imagens/roupas/garment_6.jpg\",\"./imagens/roupas/garment_7.jpg\",\"./imagens/roupas/garment_8.jpg\",\"./imagens/roupas/garment_9.jpg\",\"./imagens/roupas/garment_10.jpg\",\"./imagens/roupas/garment_11.jpg\",\"./imagens/roupas/garment_12.jpg\",\"./imagens/roupas/garment_13.jpg\",\"./imagens/roupas/garment_14.jpg\",\"./imagens/roupas/garment_15.jpg\",\"./imagens/roupas/garment_16.jpg\",\"./imagens/roupas/garment_17.jpg\",\"./imagens/roupas/garment_18.jpg\",\"./imagens/roupas/garment_19.jpg\",\"./imagens/roupas/garment_20.jpg\",\"./imagens/roupas/garment_21.jpg\",\"./imagens/roupas/garment_22.jpg\",\"./imagens/roupas/garment_23.jpg\",\"./imagens/roupas/garment_24.jpg\",\"./imagens/roupas/garment_25.jpg\",\"./js/bancadas-v36.mjs\",\"./js/tiedye-dados-v35.mjs\",\"./js/tiedye-v35.mjs\",\"./imagens/roupas/garments.json\",\"./imagens/roupas/garment_0.jpg\",\"./imagens/roupas/garment_1.jpg\",\"./imagens/roupas/garment_2.jpg\",\"./imagens/roupas/garment_3.jpg\",\"./imagens/roupas/garment_4.jpg\",\"./imagens/atelies/00.webp\",\"./imagens/atelies/01.webp\",\"./imagens/atelies/02.webp\",\"./imagens/atelies/03.webp\",\"./imagens/atelies/04.webp\",\"./imagens/atelies/05.webp\",\"./imagens/atelies/06.webp\",\"./imagens/atelies/07.webp\",\"./imagens/atelies/08.webp\",\"./imagens/atelies/09.webp\",\"./imagens/atelies/10.webp\",\"./imagens/atelies/11.webp\",\"./imagens/atelies/12.webp\",\"./imagens/atelies/13.webp\",\"./imagens/atelies/14.webp\",\"./imagens/atelies/15.webp\",\"./imagens/atelies/16.webp\",\"./\", \"./index.html\", \"./artezao.css\", \"./icone.svg\", \"./icons/icon-192.png\", \"./icons/icon-512.png\", \"./js/academia-v23.mjs\", \"./js/academia-v24.mjs\", \"./js/app.js\", \"./js/aula-interface-v27.mjs\", \"./js/conhecimento.mjs\", \"./js/editor-v15.mjs\", \"./js/entrega-v28.mjs\", \"./js/evolucao.mjs\", \"./js/final-v14.mjs\", \"./js/fios-v9.mjs\", \"./js/fisica-v10.mjs\", \"./js/fisica-v16.mjs\", \"./js/fisica-v30.mjs\", \"./js/fisica-v31.mjs\", \"./js/fisica-v32.mjs\", \"./js/fisica-worker-v32.mjs\", \"./js/painel-fios-v32.mjs\", \"./js/direto-v31.mjs\", \"./js/fisica-worker-v31.mjs\", \"./js/painel-fios-v31.mjs\", \"./js/polegares-v30.mjs\", \"./js/fisica-v8.mjs\", \"./js/fundo.js\", \"./js/integracao-v8.mjs\", \"./js/jogo-v22.mjs\", \"./js/jogo.mjs\", \"./js/livro-v20.mjs\", \"./js/livro-v22.mjs\", \"./js/mobile-v19.mjs\", \"./js/mobile-v26.mjs\", \"./js/motor.js\", \"./js/mimetismo-v29.mjs\", \"./js/acabamento-v29.mjs\", \"./js/oficina-v15.mjs\", \"./js/operacional.mjs\", \"./js/painel-v21.mjs\", \"./js/planejamento-v25.mjs\", \"./js/pontos-v11.mjs\", \"./js/publicacao-v27.mjs\", \"./js/receitas.mjs\", \"./js/reversa-v13.mjs\", \"./js/reversa-v18.mjs\", \"./js/reversa-v20.mjs\", \"./js/reversa-v21.mjs\", \"./js/reversa-worker-v13.mjs\", \"./js/reversa-worker-v21.mjs\", \"./js/tecidos-v12.mjs\", \"./js/util.js\", \"./js/validacao-v17.mjs\", \"./manifest.webmanifest\", \"./padrao.js\", \"./tour.js\", \"./vendor/three/LICENSE\", \"./vendor/three/addons/controls/OrbitControls.js\", \"./vendor/three/addons/environments/RoomEnvironment.js\", \"./vendor/three/three.module.min.js\"];\n"
+          ]
+        }
+      ],
+      "output_line_ending": "CRLF"
+    }
+  },
+  "new_source": {
+    "js/creative-mosaico-r19.mjs": "c5ecd278180f25ab500d7095ccb6c8ff376e01abd001713fb3e841df194a8811",
+    "js/cain-r19/R19/engine/contract.js": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
+    "js/cain-r19/R18/engine/contract.js": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
+    "js/cain-r19/R17/engine/contract.js": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
+    "js/cain-r19/R17/engine/goal.js": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
+    "js/cain-r19/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b"
+  }
+}
