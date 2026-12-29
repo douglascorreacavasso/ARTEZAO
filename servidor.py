@@ -46,7 +46,7 @@ def gep_disponivel():
 
 
 def gravar_gep(ev):
-    """ev = {tipo:'uso'|'nota', nos:[{nome,texto,tipo,camada}], nota?, texto?, entrada?}"""
+    """ev = {tipo:'uso'|'nota', nos:[{nome,texto,tipo,camada}], nota?, texto?, entrada?, resultado?: 'acerto'|'erro'|'padrao'}"""
     if not gep_disponivel():
         return {'ok': False, 'motivo': 'grafo GEP indisponível (configure ARTEZAO_GEP_ARQ e ARTEZAO_GEP_LIB)'}
     if GEP_LIB not in sys.path:
@@ -62,10 +62,18 @@ def gravar_gep(ev):
         for i in range(len(ids)):
             for j in range(i + 1, len(ids)):
                 g.aresta(ids[i], ids[j], 'coativacao', 1.0, origem='uso_programa')
-        ep = g.episodio(entrada=str(ev.get('entrada', ''))[:500], nos=ids, origem='uso_programa')
+        # PLANO-MELHORIAS-2026-12-21: 3 eventos simples opcionais — resultado = 'acerto' | 'erro' | 'padrao'.
+        # Sem 'resultado' o comportamento é exatamente o de antes.
+        resultado = ev.get('resultado') if ev.get('resultado') in ('acerto', 'erro', 'padrao') else None
+        entrada = str(ev.get('entrada', ''))
+        if resultado:
+            entrada = f'[{resultado}] ' + entrada
+        ep = g.episodio(entrada=entrada[:500], nos=ids, origem='uso_programa')
         if ev.get('nota') is not None:
             g.feedback(ep, float(ev['nota']), str(ev.get('texto', ''))[:500], origem='douglas_feedback')
-        return {'ok': True, 'episodio': ep, 'arquivo': GEP_ARQ}
+        elif resultado in ('acerto', 'erro'):
+            g.feedback(ep, 1.0 if resultado == 'acerto' else 0.0, f'resultado medido pelo programa: {resultado}', origem='uso_programa')
+        return {'ok': True, 'episodio': ep, 'arquivo': GEP_ARQ, 'resultado': resultado}
     finally:
         g.fechar()
 

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {aprendizadoPadrao} from '../web/js/aprendizado-padrao.mjs';
+const Grafo=createRequire(import.meta.url)('../web/js/grafo_aprendizado.js');
+const m=new Map(),loja={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)},a=aprendizadoPadrao(Grafo,loja);
+a.avaliar('tiedye',5);a.avaliar('tiedye',4);a.avaliar('macrame',1);a.avaliar('macrame',3);
+const b=aprendizadoPadrao(Grafo,loja);
+assert.deepEqual(b.sugerir(),[{tecnica:'tiedye',acertos:2,erros:0}]);
+const e=b.exportarMnemos();assert.deepEqual(e.map(x=>x.y),[true,true,false]);
+for(const k of ['project','task','schema_id','x','y','event_id','source'])assert.ok(k in e[0]);
+console.log('grafo de aprendizado: registra, reabre, sugere e exporta');
